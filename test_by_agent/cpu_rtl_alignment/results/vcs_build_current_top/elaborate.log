@@ -1,0 +1,220 @@
+Command: vcs -full64 -debug_access+all -t ps -licqueue -l elaborate.log top_mikui_dma_tb \
+-o simv
+Doing common elaboration 
+                         Chronologic VCS (TM)
+         Version T-2022.06_Full64 -- Tue Sep  1 00:53:36 2026
+
+                    Copyright (c) 1991 - 2022 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+Top Level Modules:
+       top_mikui_dma_tb
+TimeScale is 1 ns / 1 ns
+
+Warning-[TFIPC] Too few instance port connections
+/home/zly/work/mikui/hardware/src/spirit/RV_CORE.sv, 211
+RV_CORE, "Core Core_inst( .clock (clock),  .reset_n (reset_n),  .ibus_in_resp (ibus_in_resp),  .ibus_in_rdata_0 (ibus_in_rdata_0),  .ibus_in_rdata_1 (ibus_in_rdata_1),  .ibus_in_rdata_2 (ibus_in_rdata_2),  .ibus_in_rdata_3 (ibus_in_rdata_3),  .ibus_in_error (ibus_in_error),  .ibus_out_req (ibus_out_req),  .ibus_out_addr (ibus_out_addr),  .dbus_in_error (dbus_in_error),  .dbus_in_resp (dbus_in_resp),  .dbus_in_rdata (dbus_in_rdata),  .dbus_out_req (dbus_out_req),  .dbus_out_addr (dbus_out_addr),  .dbus_out_wstrb (dbus_out_wstrb),  .dbus_out_wdata (dbus_out_wdata),  .irq_in_external_irq ((irq_in_external_irq & {32 {debug_bus_out_running}})),  .irq_in_software_irq ((irq_in_software_irq & debug_bus_out_running)),  .irq_in_timer_irq ((irq_in_timer_irq & debug_bus_out_ ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/home/zly/work/mikui/sim/testbench/tb/top_mikui_dma_tb.sv, 127
+top_mikui_dma_tb, "dut_mikui_dma #(.AHB_DATA_WIDTH(32), .AHB_ADDR_WIDTH(32), .SRAM_BANK_NUM(SRAM_BANK_NUM), .SRAM_ADDR_WIDTH(SRAM_ADDR_WIDTH), .SRAM_DATA_BYTES(16), .SRAM_DATA_WIDTH(SRAM_DATA_WIDTH), .REG_ADDR_BASE(32'h4001e000), .REG_ADDR_END(32'h4001e3ff)) dut_mikui_inst( .clk (clk_120),  .rst_n (rst_n),  .clk_ahb (clk_120),  .rst_n_ahb (rst_n),  .rst_n_cpu (rst_n_cpu),  .m_haddr (ahb_if_master.haddr),  .m_hwrite (ahb_if_master.hwrite),  .m_hsize (ahb_if_master.hsize),  .m_htrans (ahb_if_master.htrans),  .m_hwdata (ahb_if_master.hwdata),  .m_hburst (ahb_if_master.hburst),  .m_hready (ahb_if_master.hready),  .m_hresp (ahb_if_master.hresp),  .m_hrdata (ahb_if_master.hrdata),  .s_hsel (ahb_if_slave.hsel),  .s_haddr (ahb_if_slave.haddr),  .s_hwrite (ahb_if_slave.hwrite),  . ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[PCWM-W] Port connection width mismatch
+/home/zly/work/mikui/sim/testbench/tb/top_mikui_dma_tb.sv, 127
+"dut_mikui_dma #(32, 32, SRAM_BANK_NUM, SRAM_ADDR_WIDTH, 16, SRAM_DATA_WIDTH, , , , , , , , , , , , , 32'h4001e000, 32'h4001e3ff, , , , ) dut_mikui_inst( .clk (clk_120),  .rst_n (rst_n),  .clk_ahb (clk_120),  .rst_n_ahb (rst_n),  .rst_n_cpu (rst_n_cpu),  .m_haddr (top_mikui_dma_tb.ahb_if_master.haddr),  .m_hwrite (top_mikui_dma_tb.ahb_if_master.hwrite),  .m_hsize (top_mikui_dma_tb.ahb_if_master.hsize),  .m_htrans (top_mikui_dma_tb.ahb_if_master.htrans),  .m_hwdata (top_mikui_dma_tb.ahb_if_master.hwdata),  .m_hburst (top_mikui_dma_tb.ahb_if_master.hburst),  .m_hready (top_mikui_dma_tb.ahb_if_master.hready),  .m_hresp (top_mikui_dma_tb.ahb_if_master.hresp),  .m_hrdata (top_mikui_dma_tb.ahb_if_master.hrdata),  .s_hsel (top_mikui_dma_tb.ahb_if_slave.hsel),   ... "
+  The following 2-bit expression is connected to 1-bit port "m_hresp" of 
+  module "dut_mikui_dma", instance "dut_mikui_inst".
+  Expression: top_mikui_dma_tb.ahb_if_master.hresp
+  Instantiated module defined at: 
+  "/home/zly/work/mikui/hardware/src/top/dut_mikui_dma.sv", 3
+  Use +lint=PCWM for more details.
+
+
+Warning-[PCWM-W] Port connection width mismatch
+/home/zly/work/mikui/sim/testbench/tb/top_mikui_dma_tb.sv, 127
+"dut_mikui_dma #(32, 32, SRAM_BANK_NUM, SRAM_ADDR_WIDTH, 16, SRAM_DATA_WIDTH, , , , , , , , , , , , , 32'h4001e000, 32'h4001e3ff, , , , ) dut_mikui_inst( .clk (clk_120),  .rst_n (rst_n),  .clk_ahb (clk_120),  .rst_n_ahb (rst_n),  .rst_n_cpu (rst_n_cpu),  .m_haddr (top_mikui_dma_tb.ahb_if_master.haddr),  .m_hwrite (top_mikui_dma_tb.ahb_if_master.hwrite),  .m_hsize (top_mikui_dma_tb.ahb_if_master.hsize),  .m_htrans (top_mikui_dma_tb.ahb_if_master.htrans),  .m_hwdata (top_mikui_dma_tb.ahb_if_master.hwdata),  .m_hburst (top_mikui_dma_tb.ahb_if_master.hburst),  .m_hready (top_mikui_dma_tb.ahb_if_master.hready),  .m_hresp (top_mikui_dma_tb.ahb_if_master.hresp),  .m_hrdata (top_mikui_dma_tb.ahb_if_master.hrdata),  .s_hsel (top_mikui_dma_tb.ahb_if_slave.hsel),   ... "
+  The following 2-bit expression is connected to 1-bit port "s_hresp" of 
+  module "dut_mikui_dma", instance "dut_mikui_inst".
+  Expression: top_mikui_dma_tb.ahb_if_slave.hresp
+  Instantiated module defined at: 
+  "/home/zly/work/mikui/hardware/src/top/dut_mikui_dma.sv", 3
+  Use +lint=PCWM for more details.
+
+
+Warning-[PCWM-W] Port connection width mismatch
+/home/zly/work/mikui/hardware/src/memory/sram_tcdm.sv, 46
+"tcdm_bank #(16, INIT_FILE_0) i_bank_0( .clk (clk),  .rstn (rst_n),  .enable (sram_enable),  .wstrb (sram_wstrb[(0 * 4)+:4]),  .wdata (sram_wdata[(0 * 32)+:32]),  .addr ({sram_addr_s[15:4], 2'b0}),  .rdata (sram_rdata[(0 * 32)+:32]));"
+  The following 14-bit expression is connected to 16-bit port "addr" of module
+  "tcdm_bank", instance "i_bank_0".
+  Expression: {sram_addr_s[15:4], 2'b0}
+  Instantiated module defined at: 
+  "/home/zly/work/mikui/hardware/ip/tcdm/tcdm_bank.sv", 7
+  Use +lint=PCWM for more details.
+
+
+Warning-[PCWM-W] Port connection width mismatch
+/home/zly/work/mikui/hardware/src/memory/sram_tcdm.sv, 59
+"tcdm_bank #(16, INIT_FILE_1) i_bank_1( .clk (clk),  .rstn (rst_n),  .enable (sram_enable),  .wstrb (sram_wstrb[(1 * 4)+:4]),  .wdata (sram_wdata[(1 * 32)+:32]),  .addr ({sram_addr_s[15:4], 2'b0}),  .rdata (sram_rdata[(1 * 32)+:32]));"
+  The following 14-bit expression is connected to 16-bit port "addr" of module
+  "tcdm_bank", instance "i_bank_1".
+  Expression: {sram_addr_s[15:4], 2'b0}
+  Instantiated module defined at: 
+  "/home/zly/work/mikui/hardware/ip/tcdm/tcdm_bank.sv", 7
+  Use +lint=PCWM for more details.
+
+
+Warning-[PCWM-W] Port connection width mismatch
+/home/zly/work/mikui/hardware/src/memory/sram_tcdm.sv, 72
+"tcdm_bank #(16, INIT_FILE_2) i_bank_2( .clk (clk),  .rstn (rst_n),  .enable (sram_enable),  .wstrb (sram_wstrb[(2 * 4)+:4]),  .wdata (sram_wdata[(2 * 32)+:32]),  .addr ({sram_addr_s[15:4], 2'b0}),  .rdata (sram_rdata[(2 * 32)+:32]));"
+  The following 14-bit expression is connected to 16-bit port "addr" of module
+  "tcdm_bank", instance "i_bank_2".
+  Expression: {sram_addr_s[15:4], 2'b0}
+  Instantiated module defined at: 
+  "/home/zly/work/mikui/hardware/ip/tcdm/tcdm_bank.sv", 7
+  Use +lint=PCWM for more details.
+
+
+Warning-[PCWM-W] Port connection width mismatch
+/home/zly/work/mikui/hardware/src/memory/sram_tcdm.sv, 85
+"tcdm_bank #(16, INIT_FILE_3) i_bank_3( .clk (clk),  .rstn (rst_n),  .enable (sram_enable),  .wstrb (sram_wstrb[(3 * 4)+:4]),  .wdata (sram_wdata[(3 * 32)+:32]),  .addr ({sram_addr_s[15:4], 2'b0}),  .rdata (sram_rdata[(3 * 32)+:32]));"
+  The following 14-bit expression is connected to 16-bit port "addr" of module
+  "tcdm_bank", instance "i_bank_3".
+  Expression: {sram_addr_s[15:4], 2'b0}
+  Instantiated module defined at: 
+  "/home/zly/work/mikui/hardware/ip/tcdm/tcdm_bank.sv", 7
+  Use +lint=PCWM for more details.
+
+
+Warning-[PCWM-W] Port connection width mismatch
+/home/zly/work/mikui/hardware/src/memory/sram_tcdm.sv, 46
+"tcdm_bank #(16, INIT_FILE_0) i_bank_0( .clk (clk),  .rstn (rst_n),  .enable (sram_enable),  .wstrb (sram_wstrb[(0 * 4)+:4]),  .wdata (sram_wdata[(0 * 32)+:32]),  .addr ({sram_addr_s[15:4], 2'b0}),  .rdata (sram_rdata[(0 * 32)+:32]));"
+  The following 14-bit expression is connected to 16-bit port "addr" of module
+  "tcdm_bank", instance "i_bank_0".
+  Expression: {sram_addr_s[15:4], 2'b0}
+  Instantiated module defined at: 
+  "/home/zly/work/mikui/hardware/ip/tcdm/tcdm_bank.sv", 7
+  Use +lint=PCWM for more details.
+
+
+Warning-[PCWM-W] Port connection width mismatch
+/home/zly/work/mikui/hardware/src/memory/sram_tcdm.sv, 59
+"tcdm_bank #(16, INIT_FILE_1) i_bank_1( .clk (clk),  .rstn (rst_n),  .enable (sram_enable),  .wstrb (sram_wstrb[(1 * 4)+:4]),  .wdata (sram_wdata[(1 * 32)+:32]),  .addr ({sram_addr_s[15:4], 2'b0}),  .rdata (sram_rdata[(1 * 32)+:32]));"
+  The following 14-bit expression is connected to 16-bit port "addr" of module
+  "tcdm_bank", instance "i_bank_1".
+  Expression: {sram_addr_s[15:4], 2'b0}
+  Instantiated module defined at: 
+  "/home/zly/work/mikui/hardware/ip/tcdm/tcdm_bank.sv", 7
+  Use +lint=PCWM for more details.
+
+
+Warning-[PCWM-W] Port connection width mismatch
+/home/zly/work/mikui/hardware/src/memory/sram_tcdm.sv, 72
+"tcdm_bank #(16, INIT_FILE_2) i_bank_2( .clk (clk),  .rstn (rst_n),  .enable (sram_enable),  .wstrb (sram_wstrb[(2 * 4)+:4]),  .wdata (sram_wdata[(2 * 32)+:32]),  .addr ({sram_addr_s[15:4], 2'b0}),  .rdata (sram_rdata[(2 * 32)+:32]));"
+  The following 14-bit expression is connected to 16-bit port "addr" of module
+  "tcdm_bank", instance "i_bank_2".
+  Expression: {sram_addr_s[15:4], 2'b0}
+  Instantiated module defined at: 
+  "/home/zly/work/mikui/hardware/ip/tcdm/tcdm_bank.sv", 7
+  Use +lint=PCWM for more details.
+
+
+Warning-[PCWM-W] Port connection width mismatch
+/home/zly/work/mikui/hardware/src/memory/sram_tcdm.sv, 85
+"tcdm_bank #(16, INIT_FILE_3) i_bank_3( .clk (clk),  .rstn (rst_n),  .enable (sram_enable),  .wstrb (sram_wstrb[(3 * 4)+:4]),  .wdata (sram_wdata[(3 * 32)+:32]),  .addr ({sram_addr_s[15:4], 2'b0}),  .rdata (sram_rdata[(3 * 32)+:32]));"
+  The following 14-bit expression is connected to 16-bit port "addr" of module
+  "tcdm_bank", instance "i_bank_3".
+  Expression: {sram_addr_s[15:4], 2'b0}
+  Instantiated module defined at: 
+  "/home/zly/work/mikui/hardware/ip/tcdm/tcdm_bank.sv", 7
+  Use +lint=PCWM for more details.
+
+
+Warning-[LOOP-REROLL-ENABLED] Loop reroll optimization is enabled
+/home/zbn/code/npu_lpnpu/sim/cxxrtl/jtag.sv, 1
+  It will affect line debug capacity for this block.
+  Please add switch -Xrerolloff if you want to preserve line debug capacity 
+  for this block.
+
+Notice: Ports coerced to inout, use -notice for details
+Starting vcs inline pass...
+
+45 modules and 0 UDP read.
+recompiling package vcs_paramclassrepository
+recompiling package ahb_driver_pkg
+recompiling module top_mikui_dma_tb
+recompiling module ahb_if
+recompiling module dut_mikui_dma
+recompiling module AHB2SRAM
+recompiling module controller_register
+recompiling module hazard3_dm
+recompiling module IBU
+recompiling module IFU
+recompiling module BTBU
+recompiling module IDU
+recompiling module GPRU
+recompiling module CSRU
+recompiling module SCU
+recompiling module VE_CORE
+recompiling module Async_FIFO_1I1O
+recompiling module PSMAU
+recompiling module PSCU
+recompiling module CSNU
+recompiling module CSNU_4
+recompiling module PSSRU
+recompiling module PSCDU
+recompiling module VSPBU
+recompiling package SA_pkg
+recompiling module SA_CORE
+recompiling module csr
+recompiling module scheduler
+recompiling module mem_addr
+recompiling module DW02_mult_2_stage
+recompiling module mem_ctrl
+recompiling module sa_feeder
+recompiling module transposer_tiny
+recompiling module dbus_interconnect_debug
+recompiling module sram_converter_32to128
+recompiling module crossbar_mi_full
+recompiling module ibus_arbiter
+recompiling module ahb_matrix
+recompiling module AHB_SRAM
+recompiling module bankgroup_bfm
+recompiling module tcdm_bank
+recompiling module ahb_uart_bfm
+recompiling module SA_ROW
+recompiling module active_delay
+recompiling module SA_PE
+All of 45 modules done
+rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
+if [ -x ../simv ]; then chmod a-x ../simv; fi
+g++  -o ../simv      -rdynamic -Wl,-rpath='$ORIGIN'/simv.daidir -Wl,-rpath=./simv.daidir \
+-Wl,-rpath=/home/ic/synopsys/vcs/vcs/T-2022.06/linux64/lib -L/home/ic/synopsys/vcs/vcs/T-2022.06/linux64/lib \
+-Wl,-rpath-link=./  /usr/lib64/libnuma.so.1   objs/amcQw_d.o   _2903859_archive_1.so \
+SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o \
+-lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile -lvirsim -luclinative /home/ic/synopsys/vcs/vcs/T-2022.06/linux64/lib/vcs_tls.o \
+-Wl,-whole-archive  -lvcsucli    -Wl,-no-whole-archive        _vcs_pli_stub_.o   \
+/home/ic/synopsys/vcs/vcs/T-2022.06/linux64/lib/vcs_save_restore_new.o /home/ic/synopsys/verdi/verdi/T-2022.06/share/PLI/VCS/LINUX64/pli.a \
+-ldl  -lc -lm -lpthread -ldl 
+../simv up to date
+CPU time: 56.966 seconds to compile + .276 seconds to elab + 1.721 seconds to link

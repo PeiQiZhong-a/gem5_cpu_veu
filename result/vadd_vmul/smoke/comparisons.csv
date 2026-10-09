@@ -1,0 +1,7 @@
+op,element_bits,bytes_per_input,layout,baseline,single_e2e,dual_e2e,e2e_speedup,single_veu,dual_veu,single_program_cycles,dual_program_cycles
+vadd,8,128,same,one_long,67,92,0.7282608695652174,36,36,624,664
+vadd,8,128,ab_y,one_long,67,92,0.7282608695652174,36,35,624,664
+vadd,8,128,partition,two_serial_preplaced_halves,100,92,1.0869565217391304,72,35,642,664
+vmul,8,128,same,one_long,67,92,0.7282608695652174,37,38,624,664
+vmul,8,128,ab_y,one_long,67,92,0.7282608695652174,37,35,624,664
+vmul,8,128,partition,two_serial_preplaced_halves,100,92,1.0869565217391304,72,35,642,664

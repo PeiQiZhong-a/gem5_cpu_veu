@@ -1,0 +1,24 @@
+{
+  "files": {
+    "/home/zly/work/gem5_cpu_veu_veudouble/build/RISCV/gem5.opt": "fee4ac02d3667ffed37d2c1e35bf23ac2e255f44fba4df0d123c1ce8e61d6a33",
+    "/home/zly/work/kuiloong-toolchain-retry/kuiloong-NN/acenn/matrix/avgpool.hpp": "9af3a320aca1db716d3db927ce1d818d4b052b91573a52338f9728b99ed53f8f",
+    "/home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_avgpool/run_before_caching.py": "fbfdc1b261972868c3503fcf6cbce807d7bd2e5234887cef26f514879c259cfc"
+  },
+  "firmware": "RV machine code following AveragePooling_2x2 algorithm, with per-operation VLEN reload",
+  "included": [
+    "CPU gather of four NCHW pixels",
+    "scratch initialization",
+    "VEU configuration and polling",
+    "signed 32-bit reduction",
+    "CPU signed division by four",
+    "CPU final output writes"
+  ],
+  "excluded": [
+    "malloc/free",
+    "input/reference preload",
+    "initial sharding and final assembly",
+    "output validation"
+  ],
+  "ticks_per_cycle": 10000,
+  "firmware_snapshot": "run_before_caching.py"
+}

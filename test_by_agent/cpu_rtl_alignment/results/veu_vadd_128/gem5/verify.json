@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "case": "vadd_vector",
+  "vlen": 128,
+  "functional_x10": 0,
+  "profile_hits": 1,
+  "profile_fallbacks": 0,
+  "errors": []
+}

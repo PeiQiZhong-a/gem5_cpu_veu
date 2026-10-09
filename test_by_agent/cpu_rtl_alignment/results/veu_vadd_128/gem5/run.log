@@ -1,0 +1,266 @@
+Global frequency set at 1000000000000 ticks per second
+warn: No dot file generated. Please install pydot to generate the dot file and pdf.
+src/brs/pipeline_mini_cpu.cc:1100: info: preloadTbReadmemh32Image: wrote 132 bytes at 0 from /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/instr_mem.hex
+src/brs/pipeline_mini_cpu.cc:1040: info: preloadDataFunctional: wrote 1584 bytes to DMEM at 0x20010000 from /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/data_mem.hex
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 25.1.0.1
+gem5 compiled Sep  1 2026 11:37:19
+gem5 started Sep  1 2026 11:48:20
+gem5 executing on localhost.localdomain, pid 45
+command line: build/RISCV/gem5.opt -d /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/gem5 configs/brs/run_pipeline_mini.py --mem-system rtl-npu-lpnpu-mikui-decompress-dma --veu-model timing --veu-timing-profile /home/zly/work/gem5_cpu_veu/configs/brs/veu_timing_profile.csv --veu-terminal-behavior /home/zly/work/gem5_cpu_veu/configs/brs/veu_terminal_behavior.csv --veu-cycle-trace /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/gem5/veu_trace.csv --program-file /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/instr_mem.hex --dmem-hex /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/data_mem.hex --no-icache --max-cycles 10000 --terminate-on-ebreak --cycle-trace cycle_trace.log
+
+info: Standard input is not a terminal, disabling listeners.
+Beginning PipelineMiniCPU simulation!
+Clock frequency: 100MHz
+Reset cycles: 10
+Timeout cycles: 10000 (total clock edges including reset)
+VEU model: timing
+SAU model: stub
+FakeVEU latency: 1 cycles
+FakeVEU response data: 0x0
+TimingVEU FIFO depth: 4
+TimingVEU execute latency: 3 cycles
+TimingVEU execute II: 1 cycles
+TimingVEU VSU latency: 1 cycles
+TimingVEU profile: /home/zly/work/gem5_cpu_veu/configs/brs/veu_timing_profile.csv
+TimingVEU terminal behavior: /home/zly/work/gem5_cpu_veu/configs/brs/veu_terminal_behavior.csv
+TimingVEU cycle trace: /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/gem5/veu_trace.csv
+TimingVEU startup cycles: 4
+TimingVEU lock start delay: 1
+TimingVEU finish cycles: 0
+Memory system: rtl-npu-lpnpu-mikui-decompress-dma
+RTL IMEM range: 0x00000000..0x00003fff
+RTL stack SRAM: 0x20010000..0x20017fff
+RTL ping SRAM:  0x20018000..0x2001ffff
+RTL pong SRAM:  0x20020000..0x20027fff
+RTL crossbar: crossbar_mi_full, B/C/D split = 4/8/12
+RTL datapath: 32-to-128 DBus, native 128-bit SAU/VEU masters
+RTL interrupts: external/software/timer tied to zero
+RTL DMA registers: 0x40019c00..0x40019cff
+RTL DMA: independent Rice/zigzag/zero-skip decompressor, 32-bit AHB master, cause-6 IRQ
+Internal I-cache: disabled
+[PipelineMiniCPU] cycle=1 pc=0x0 IFID=0 IDEX=0 EXMEM=0 MEMWB=0 x1=0 x2=0 x3=0 x4=0 retiredInst=0 stall=0 fwd=0 flush=0 icHit=0 icMiss=0 ibusReq=0 align=0
+[PipelineMiniCPU] cycle=2 pc=0x0 IFID=0 IDEX=0 EXMEM=0 MEMWB=0 x1=0 x2=0 x3=0 x4=0 retiredInst=0 stall=0 fwd=0 flush=0 icHit=0 icMiss=0 ibusReq=0 align=0
+[PipelineMiniCPU] cycle=3 pc=0x0 IFID=0 IDEX=0 EXMEM=0 MEMWB=0 x1=0 x2=0 x3=0 x4=0 retiredInst=0 stall=0 fwd=0 flush=0 icHit=0 icMiss=1 ibusReq=1 align=0
+[PipelineMiniCPU] cycle=4 pc=0x0 IFID=0 IDEX=0 EXMEM=0 MEMWB=0 x1=0 x2=0 x3=0 x4=0 retiredInst=0 stall=0 fwd=0 flush=0 icHit=0 icMiss=1 ibusReq=1 align=0
+[PipelineMiniCPU] cycle=5 pc=0x4 IFID=0 IDEX=0 EXMEM=0 MEMWB=0 x1=0 x2=0 x3=0 x4=0 retiredInst=0 stall=0 fwd=0 flush=0 icHit=0 icMiss=1 ibusReq=1 align=1
+[PipelineMiniCPU] cycle=6 pc=0x8 IFID=1 IDEX=0 EXMEM=0 MEMWB=0 x1=0 x2=0 x3=0 x4=0 retiredInst=0 stall=0 fwd=0 flush=0 icHit=0 icMiss=2 ibusReq=2 align=2
+[PipelineMiniCPU] cycle=7 pc=0xc IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=0 x2=0 x3=0 x4=0 retiredInst=0 stall=0 fwd=0 flush=0 icHit=0 icMiss=2 ibusReq=2 align=3
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=8 pc=0x10 IFID=1 IDEX=1 EXMEM=1 MEMWB=0 x1=0 x2=0 x3=0 x4=0 retiredInst=0 stall=0 fwd=0 flush=0 icHit=0 icMiss=2 ibusReq=2 align=4
+[FWD] rs1=1 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=536936448 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=9 pc=0x14 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=0 x2=0 x3=0 x4=0 retiredInst=0 stall=0 fwd=1 flush=0 icHit=0 icMiss=3 ibusReq=3 align=5
+RETIRE pc=0x00000000 instr=0x200100b7 rd=x1 data=0x20010000
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=10 pc=0x18 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936448 x2=0 x3=0 x4=0 retiredInst=1 stall=0 fwd=1 flush=0 icHit=0 icMiss=3 ibusReq=3 align=6
+RETIRE pc=0x00000004 instr=0x02008093 rd=x1 data=0x20010020
+[FWD] rs1=2 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=536936448 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=11 pc=0x1c IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=0 x3=0 x4=0 retiredInst=2 stall=0 fwd=2 flush=0 icHit=0 icMiss=3 ibusReq=3 align=7
+RETIRE pc=0x00000008 instr=0x20010137 rd=x2 data=0x20010000
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=12 pc=0x20 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936448 x3=0 x4=0 retiredInst=3 stall=0 fwd=2 flush=0 icHit=0 icMiss=3 ibusReq=3 align=8
+RETIRE pc=0x0000000c instr=0x12010113 rd=x2 data=0x20010120
+[FWD] rs1=3 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=536936448 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=13 pc=0x24 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=0 x4=0 retiredInst=4 stall=0 fwd=3 flush=0 icHit=0 icMiss=4 ibusReq=4 align=9
+RETIRE pc=0x00000010 instr=0x200101b7 rd=x3 data=0x20010000
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=14 pc=0x28 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536936448 x4=0 retiredInst=5 stall=0 fwd=3 flush=0 icHit=0 icMiss=4 ibusReq=4 align=10
+RETIRE pc=0x00000014 instr=0x42018193 rd=x3 data=0x20010420
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=15 pc=0x2c IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=0 retiredInst=6 stall=0 fwd=3 flush=0 icHit=0 icMiss=4 ibusReq=4 align=11
+RETIRE pc=0x00000018 instr=0x70000213 rd=x4 data=0x00000700
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=16 pc=0x30 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=7 stall=0 fwd=3 flush=0 icHit=0 icMiss=4 ibusReq=4 align=12
+RETIRE pc=0x0000001c instr=0x08000293 rd=x5 data=0x00000080
+[FWD] rs1=6 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=65536 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=17 pc=0x34 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=8 stall=0 fwd=4 flush=0 icHit=0 icMiss=5 ibusReq=5 align=13
+RETIRE pc=0x00000020 instr=0x00010337 rd=x6 data=0x00010000
+[PipelineMiniCPU] cycle=18 pc=0x34 IFID=1 IDEX=1 EXMEM=0 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=9 stall=1 fwd=4 flush=0 icHit=0 icMiss=5 ibusReq=5 align=13
+RETIRE pc=0x00000024 instr=0xfff30313 rd=x6 data=0x0000ffff
+[PipelineMiniCPU] cycle=19 pc=0x34 IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=10 stall=2 fwd=4 flush=0 icHit=0 icMiss=5 ibusReq=5 align=13
+[PipelineMiniCPU] cycle=20 pc=0x38 IFID=1 IDEX=1 EXMEM=1 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=10 stall=2 fwd=4 flush=0 icHit=0 icMiss=5 ibusReq=5 align=14
+[PipelineMiniCPU] cycle=21 pc=0x38 IFID=1 IDEX=1 EXMEM=0 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=10 stall=3 fwd=4 flush=0 icHit=0 icMiss=5 ibusReq=5 align=14
+RETIRE pc=0x00000028 instr=0x1042200b
+[PipelineMiniCPU] cycle=22 pc=0x38 IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=11 stall=4 fwd=4 flush=0 icHit=0 icMiss=5 ibusReq=5 align=14
+[PipelineMiniCPU] cycle=23 pc=0x3c IFID=1 IDEX=1 EXMEM=1 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=11 stall=4 fwd=4 flush=0 icHit=0 icMiss=5 ibusReq=5 align=15
+[PipelineMiniCPU] cycle=24 pc=0x3c IFID=1 IDEX=1 EXMEM=0 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=11 stall=5 fwd=4 flush=0 icHit=0 icMiss=5 ibusReq=5 align=15
+RETIRE pc=0x0000002c instr=0x1031a00b
+[PipelineMiniCPU] cycle=25 pc=0x3c IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=12 stall=6 fwd=4 flush=0 icHit=0 icMiss=5 ibusReq=5 align=15
+[PipelineMiniCPU] cycle=26 pc=0x40 IFID=1 IDEX=1 EXMEM=1 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=12 stall=6 fwd=4 flush=0 icHit=0 icMiss=5 ibusReq=5 align=16
+[PipelineMiniCPU] cycle=27 pc=0x40 IFID=1 IDEX=1 EXMEM=0 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=12 stall=7 fwd=4 flush=0 icHit=0 icMiss=5 ibusReq=5 align=16
+RETIRE pc=0x00000030 instr=0x1052a00b
+[PipelineMiniCPU] cycle=28 pc=0x40 IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=13 stall=8 fwd=4 flush=0 icHit=0 icMiss=5 ibusReq=5 align=16
+[PipelineMiniCPU] cycle=29 pc=0x44 IFID=1 IDEX=1 EXMEM=1 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=13 stall=8 fwd=4 flush=0 icHit=0 icMiss=6 ibusReq=6 align=17
+[PipelineMiniCPU] cycle=30 pc=0x44 IFID=1 IDEX=1 EXMEM=0 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=13 stall=9 fwd=4 flush=0 icHit=0 icMiss=6 ibusReq=6 align=17
+RETIRE pc=0x00000034 instr=0x1063200b
+[PipelineMiniCPU] cycle=31 pc=0x44 IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=14 stall=10 fwd=4 flush=0 icHit=0 icMiss=6 ibusReq=6 align=17
+[PipelineMiniCPU] cycle=32 pc=0x48 IFID=1 IDEX=1 EXMEM=1 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=14 stall=10 fwd=4 flush=0 icHit=0 icMiss=6 ibusReq=6 align=18
+[PipelineMiniCPU] cycle=33 pc=0x48 IFID=1 IDEX=1 EXMEM=0 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=14 stall=11 fwd=4 flush=0 icHit=0 icMiss=6 ibusReq=6 align=18
+RETIRE pc=0x00000038 instr=0x002083eb rd=x7 data=0x00000003
+[PipelineMiniCPU] cycle=34 pc=0x48 IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=15 stall=12 fwd=4 flush=0 icHit=0 icMiss=6 ibusReq=6 align=18
+[PipelineMiniCPU] cycle=35 pc=0x4c IFID=1 IDEX=1 EXMEM=1 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=15 stall=12 fwd=4 flush=0 icHit=0 icMiss=6 ibusReq=6 align=19
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=3 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=36 pc=0x3c IFID=0 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=15 stall=12 fwd=5 flush=1 icHit=0 icMiss=6 ibusReq=6 align=19
+RETIRE pc=0x0000003c instr=0x1000358b rd=x11 data=0x00000003
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=1 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=37 pc=0x3c IFID=0 IDEX=0 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=16 stall=12 fwd=6 flush=1 icHit=0 icMiss=7 ibusReq=7 align=19
+RETIRE pc=0x00000040 instr=0x0015f593 rd=x11 data=0x00000001
+[PipelineMiniCPU] cycle=38 pc=0x3c IFID=0 IDEX=0 EXMEM=0 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=17 stall=12 fwd=6 flush=1 icHit=0 icMiss=7 ibusReq=7 align=19
+RETIRE pc=0x00000044 instr=0xfe059ce3
+[PipelineMiniCPU] cycle=39 pc=0x40 IFID=0 IDEX=0 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=18 stall=12 fwd=6 flush=1 icHit=0 icMiss=7 ibusReq=7 align=20
+[PipelineMiniCPU] cycle=40 pc=0x40 IFID=1 IDEX=0 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=18 stall=12 fwd=6 flush=1 icHit=0 icMiss=8 ibusReq=8 align=20
+[PipelineMiniCPU] cycle=41 pc=0x40 IFID=0 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=18 stall=12 fwd=6 flush=1 icHit=0 icMiss=8 ibusReq=8 align=20
+[PipelineMiniCPU] cycle=42 pc=0x40 IFID=0 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=18 stall=13 fwd=6 flush=1 icHit=0 icMiss=8 ibusReq=8 align=20
+[PipelineMiniCPU] cycle=43 pc=0x40 IFID=0 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=18 stall=14 fwd=6 flush=1 icHit=0 icMiss=8 ibusReq=8 align=20
+[PipelineMiniCPU] cycle=44 pc=0x44 IFID=0 IDEX=0 EXMEM=1 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=18 stall=14 fwd=6 flush=1 icHit=0 icMiss=8 ibusReq=8 align=21
+[PipelineMiniCPU] cycle=45 pc=0x48 IFID=1 IDEX=0 EXMEM=0 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=18 stall=14 fwd=6 flush=1 icHit=0 icMiss=9 ibusReq=9 align=22
+RETIRE pc=0x0000003c instr=0x1000358b rd=x11 data=0x00000002
+[PipelineMiniCPU] cycle=46 pc=0x4c IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=19 stall=14 fwd=6 flush=1 icHit=0 icMiss=9 ibusReq=9 align=23
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=2 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=47 pc=0x50 IFID=1 IDEX=1 EXMEM=1 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=19 stall=14 fwd=6 flush=1 icHit=0 icMiss=9 ibusReq=9 align=24
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=48 pc=0x54 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=19 stall=14 fwd=7 flush=1 icHit=0 icMiss=10 ibusReq=10 align=25
+RETIRE pc=0x00000040 instr=0x0015f593 rd=x11 data=0x00000000
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=49 pc=0x58 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=20 stall=14 fwd=7 flush=1 icHit=0 icMiss=10 ibusReq=10 align=26
+RETIRE pc=0x00000044 instr=0xfe059ce3
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=536936448 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=50 pc=0x5c IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=21 stall=14 fwd=8 flush=1 icHit=0 icMiss=10 ibusReq=10 align=27
+RETIRE pc=0x00000048 instr=0x20010437 rd=x8 data=0x20010000
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=51 pc=0x60 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=22 stall=14 fwd=8 flush=1 icHit=0 icMiss=10 ibusReq=10 align=28
+RETIRE pc=0x0000004c instr=0x42040413 rd=x8 data=0x20010420
+[FWD] rs1=9 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=536936448 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=52 pc=0x64 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=23 stall=14 fwd=9 flush=1 icHit=0 icMiss=11 ibusReq=11 align=29
+RETIRE pc=0x00000050 instr=0x200104b7 rd=x9 data=0x20010000
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=53 pc=0x68 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=24 stall=14 fwd=9 flush=1 icHit=0 icMiss=11 ibusReq=11 align=30
+RETIRE pc=0x00000054 instr=0x62048493 rd=x9 data=0x20010620
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=54 pc=0x6c IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=25 stall=14 fwd=9 flush=1 icHit=0 icMiss=11 ibusReq=11 align=31
+RETIRE pc=0x00000058 instr=0x00000513 rd=x10 data=0x00000000
+[PipelineMiniCPU] cycle=55 pc=0x6c IFID=1 IDEX=1 EXMEM=0 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=26 stall=15 fwd=9 flush=1 icHit=0 icMiss=11 ibusReq=11 align=31
+RETIRE pc=0x0000005c instr=0x00400593 rd=x11 data=0x00000004
+[PipelineMiniCPU] cycle=56 pc=0x6c IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=27 stall=16 fwd=9 flush=1 icHit=0 icMiss=11 ibusReq=11 align=31
+[PipelineMiniCPU] cycle=57 pc=0x70 IFID=1 IDEX=1 EXMEM=1 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=27 stall=16 fwd=9 flush=1 icHit=0 icMiss=11 ibusReq=11 align=32
+[PipelineMiniCPU] cycle=58 pc=0x70 IFID=1 IDEX=1 EXMEM=0 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=27 stall=17 fwd=9 flush=1 icHit=0 icMiss=11 ibusReq=11 align=32
+RETIRE pc=0x00000060 instr=0x00042603 rd=x12 data=0xfefefefe
+[PipelineMiniCPU] cycle=59 pc=0x70 IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=28 stall=18 fwd=9 flush=1 icHit=0 icMiss=11 ibusReq=11 align=32
+[PipelineMiniCPU] cycle=60 pc=0x74 IFID=1 IDEX=1 EXMEM=1 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=28 stall=18 fwd=9 flush=1 icHit=0 icMiss=12 ibusReq=12 align=33
+[FWD] rs1=12 rs2=13 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=4278124286 op_b=4278124286 op_c=0
+[PipelineMiniCPU] cycle=61 pc=0x78 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=28 stall=18 fwd=10 flush=1 icHit=0 icMiss=12 ibusReq=12 align=34
+RETIRE pc=0x00000064 instr=0x0004a683 rd=x13 data=0xfefefefe
+[FWD] rs1=10 rs2=12 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=62 pc=0x7c IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=29 stall=18 fwd=11 flush=1 icHit=0 icMiss=12 ibusReq=12 align=35
+RETIRE pc=0x00000068 instr=0x00d64633 rd=x12 data=0x00000000
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536937504 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=63 pc=0x80 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=30 stall=18 fwd=11 flush=1 icHit=0 icMiss=12 ibusReq=12 align=36
+RETIRE pc=0x0000006c instr=0x00c56533 rd=x10 data=0x00000000
+[FWD] rs1=9 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536938016 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=64 pc=0x84 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=31 stall=18 fwd=11 flush=1 icHit=0 icMiss=12 ibusReq=12 align=37
+RETIRE pc=0x00000070 instr=0x00440413 rd=x8 data=0x20010424
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=4 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=65 pc=0x60 IFID=0 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=32 stall=18 fwd=11 flush=2 icHit=0 icMiss=12 ibusReq=12 align=37
+RETIRE pc=0x00000074 instr=0x00448493 rd=x9 data=0x20010624
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=3 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=66 pc=0x60 IFID=0 IDEX=0 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=33 stall=18 fwd=12 flush=2 icHit=0 icMiss=13 ibusReq=13 align=37
+RETIRE pc=0x00000078 instr=0xfff58593 rd=x11 data=0x00000003
+[PipelineMiniCPU] cycle=67 pc=0x60 IFID=0 IDEX=0 EXMEM=0 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=34 stall=18 fwd=12 flush=2 icHit=0 icMiss=13 ibusReq=13 align=37
+RETIRE pc=0x0000007c instr=0xfe0592e3
+[PipelineMiniCPU] cycle=68 pc=0x64 IFID=0 IDEX=0 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=35 stall=18 fwd=12 flush=2 icHit=0 icMiss=13 ibusReq=13 align=38
+[PipelineMiniCPU] cycle=69 pc=0x68 IFID=1 IDEX=0 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=35 stall=18 fwd=12 flush=2 icHit=0 icMiss=14 ibusReq=14 align=39
+[PipelineMiniCPU] cycle=70 pc=0x6c IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=35 stall=18 fwd=12 flush=2 icHit=0 icMiss=14 ibusReq=14 align=40
+[PipelineMiniCPU] cycle=71 pc=0x6c IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=35 stall=19 fwd=12 flush=2 icHit=0 icMiss=14 ibusReq=14 align=40
+[PipelineMiniCPU] cycle=72 pc=0x6c IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=35 stall=20 fwd=12 flush=2 icHit=0 icMiss=14 ibusReq=14 align=40
+[PipelineMiniCPU] cycle=73 pc=0x70 IFID=1 IDEX=1 EXMEM=1 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=35 stall=20 fwd=12 flush=2 icHit=0 icMiss=14 ibusReq=14 align=41
+[PipelineMiniCPU] cycle=74 pc=0x70 IFID=1 IDEX=1 EXMEM=0 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=35 stall=21 fwd=12 flush=2 icHit=0 icMiss=14 ibusReq=14 align=41
+RETIRE pc=0x00000060 instr=0x00042603 rd=x12 data=0xfefefefe
+[PipelineMiniCPU] cycle=75 pc=0x70 IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=36 stall=22 fwd=12 flush=2 icHit=0 icMiss=14 ibusReq=14 align=41
+[PipelineMiniCPU] cycle=76 pc=0x74 IFID=1 IDEX=1 EXMEM=1 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=36 stall=22 fwd=12 flush=2 icHit=0 icMiss=15 ibusReq=15 align=42
+[FWD] rs1=12 rs2=13 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=4278124286 op_b=4278124286 op_c=0
+[PipelineMiniCPU] cycle=77 pc=0x78 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=36 stall=22 fwd=13 flush=2 icHit=0 icMiss=15 ibusReq=15 align=43
+RETIRE pc=0x00000064 instr=0x0004a683 rd=x13 data=0xfefefefe
+[FWD] rs1=10 rs2=12 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=78 pc=0x7c IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=37 stall=22 fwd=14 flush=2 icHit=0 icMiss=15 ibusReq=15 align=44
+RETIRE pc=0x00000068 instr=0x00d64633 rd=x12 data=0x00000000
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536937508 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=79 pc=0x80 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=38 stall=22 fwd=14 flush=2 icHit=0 icMiss=15 ibusReq=15 align=45
+RETIRE pc=0x0000006c instr=0x00c56533 rd=x10 data=0x00000000
+[FWD] rs1=9 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536938020 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=80 pc=0x84 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=39 stall=22 fwd=14 flush=2 icHit=0 icMiss=15 ibusReq=15 align=46
+RETIRE pc=0x00000070 instr=0x00440413 rd=x8 data=0x20010428
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=3 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=81 pc=0x60 IFID=0 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=40 stall=22 fwd=14 flush=3 icHit=0 icMiss=15 ibusReq=15 align=46
+RETIRE pc=0x00000074 instr=0x00448493 rd=x9 data=0x20010628
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=2 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=82 pc=0x60 IFID=0 IDEX=0 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=41 stall=22 fwd=15 flush=3 icHit=0 icMiss=16 ibusReq=16 align=46
+RETIRE pc=0x00000078 instr=0xfff58593 rd=x11 data=0x00000002
+[PipelineMiniCPU] cycle=83 pc=0x60 IFID=0 IDEX=0 EXMEM=0 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=42 stall=22 fwd=15 flush=3 icHit=0 icMiss=16 ibusReq=16 align=46
+RETIRE pc=0x0000007c instr=0xfe0592e3
+[PipelineMiniCPU] cycle=84 pc=0x64 IFID=0 IDEX=0 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=43 stall=22 fwd=15 flush=3 icHit=0 icMiss=16 ibusReq=16 align=47
+[PipelineMiniCPU] cycle=85 pc=0x68 IFID=1 IDEX=0 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=43 stall=22 fwd=15 flush=3 icHit=0 icMiss=17 ibusReq=17 align=48
+[PipelineMiniCPU] cycle=86 pc=0x6c IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=43 stall=22 fwd=15 flush=3 icHit=0 icMiss=17 ibusReq=17 align=49
+[PipelineMiniCPU] cycle=87 pc=0x6c IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=43 stall=23 fwd=15 flush=3 icHit=0 icMiss=17 ibusReq=17 align=49
+[PipelineMiniCPU] cycle=88 pc=0x6c IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=43 stall=24 fwd=15 flush=3 icHit=0 icMiss=17 ibusReq=17 align=49
+[PipelineMiniCPU] cycle=89 pc=0x70 IFID=1 IDEX=1 EXMEM=1 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=43 stall=24 fwd=15 flush=3 icHit=0 icMiss=17 ibusReq=17 align=50
+[PipelineMiniCPU] cycle=90 pc=0x70 IFID=1 IDEX=1 EXMEM=0 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=43 stall=25 fwd=15 flush=3 icHit=0 icMiss=17 ibusReq=17 align=50
+RETIRE pc=0x00000060 instr=0x00042603 rd=x12 data=0xfefefefe
+[PipelineMiniCPU] cycle=91 pc=0x70 IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=44 stall=26 fwd=15 flush=3 icHit=0 icMiss=17 ibusReq=17 align=50
+[PipelineMiniCPU] cycle=92 pc=0x74 IFID=1 IDEX=1 EXMEM=1 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=44 stall=26 fwd=15 flush=3 icHit=0 icMiss=18 ibusReq=18 align=51
+[FWD] rs1=12 rs2=13 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=4278124286 op_b=4278124286 op_c=0
+[PipelineMiniCPU] cycle=93 pc=0x78 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=44 stall=26 fwd=16 flush=3 icHit=0 icMiss=18 ibusReq=18 align=52
+RETIRE pc=0x00000064 instr=0x0004a683 rd=x13 data=0xfefefefe
+[FWD] rs1=10 rs2=12 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=94 pc=0x7c IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=45 stall=26 fwd=17 flush=3 icHit=0 icMiss=18 ibusReq=18 align=53
+RETIRE pc=0x00000068 instr=0x00d64633 rd=x12 data=0x00000000
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536937512 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=95 pc=0x80 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=46 stall=26 fwd=17 flush=3 icHit=0 icMiss=18 ibusReq=18 align=54
+RETIRE pc=0x0000006c instr=0x00c56533 rd=x10 data=0x00000000
+[FWD] rs1=9 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536938024 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=96 pc=0x84 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=47 stall=26 fwd=17 flush=3 icHit=0 icMiss=18 ibusReq=18 align=55
+RETIRE pc=0x00000070 instr=0x00440413 rd=x8 data=0x2001042c
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=2 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=97 pc=0x60 IFID=0 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=48 stall=26 fwd=17 flush=4 icHit=0 icMiss=18 ibusReq=18 align=55
+RETIRE pc=0x00000074 instr=0x00448493 rd=x9 data=0x2001062c
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=1 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=98 pc=0x60 IFID=0 IDEX=0 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=49 stall=26 fwd=18 flush=4 icHit=0 icMiss=19 ibusReq=19 align=55
+RETIRE pc=0x00000078 instr=0xfff58593 rd=x11 data=0x00000001
+[PipelineMiniCPU] cycle=99 pc=0x60 IFID=0 IDEX=0 EXMEM=0 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=50 stall=26 fwd=18 flush=4 icHit=0 icMiss=19 ibusReq=19 align=55
+RETIRE pc=0x0000007c instr=0xfe0592e3
+[PipelineMiniCPU] cycle=100 pc=0x64 IFID=0 IDEX=0 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=51 stall=26 fwd=18 flush=4 icHit=0 icMiss=19 ibusReq=19 align=56
+[PipelineMiniCPU] cycle=101 pc=0x68 IFID=1 IDEX=0 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=51 stall=26 fwd=18 flush=4 icHit=0 icMiss=20 ibusReq=20 align=57
+[PipelineMiniCPU] cycle=102 pc=0x6c IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=51 stall=26 fwd=18 flush=4 icHit=0 icMiss=20 ibusReq=20 align=58
+[PipelineMiniCPU] cycle=103 pc=0x6c IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=51 stall=27 fwd=18 flush=4 icHit=0 icMiss=20 ibusReq=20 align=58
+[PipelineMiniCPU] cycle=104 pc=0x6c IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=51 stall=28 fwd=18 flush=4 icHit=0 icMiss=20 ibusReq=20 align=58
+[PipelineMiniCPU] cycle=105 pc=0x70 IFID=1 IDEX=1 EXMEM=1 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=51 stall=28 fwd=18 flush=4 icHit=0 icMiss=20 ibusReq=20 align=59
+[PipelineMiniCPU] cycle=106 pc=0x70 IFID=1 IDEX=1 EXMEM=0 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=51 stall=29 fwd=18 flush=4 icHit=0 icMiss=20 ibusReq=20 align=59
+RETIRE pc=0x00000060 instr=0x00042603 rd=x12 data=0xfefefefe
+[PipelineMiniCPU] cycle=107 pc=0x70 IFID=1 IDEX=1 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=52 stall=30 fwd=18 flush=4 icHit=0 icMiss=20 ibusReq=20 align=59
+[PipelineMiniCPU] cycle=108 pc=0x74 IFID=1 IDEX=1 EXMEM=1 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=52 stall=30 fwd=18 flush=4 icHit=0 icMiss=21 ibusReq=21 align=60
+[FWD] rs1=12 rs2=13 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=4278124286 op_b=4278124286 op_c=0
+[PipelineMiniCPU] cycle=109 pc=0x78 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=52 stall=30 fwd=19 flush=4 icHit=0 icMiss=21 ibusReq=21 align=61
+RETIRE pc=0x00000064 instr=0x0004a683 rd=x13 data=0xfefefefe
+[FWD] rs1=10 rs2=12 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=110 pc=0x7c IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=53 stall=30 fwd=20 flush=4 icHit=0 icMiss=21 ibusReq=21 align=62
+RETIRE pc=0x00000068 instr=0x00d64633 rd=x12 data=0x00000000
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536937516 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=111 pc=0x80 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=54 stall=30 fwd=20 flush=4 icHit=0 icMiss=21 ibusReq=21 align=63
+RETIRE pc=0x0000006c instr=0x00c56533 rd=x10 data=0x00000000
+[FWD] rs1=9 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536938028 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=112 pc=0x84 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=55 stall=30 fwd=20 flush=4 icHit=0 icMiss=21 ibusReq=21 align=64
+RETIRE pc=0x00000070 instr=0x00440413 rd=x8 data=0x20010430
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=1 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=113 pc=0x84 IFID=1 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=56 stall=30 fwd=20 flush=4 icHit=0 icMiss=21 ibusReq=21 align=64
+RETIRE pc=0x00000074 instr=0x00448493 rd=x9 data=0x20010630
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=114 pc=0x84 IFID=0 IDEX=1 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=57 stall=30 fwd=21 flush=4 icHit=0 icMiss=21 ibusReq=21 align=64
+RETIRE pc=0x00000078 instr=0xfff58593 rd=x11 data=0x00000000
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[PipelineMiniCPU] cycle=115 pc=0x84 IFID=0 IDEX=0 EXMEM=1 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=58 stall=30 fwd=21 flush=4 icHit=0 icMiss=21 ibusReq=21 align=64
+RETIRE pc=0x0000007c instr=0xfe0592e3
+[PipelineMiniCPU] cycle=116 pc=0x84 IFID=0 IDEX=0 EXMEM=0 MEMWB=1 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=59 stall=30 fwd=21 flush=4 icHit=0 icMiss=21 ibusReq=21 align=64
+RETIRE pc=0x00000080 instr=0x00100073
+[PipelineMiniCPU] cycle=117 pc=0x84 IFID=0 IDEX=0 EXMEM=0 MEMWB=0 x1=536936480 x2=536936736 x3=536937504 x4=1792 retiredInst=60 stall=30 fwd=21 flush=4 icHit=0 icMiss=21 ibusReq=21 align=64
+Exiting @ tick 1270000 because PipelineMiniCPU completed test

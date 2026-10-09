@@ -1,0 +1,10 @@
+{
+  "files": {
+    "build/RISCV/gem5.opt": "fee4ac02d3667ffed37d2c1e35bf23ac2e255f44fba4df0d123c1ce8e61d6a33",
+    "test_by_agent/dual_veu_maxpool/run_partition.py": "b086fe070f1e8f383319899bcbb9f3ecc19eee4447b9b65c3d796438a9c1e390",
+    "test_by_agent/dual_veu_maxpool/run.py": "21f37c9cfad007392bd2e8c318efcc0cd5077e8657a240f81f91be2c5cd6ae4f"
+  },
+  "preload_excluded": "Input sharding/placement, identity and reference preloaded; no timed input packing or final shard assembly",
+  "baseline": "Same physical shards, same SAU operations, one VEU serial versus two VEUs in distinct banks",
+  "unsupported_original_shape": "1x32x32 cannot split into two shards with H/W each divisible by 32"
+}

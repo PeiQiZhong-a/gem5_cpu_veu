@@ -1,0 +1,13 @@
+vadd_m0_q8_same_n1 PASS 67 36
+vadd_m0_q8_same_n2 PASS 92 36
+vadd_m0_q8_ab_y_n1 PASS 67 36
+vadd_m0_q8_ab_y_n2 PASS 92 35
+vadd_m0_q8_partition_n1 PASS 100 72
+vadd_m0_q8_partition_n2 PASS 92 35
+vmul_m0_q8_same_n1 PASS 67 37
+vmul_m0_q8_same_n2 PASS 92 38
+vmul_m0_q8_ab_y_n1 PASS 67 37
+vmul_m0_q8_ab_y_n2 PASS 92 35
+vmul_m0_q8_partition_n1 PASS 100 72
+vmul_m0_q8_partition_n2 PASS 92 35
+ALL 12 gem5 E2E cases PASS

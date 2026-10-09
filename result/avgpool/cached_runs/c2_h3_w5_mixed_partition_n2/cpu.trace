@@ -1,0 +1,471 @@
+# brs-cycle-trace-v2 source=gem5 sampling=evaluate-before-clock platform=rtl-npu-lpnpu-mikui-decompress-dma reset_edges=10 trace_mode=compact
+edge=1 reset=1 cpu_cycle=0
+edge=2 reset=1 cpu_cycle=0
+edge=3 reset=1 cpu_cycle=0
+edge=4 reset=1 cpu_cycle=0
+edge=5 reset=1 cpu_cycle=0
+edge=6 reset=1 cpu_cycle=0
+edge=7 reset=1 cpu_cycle=0
+edge=8 reset=1 cpu_cycle=0
+edge=9 reset=1 cpu_cycle=0
+edge=10 reset=1 cpu_cycle=0
+edge=11 reset=0 cpu_cycle=0 cpu_pc=0x0
+edge=12 reset=0 cpu_cycle=1 cpu_pc=0x0
+edge=13 reset=0 cpu_cycle=2 cpu_pc=0x0
+edge=14 reset=0 cpu_cycle=3 cpu_pc=0x0
+edge=15 reset=0 cpu_cycle=4 cpu_pc=0x4
+edge=16 reset=0 cpu_cycle=5 cpu_pc=0x8
+edge=17 reset=0 cpu_cycle=6 cpu_pc=0xc
+edge=18 reset=0 cpu_cycle=7 cpu_pc=0x10
+edge=19 reset=0 cpu_cycle=8 cpu_pc=0x14
+edge=20 reset=0 cpu_cycle=9 cpu_pc=0x18 retire=1 retire_pc=0x0 retire_instr=0x100d13 wb_we=1 wb_fp=0 wb_rd=26 wb_data=0x1
+edge=21 reset=0 cpu_cycle=10 cpu_pc=0x1c retire=1 retire_pc=0x4 retire_instr=0x20010737 wb_we=1 wb_fp=0 wb_rd=14 wb_data=0x20010000
+edge=22 reset=0 cpu_cycle=11 cpu_pc=0x20 retire=1 retire_pc=0x8 retire_instr=0x70713 wb_we=1 wb_fp=0 wb_rd=14 wb_data=0x20010000
+edge=23 reset=0 cpu_cycle=12 cpu_pc=0x24 retire=1 retire_pc=0xc retire_instr=0x20015837 wb_we=1 wb_fp=0 wb_rd=16 wb_data=0x20015000
+edge=24 reset=0 cpu_cycle=13 cpu_pc=0x28 retire=1 retire_pc=0x10 retire_instr=0x80813 wb_we=1 wb_fp=0 wb_rd=16 wb_data=0x20015000
+edge=25 reset=0 cpu_cycle=14 cpu_pc=0x2c retire=1 retire_pc=0x14 retire_instr=0x20014a37 wb_we=1 wb_fp=0 wb_rd=20 wb_data=0x20014000
+edge=26 reset=0 cpu_cycle=15 cpu_pc=0x30 retire=1 retire_pc=0x18 retire_instr=0xa0a13 wb_we=1 wb_fp=0 wb_rd=20 wb_data=0x20014000
+edge=27 reset=0 cpu_cycle=16 cpu_pc=0x30 retire=1 retire_pc=0x1c retire_instr=0x20014c37 wb_we=1 wb_fp=0 wb_rd=24 wb_data=0x20014000
+edge=28 reset=0 cpu_cycle=17 cpu_pc=0x30 retire=1 retire_pc=0x20 retire_instr=0x100c0c13 wb_we=1 wb_fp=0 wb_rd=24 wb_data=0x20014100
+edge=29 reset=0 cpu_cycle=18 cpu_pc=0x34
+edge=30 reset=0 cpu_cycle=19 cpu_pc=0x34
+edge=31 reset=0 cpu_cycle=20 cpu_pc=0x34 retire=1 retire_pc=0x24 retire_instr=0xa0223 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=32 reset=0 cpu_cycle=21 cpu_pc=0x38
+edge=33 reset=0 cpu_cycle=22 cpu_pc=0x38
+edge=34 reset=0 cpu_cycle=23 cpu_pc=0x38 retire=1 retire_pc=0x28 retire_instr=0xa02a3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=35 reset=0 cpu_cycle=24 cpu_pc=0x3c
+edge=36 reset=0 cpu_cycle=25 cpu_pc=0x3c
+edge=37 reset=0 cpu_cycle=26 cpu_pc=0x3c retire=1 retire_pc=0x2c retire_instr=0xa0323 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=38 reset=0 cpu_cycle=27 cpu_pc=0x40
+edge=39 reset=0 cpu_cycle=28 cpu_pc=0x40
+edge=40 reset=0 cpu_cycle=29 cpu_pc=0x40 retire=1 retire_pc=0x30 retire_instr=0xa03a3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=41 reset=0 cpu_cycle=30 cpu_pc=0x44
+edge=42 reset=0 cpu_cycle=31 cpu_pc=0x44
+edge=43 reset=0 cpu_cycle=32 cpu_pc=0x44 retire=1 retire_pc=0x34 retire_instr=0xa0423 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=44 reset=0 cpu_cycle=33 cpu_pc=0x48
+edge=45 reset=0 cpu_cycle=34 cpu_pc=0x48
+edge=46 reset=0 cpu_cycle=35 cpu_pc=0x48 retire=1 retire_pc=0x38 retire_instr=0xa04a3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=47 reset=0 cpu_cycle=36 cpu_pc=0x4c
+edge=48 reset=0 cpu_cycle=37 cpu_pc=0x4c
+edge=49 reset=0 cpu_cycle=38 cpu_pc=0x4c retire=1 retire_pc=0x3c retire_instr=0xa0523 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=50 reset=0 cpu_cycle=39 cpu_pc=0x50
+edge=51 reset=0 cpu_cycle=40 cpu_pc=0x50
+edge=52 reset=0 cpu_cycle=41 cpu_pc=0x50 retire=1 retire_pc=0x40 retire_instr=0xa05a3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=53 reset=0 cpu_cycle=42 cpu_pc=0x54
+edge=54 reset=0 cpu_cycle=43 cpu_pc=0x54
+edge=55 reset=0 cpu_cycle=44 cpu_pc=0x54 retire=1 retire_pc=0x44 retire_instr=0xa0623 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=56 reset=0 cpu_cycle=45 cpu_pc=0x58
+edge=57 reset=0 cpu_cycle=46 cpu_pc=0x58
+edge=58 reset=0 cpu_cycle=47 cpu_pc=0x58 retire=1 retire_pc=0x48 retire_instr=0xa06a3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=59 reset=0 cpu_cycle=48 cpu_pc=0x5c
+edge=60 reset=0 cpu_cycle=49 cpu_pc=0x5c
+edge=61 reset=0 cpu_cycle=50 cpu_pc=0x5c retire=1 retire_pc=0x4c retire_instr=0xa0723 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=62 reset=0 cpu_cycle=51 cpu_pc=0x60
+edge=63 reset=0 cpu_cycle=52 cpu_pc=0x64
+edge=64 reset=0 cpu_cycle=53 cpu_pc=0x68 retire=1 retire_pc=0x50 retire_instr=0xa07a3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=65 reset=0 cpu_cycle=54 cpu_pc=0x6c retire=1 retire_pc=0x54 retire_instr=0x200187b7 wb_we=1 wb_fp=0 wb_rd=15 wb_data=0x20018000
+edge=66 reset=0 cpu_cycle=55 cpu_pc=0x70 retire=1 retire_pc=0x58 retire_instr=0x78793 wb_we=1 wb_fp=0 wb_rd=15 wb_data=0x20018000
+edge=67 reset=0 cpu_cycle=56 cpu_pc=0x74 retire=1 retire_pc=0x5c retire_instr=0x2001e8b7 wb_we=1 wb_fp=0 wb_rd=17 wb_data=0x2001e000
+edge=68 reset=0 cpu_cycle=57 cpu_pc=0x78 retire=1 retire_pc=0x60 retire_instr=0x88893 wb_we=1 wb_fp=0 wb_rd=17 wb_data=0x2001e000
+edge=69 reset=0 cpu_cycle=58 cpu_pc=0x7c retire=1 retire_pc=0x64 retire_instr=0x2001cab7 wb_we=1 wb_fp=0 wb_rd=21 wb_data=0x2001c000
+edge=70 reset=0 cpu_cycle=59 cpu_pc=0x80 retire=1 retire_pc=0x68 retire_instr=0x20a8a93 wb_we=1 wb_fp=0 wb_rd=21 wb_data=0x2001c020
+edge=71 reset=0 cpu_cycle=60 cpu_pc=0x80 retire=1 retire_pc=0x6c retire_instr=0x2001ccb7 wb_we=1 wb_fp=0 wb_rd=25 wb_data=0x2001c000
+edge=72 reset=0 cpu_cycle=61 cpu_pc=0x80 retire=1 retire_pc=0x70 retire_instr=0x120c8c93 wb_we=1 wb_fp=0 wb_rd=25 wb_data=0x2001c120
+edge=73 reset=0 cpu_cycle=62 cpu_pc=0x84
+edge=74 reset=0 cpu_cycle=63 cpu_pc=0x84
+edge=75 reset=0 cpu_cycle=64 cpu_pc=0x84 retire=1 retire_pc=0x74 retire_instr=0xa8223 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=76 reset=0 cpu_cycle=65 cpu_pc=0x88
+edge=77 reset=0 cpu_cycle=66 cpu_pc=0x88
+edge=78 reset=0 cpu_cycle=67 cpu_pc=0x88 retire=1 retire_pc=0x78 retire_instr=0xa82a3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=79 reset=0 cpu_cycle=68 cpu_pc=0x8c
+edge=80 reset=0 cpu_cycle=69 cpu_pc=0x8c
+edge=81 reset=0 cpu_cycle=70 cpu_pc=0x8c retire=1 retire_pc=0x7c retire_instr=0xa8323 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=82 reset=0 cpu_cycle=71 cpu_pc=0x90
+edge=83 reset=0 cpu_cycle=72 cpu_pc=0x90
+edge=84 reset=0 cpu_cycle=73 cpu_pc=0x90 retire=1 retire_pc=0x80 retire_instr=0xa83a3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=85 reset=0 cpu_cycle=74 cpu_pc=0x94
+edge=86 reset=0 cpu_cycle=75 cpu_pc=0x94
+edge=87 reset=0 cpu_cycle=76 cpu_pc=0x94 retire=1 retire_pc=0x84 retire_instr=0xa8423 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=88 reset=0 cpu_cycle=77 cpu_pc=0x98
+edge=89 reset=0 cpu_cycle=78 cpu_pc=0x98
+edge=90 reset=0 cpu_cycle=79 cpu_pc=0x98 retire=1 retire_pc=0x88 retire_instr=0xa84a3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=91 reset=0 cpu_cycle=80 cpu_pc=0x9c
+edge=92 reset=0 cpu_cycle=81 cpu_pc=0x9c
+edge=93 reset=0 cpu_cycle=82 cpu_pc=0x9c retire=1 retire_pc=0x8c retire_instr=0xa8523 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=94 reset=0 cpu_cycle=83 cpu_pc=0xa0
+edge=95 reset=0 cpu_cycle=84 cpu_pc=0xa0
+edge=96 reset=0 cpu_cycle=85 cpu_pc=0xa0 retire=1 retire_pc=0x90 retire_instr=0xa85a3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=97 reset=0 cpu_cycle=86 cpu_pc=0xa4
+edge=98 reset=0 cpu_cycle=87 cpu_pc=0xa4
+edge=99 reset=0 cpu_cycle=88 cpu_pc=0xa4 retire=1 retire_pc=0x94 retire_instr=0xa8623 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=100 reset=0 cpu_cycle=89 cpu_pc=0xa8
+edge=101 reset=0 cpu_cycle=90 cpu_pc=0xa8
+edge=102 reset=0 cpu_cycle=91 cpu_pc=0xa8 retire=1 retire_pc=0x98 retire_instr=0xa86a3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=103 reset=0 cpu_cycle=92 cpu_pc=0xac
+edge=104 reset=0 cpu_cycle=93 cpu_pc=0xac
+edge=105 reset=0 cpu_cycle=94 cpu_pc=0xac retire=1 retire_pc=0x9c retire_instr=0xa8723 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=106 reset=0 cpu_cycle=95 cpu_pc=0xb0
+edge=107 reset=0 cpu_cycle=96 cpu_pc=0xb4
+edge=108 reset=0 cpu_cycle=97 cpu_pc=0xb8 retire=1 retire_pc=0xa0 retire_instr=0xa87a3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=109 reset=0 cpu_cycle=98 cpu_pc=0xb8 retire=1 retire_pc=0xa4 retire_instr=0x400d93 wb_we=1 wb_fp=0 wb_rd=27 wb_data=0x4
+edge=110 reset=0 cpu_cycle=99 cpu_pc=0xb8 hc_req=1 hc_addr=0x108 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x0 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0xa8 retire_instr=0x293 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0x0
+edge=111 reset=0 cpu_cycle=100 cpu_pc=0xbc hc_req=1 hc_addr=0x108 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x0 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x108 hc_target=1 hc_rdata=0x0
+edge=112 reset=0 cpu_cycle=101 cpu_pc=0xc0
+edge=113 reset=0 cpu_cycle=102 cpu_pc=0xc0 retire=1 retire_pc=0xac retire_instr=0x1082a00b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=114 reset=0 cpu_cycle=103 cpu_pc=0xc0 hc_req=1 hc_addr=0x104 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x700 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0xb0 retire_instr=0x70000293 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0x700
+edge=115 reset=0 cpu_cycle=104 cpu_pc=0xc4 hc_req=1 hc_addr=0x104 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x700 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x104 hc_target=1 hc_rdata=0x0
+edge=116 reset=0 cpu_cycle=105 cpu_pc=0xc8
+edge=117 reset=0 cpu_cycle=106 cpu_pc=0xcc retire=1 retire_pc=0xb4 retire_instr=0x1042a00b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=118 reset=0 cpu_cycle=107 cpu_pc=0xcc retire=1 retire_pc=0xb8 retire_instr=0x102b7 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0x10000
+edge=119 reset=0 cpu_cycle=108 cpu_pc=0xcc hc_req=1 hc_addr=0x106 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0xffff hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0xbc retire_instr=0xfff28293 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0xffff
+edge=120 reset=0 cpu_cycle=109 cpu_pc=0xd0 hc_req=1 hc_addr=0x106 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0xffff hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x106 hc_target=1 hc_rdata=0x0
+edge=121 reset=0 cpu_cycle=110 cpu_pc=0xd4
+edge=122 reset=0 cpu_cycle=111 cpu_pc=0xd4 retire=1 retire_pc=0xc0 retire_instr=0x1062a00b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=123 reset=0 cpu_cycle=112 cpu_pc=0xd4 hc_req=1 hc_addr=0x105 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x80 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0xc4 retire_instr=0x8000293 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0x80
+edge=124 reset=0 cpu_cycle=113 cpu_pc=0xd8 hc_req=1 hc_addr=0x105 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x80 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x105 hc_target=1 hc_rdata=0x0
+edge=125 reset=0 cpu_cycle=114 cpu_pc=0xd8
+edge=126 reset=0 cpu_cycle=115 cpu_pc=0xd8 hc_req=1 hc_addr=0x103 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x20014100 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0xc8 retire_instr=0x1052a00b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=127 reset=0 cpu_cycle=116 cpu_pc=0xdc hc_req=1 hc_addr=0x103 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x20014100 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x103 hc_target=1 hc_rdata=0x0
+edge=128 reset=0 cpu_cycle=117 cpu_pc=0xe0
+edge=129 reset=0 cpu_cycle=118 cpu_pc=0xe0 retire=1 retire_pc=0xcc retire_instr=0x103c200b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=130 reset=0 cpu_cycle=119 cpu_pc=0xe0 hc_req=1 hc_addr=0x108 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x1 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0xd0 retire_instr=0x100293 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0x1
+edge=131 reset=0 cpu_cycle=120 cpu_pc=0xe4 hc_req=1 hc_addr=0x108 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x1 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x108 hc_target=1 hc_rdata=0x0
+edge=132 reset=0 cpu_cycle=121 cpu_pc=0xe8
+edge=133 reset=0 cpu_cycle=122 cpu_pc=0xe8 retire=1 retire_pc=0xd4 retire_instr=0x1082a00b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=134 reset=0 cpu_cycle=123 cpu_pc=0xe8 hc_req=1 hc_addr=0x104 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x700 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0xd8 retire_instr=0x70000293 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0x700
+edge=135 reset=0 cpu_cycle=124 cpu_pc=0xec hc_req=1 hc_addr=0x104 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x700 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x104 hc_target=1 hc_rdata=0x0
+edge=136 reset=0 cpu_cycle=125 cpu_pc=0xf0
+edge=137 reset=0 cpu_cycle=126 cpu_pc=0xf4 retire=1 retire_pc=0xdc retire_instr=0x1042a00b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=138 reset=0 cpu_cycle=127 cpu_pc=0xf4 retire=1 retire_pc=0xe0 retire_instr=0x102b7 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0x10000
+edge=139 reset=0 cpu_cycle=128 cpu_pc=0xf4 hc_req=1 hc_addr=0x106 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0xffff hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0xe4 retire_instr=0xfff28293 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0xffff
+edge=140 reset=0 cpu_cycle=129 cpu_pc=0xf8 hc_req=1 hc_addr=0x106 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0xffff hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x106 hc_target=1 hc_rdata=0x0
+edge=141 reset=0 cpu_cycle=130 cpu_pc=0xfc
+edge=142 reset=0 cpu_cycle=131 cpu_pc=0xfc retire=1 retire_pc=0xe8 retire_instr=0x1062a00b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=143 reset=0 cpu_cycle=132 cpu_pc=0xfc hc_req=1 hc_addr=0x105 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x80 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0xec retire_instr=0x8000293 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0x80
+edge=144 reset=0 cpu_cycle=133 cpu_pc=0x100 hc_req=1 hc_addr=0x105 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x80 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x105 hc_target=1 hc_rdata=0x0
+edge=145 reset=0 cpu_cycle=134 cpu_pc=0x100
+edge=146 reset=0 cpu_cycle=135 cpu_pc=0x100 hc_req=1 hc_addr=0x103 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x2001c120 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0xf0 retire_instr=0x1052a00b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=147 reset=0 cpu_cycle=136 cpu_pc=0x104 hc_req=1 hc_addr=0x103 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x2001c120 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x103 hc_target=1 hc_rdata=0x0
+edge=148 reset=0 cpu_cycle=137 cpu_pc=0x108
+edge=149 reset=0 cpu_cycle=138 cpu_pc=0x10c retire=1 retire_pc=0xf4 retire_instr=0x103ca00b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=150 reset=0 cpu_cycle=139 cpu_pc=0x110 retire=1 retire_pc=0xf8 retire_instr=0x100693 wb_we=1 wb_fp=0 wb_rd=13 wb_data=0x1
+edge=151 reset=0 cpu_cycle=140 cpu_pc=0x110 retire=1 retire_pc=0xfc retire_instr=0x100613 wb_we=1 wb_fp=0 wb_rd=12 wb_data=0x1
+edge=152 reset=0 cpu_cycle=141 cpu_pc=0x110 retire=1 retire_pc=0x100 retire_instr=0x200593 wb_we=1 wb_fp=0 wb_rd=11 wb_data=0x2
+edge=153 reset=0 cpu_cycle=142 cpu_pc=0x114
+edge=154 reset=0 cpu_cycle=143 cpu_pc=0x114
+edge=155 reset=0 cpu_cycle=144 cpu_pc=0x114 retire=1 retire_pc=0x104 retire_instr=0x74483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0x0
+edge=156 reset=0 cpu_cycle=145 cpu_pc=0x118
+edge=157 reset=0 cpu_cycle=146 cpu_pc=0x118
+edge=158 reset=0 cpu_cycle=147 cpu_pc=0x118 retire=1 retire_pc=0x108 retire_instr=0x9a0023 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=159 reset=0 cpu_cycle=148 cpu_pc=0x11c
+edge=160 reset=0 cpu_cycle=149 cpu_pc=0x11c
+edge=161 reset=0 cpu_cycle=150 cpu_pc=0x11c retire=1 retire_pc=0x10c retire_instr=0x174483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0x25
+edge=162 reset=0 cpu_cycle=151 cpu_pc=0x120
+edge=163 reset=0 cpu_cycle=152 cpu_pc=0x120
+edge=164 reset=0 cpu_cycle=153 cpu_pc=0x120 retire=1 retire_pc=0x110 retire_instr=0x9a00a3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=165 reset=0 cpu_cycle=154 cpu_pc=0x124
+edge=166 reset=0 cpu_cycle=155 cpu_pc=0x124
+edge=167 reset=0 cpu_cycle=156 cpu_pc=0x124 retire=1 retire_pc=0x114 retire_instr=0x574483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0xb9
+edge=168 reset=0 cpu_cycle=157 cpu_pc=0x128
+edge=169 reset=0 cpu_cycle=158 cpu_pc=0x128
+edge=170 reset=0 cpu_cycle=159 cpu_pc=0x128 retire=1 retire_pc=0x118 retire_instr=0x9a0123 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=171 reset=0 cpu_cycle=160 cpu_pc=0x12c
+edge=172 reset=0 cpu_cycle=161 cpu_pc=0x12c
+edge=173 reset=0 cpu_cycle=162 cpu_pc=0x12c retire=1 retire_pc=0x11c retire_instr=0x674483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0xde
+edge=174 reset=0 cpu_cycle=163 cpu_pc=0x130
+edge=175 reset=0 cpu_cycle=164 cpu_pc=0x130
+edge=176 reset=0 cpu_cycle=165 cpu_pc=0x130 retire=1 retire_pc=0x120 retire_instr=0x9a01a3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=177 reset=0 cpu_cycle=166 cpu_pc=0x134
+edge=178 reset=0 cpu_cycle=167 cpu_pc=0x134
+edge=179 reset=0 cpu_cycle=168 cpu_pc=0x134 retire=1 retire_pc=0x124 retire_instr=0x7c483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0x45
+edge=180 reset=0 cpu_cycle=169 cpu_pc=0x138
+edge=181 reset=0 cpu_cycle=170 cpu_pc=0x138
+edge=182 reset=0 cpu_cycle=171 cpu_pc=0x138 retire=1 retire_pc=0x128 retire_instr=0x9a8023 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=183 reset=0 cpu_cycle=172 cpu_pc=0x13c
+edge=184 reset=0 cpu_cycle=173 cpu_pc=0x13c
+edge=185 reset=0 cpu_cycle=174 cpu_pc=0x13c retire=1 retire_pc=0x12c retire_instr=0x17c483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0x6a
+edge=186 reset=0 cpu_cycle=175 cpu_pc=0x140
+edge=187 reset=0 cpu_cycle=176 cpu_pc=0x140
+edge=188 reset=0 cpu_cycle=177 cpu_pc=0x140 retire=1 retire_pc=0x130 retire_instr=0x9a80a3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=189 reset=0 cpu_cycle=178 cpu_pc=0x144
+edge=190 reset=0 cpu_cycle=179 cpu_pc=0x144
+edge=191 reset=0 cpu_cycle=180 cpu_pc=0x144 retire=1 retire_pc=0x134 retire_instr=0x57c483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0xfe
+edge=192 reset=0 cpu_cycle=181 cpu_pc=0x148
+edge=193 reset=0 cpu_cycle=182 cpu_pc=0x148
+edge=194 reset=0 cpu_cycle=183 cpu_pc=0x148 retire=1 retire_pc=0x138 retire_instr=0x9a8123 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=195 reset=0 cpu_cycle=184 cpu_pc=0x14c
+edge=196 reset=0 cpu_cycle=185 cpu_pc=0x14c
+edge=197 reset=0 cpu_cycle=186 cpu_pc=0x14c retire=1 retire_pc=0x13c retire_instr=0x67c483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0x30
+edge=198 reset=0 cpu_cycle=187 cpu_pc=0x150
+edge=199 reset=0 cpu_cycle=188 cpu_pc=0x154
+edge=200 reset=0 cpu_cycle=189 cpu_pc=0x154 retire=1 retire_pc=0x140 retire_instr=0x9a81a3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=201 reset=0 cpu_cycle=190 cpu_pc=0x154 hc_req=1 hc_addr=0x108 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x0 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0x144 retire_instr=0x293 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0x0
+edge=202 reset=0 cpu_cycle=191 cpu_pc=0x158 hc_req=1 hc_addr=0x108 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x0 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x108 hc_target=1 hc_rdata=0x1
+edge=203 reset=0 cpu_cycle=192 cpu_pc=0x15c
+edge=204 reset=0 cpu_cycle=193 cpu_pc=0x15c retire=1 retire_pc=0x148 retire_instr=0x1082a00b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=205 reset=0 cpu_cycle=194 cpu_pc=0x15c hc_req=1 hc_addr=0x105 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x80 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0x14c retire_instr=0x8000293 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0x80
+edge=206 reset=0 cpu_cycle=195 cpu_pc=0x160 hc_req=1 hc_addr=0x105 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x80 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x105 hc_target=1 hc_rdata=0x80
+edge=207 reset=0 cpu_cycle=196 cpu_pc=0x160
+edge=208 reset=0 cpu_cycle=197 cpu_pc=0x160 hc_req=1 hc_addr=0x101 hc_re=1 hc_we=1 hc_write_type=3 hc_wdata=0x20014000 hc_ve_start=0x10000 hc_target=1 retire=1 retire_pc=0x150 retire_instr=0x1052a00b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=209 reset=0 cpu_cycle=198 cpu_pc=0x164 hc_req=1 hc_addr=0x101 hc_re=1 hc_we=1 hc_write_type=3 hc_wdata=0x20014000 hc_ve_start=0x10000 hc_target=1 hc_valid=1 hc_addr=0x101 hc_target=1 hc_rdata=0x20001
+edge=210 reset=0 cpu_cycle=199 cpu_pc=0x168
+edge=211 reset=0 cpu_cycle=200 cpu_pc=0x168 retire=1 retire_pc=0x154 retire_instr=0x200a006b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=212 reset=0 cpu_cycle=201 cpu_pc=0x168 hc_req=1 hc_addr=0x108 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x1 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0x158 retire_instr=0x100293 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0x1
+edge=213 reset=0 cpu_cycle=202 cpu_pc=0x16c hc_req=1 hc_addr=0x108 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x1 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x108 hc_target=1 hc_rdata=0x0
+edge=214 reset=0 cpu_cycle=203 cpu_pc=0x170
+edge=215 reset=0 cpu_cycle=204 cpu_pc=0x170 retire=1 retire_pc=0x15c retire_instr=0x1082a00b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=216 reset=0 cpu_cycle=205 cpu_pc=0x170 hc_req=1 hc_addr=0x105 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x80 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0x160 retire_instr=0x8000293 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0x80
+edge=217 reset=0 cpu_cycle=206 cpu_pc=0x174 hc_req=1 hc_addr=0x105 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x80 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x105 hc_target=1 hc_rdata=0x80
+edge=218 reset=0 cpu_cycle=207 cpu_pc=0x174
+edge=219 reset=0 cpu_cycle=208 cpu_pc=0x174 hc_req=1 hc_addr=0x101 hc_re=1 hc_we=1 hc_write_type=3 hc_wdata=0x2001c020 hc_ve_start=0x10000 hc_target=1 retire=1 retire_pc=0x164 retire_instr=0x1052a00b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=220 reset=0 cpu_cycle=209 cpu_pc=0x178 hc_req=1 hc_addr=0x101 hc_re=1 hc_we=1 hc_write_type=3 hc_wdata=0x2001c020 hc_ve_start=0x10000 hc_target=1 hc_valid=1 hc_addr=0x101 hc_target=1 hc_rdata=0x20001
+edge=221 reset=0 cpu_cycle=210 cpu_pc=0x17c
+edge=222 reset=0 cpu_cycle=211 cpu_pc=0x17c retire=1 retire_pc=0x168 retire_instr=0x200a806b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=223 reset=0 cpu_cycle=212 cpu_pc=0x17c hc_req=1 hc_addr=0x108 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x0 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0x16c retire_instr=0x293 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0x0
+edge=224 reset=0 cpu_cycle=213 cpu_pc=0x180 hc_req=1 hc_addr=0x108 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x0 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x108 hc_target=1 hc_rdata=0x1
+edge=225 reset=0 cpu_cycle=214 cpu_pc=0x180
+edge=226 reset=0 cpu_cycle=215 cpu_pc=0x180 hc_req=1 hc_addr=0x100 hc_re=1 hc_we=0 hc_write_type=0 hc_wdata=0x0 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0x170 retire_instr=0x1082a00b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=227 reset=0 cpu_cycle=216 cpu_pc=0x184 hc_req=1 hc_addr=0x100 hc_re=1 hc_we=0 hc_write_type=0 hc_wdata=0x0 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x100 hc_target=1 hc_rdata=0x20000
+edge=228 reset=0 cpu_cycle=217 cpu_pc=0x188
+edge=229 reset=0 cpu_cycle=218 cpu_pc=0x18c retire=1 retire_pc=0x174 retire_instr=0x1000340b wb_we=1 wb_fp=0 wb_rd=8 wb_data=0x20000
+edge=230 reset=0 cpu_cycle=219 cpu_pc=0x190 retire=1 retire_pc=0x178 retire_instr=0x147413 wb_we=1 wb_fp=0 wb_rd=8 wb_data=0x0
+edge=231 reset=0 cpu_cycle=220 cpu_pc=0x190 retire=1 retire_pc=0x17c retire_instr=0xfe041ce3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=232 reset=0 cpu_cycle=221 cpu_pc=0x190 hc_req=1 hc_addr=0x108 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x1 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0x180 retire_instr=0x100293 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0x1
+edge=233 reset=0 cpu_cycle=222 cpu_pc=0x194 hc_req=1 hc_addr=0x108 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x1 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x108 hc_target=1 hc_rdata=0x0
+edge=234 reset=0 cpu_cycle=223 cpu_pc=0x194
+edge=235 reset=0 cpu_cycle=224 cpu_pc=0x194 hc_req=1 hc_addr=0x100 hc_re=1 hc_we=0 hc_write_type=0 hc_wdata=0x0 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0x184 retire_instr=0x1082a00b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=236 reset=0 cpu_cycle=225 cpu_pc=0x198 hc_req=1 hc_addr=0x100 hc_re=1 hc_we=0 hc_write_type=0 hc_wdata=0x0 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x100 hc_target=1 hc_rdata=0x20000
+edge=237 reset=0 cpu_cycle=226 cpu_pc=0x19c
+edge=238 reset=0 cpu_cycle=227 cpu_pc=0x1a0 retire=1 retire_pc=0x188 retire_instr=0x1000340b wb_we=1 wb_fp=0 wb_rd=8 wb_data=0x20000
+edge=239 reset=0 cpu_cycle=228 cpu_pc=0x1a0 retire=1 retire_pc=0x18c retire_instr=0x147413 wb_we=1 wb_fp=0 wb_rd=8 wb_data=0x0
+edge=240 reset=0 cpu_cycle=229 cpu_pc=0x1a0 retire=1 retire_pc=0x190 retire_instr=0xfe041ce3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=241 reset=0 cpu_cycle=230 cpu_pc=0x1a4
+edge=242 reset=0 cpu_cycle=231 cpu_pc=0x1a4
+edge=243 reset=0 cpu_cycle=232 cpu_pc=0x1a4 retire=1 retire_pc=0x194 retire_instr=0xc2483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0xffffffbc
+edge=244 reset=0 cpu_cycle=233 cpu_pc=0x1a4
+edge=245 reset=0 cpu_cycle=234 cpu_pc=0x1a4
+edge=246 reset=0 cpu_cycle=235 cpu_pc=0x1a4
+edge=247 reset=0 cpu_cycle=236 cpu_pc=0x1a8
+edge=248 reset=0 cpu_cycle=237 cpu_pc=0x1a8
+edge=249 reset=0 cpu_cycle=238 cpu_pc=0x1a8 retire=1 retire_pc=0x198 retire_instr=0x3b4c4b3 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0xffffffef
+edge=250 reset=0 cpu_cycle=239 cpu_pc=0x1ac
+edge=251 reset=0 cpu_cycle=240 cpu_pc=0x1b0
+edge=252 reset=0 cpu_cycle=241 cpu_pc=0x1b4 retire=1 retire_pc=0x19c retire_instr=0x980023 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=253 reset=0 cpu_cycle=242 cpu_pc=0x1b4 retire=1 retire_pc=0x1a0 retire_instr=0x180813 wb_we=1 wb_fp=0 wb_rd=16 wb_data=0x20015001
+edge=254 reset=0 cpu_cycle=243 cpu_pc=0x1b4 retire=1 retire_pc=0x1a4 retire_instr=0x270713 wb_we=1 wb_fp=0 wb_rd=14 wb_data=0x20010002
+edge=255 reset=0 cpu_cycle=244 cpu_pc=0x1b8
+edge=256 reset=0 cpu_cycle=245 cpu_pc=0x1b8
+edge=257 reset=0 cpu_cycle=246 cpu_pc=0x1b8 retire=1 retire_pc=0x1a8 retire_instr=0xca483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0xdd
+edge=258 reset=0 cpu_cycle=247 cpu_pc=0x1b8
+edge=259 reset=0 cpu_cycle=248 cpu_pc=0x1b8
+edge=260 reset=0 cpu_cycle=249 cpu_pc=0x1b8
+edge=261 reset=0 cpu_cycle=250 cpu_pc=0x1bc
+edge=262 reset=0 cpu_cycle=251 cpu_pc=0x1bc
+edge=263 reset=0 cpu_cycle=252 cpu_pc=0x1bc retire=1 retire_pc=0x1ac retire_instr=0x3b4c4b3 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0x37
+edge=264 reset=0 cpu_cycle=253 cpu_pc=0x1c0
+edge=265 reset=0 cpu_cycle=254 cpu_pc=0x1c4
+edge=266 reset=0 cpu_cycle=255 cpu_pc=0x1c8 retire=1 retire_pc=0x1b0 retire_instr=0x988023 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=267 reset=0 cpu_cycle=256 cpu_pc=0x104 retire=1 retire_pc=0x1b4 retire_instr=0x188893 wb_we=1 wb_fp=0 wb_rd=17 wb_data=0x2001e001
+edge=268 reset=0 cpu_cycle=257 cpu_pc=0x104 retire=1 retire_pc=0x1b8 retire_instr=0x278793 wb_we=1 wb_fp=0 wb_rd=15 wb_data=0x20018002
+edge=269 reset=0 cpu_cycle=258 cpu_pc=0x104 retire=1 retire_pc=0x1bc retire_instr=0xfff58593 wb_we=1 wb_fp=0 wb_rd=11 wb_data=0x1
+edge=270 reset=0 cpu_cycle=259 cpu_pc=0x108 retire=1 retire_pc=0x1c0 retire_instr=0xf40592e3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=271 reset=0 cpu_cycle=260 cpu_pc=0x10c
+edge=272 reset=0 cpu_cycle=261 cpu_pc=0x110
+edge=273 reset=0 cpu_cycle=262 cpu_pc=0x110
+edge=274 reset=0 cpu_cycle=263 cpu_pc=0x110
+edge=275 reset=0 cpu_cycle=264 cpu_pc=0x114
+edge=276 reset=0 cpu_cycle=265 cpu_pc=0x114
+edge=277 reset=0 cpu_cycle=266 cpu_pc=0x114 retire=1 retire_pc=0x104 retire_instr=0x74483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0x4a
+edge=278 reset=0 cpu_cycle=267 cpu_pc=0x118
+edge=279 reset=0 cpu_cycle=268 cpu_pc=0x118
+edge=280 reset=0 cpu_cycle=269 cpu_pc=0x118 retire=1 retire_pc=0x108 retire_instr=0x9a0023 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=281 reset=0 cpu_cycle=270 cpu_pc=0x11c
+edge=282 reset=0 cpu_cycle=271 cpu_pc=0x11c
+edge=283 reset=0 cpu_cycle=272 cpu_pc=0x11c retire=1 retire_pc=0x10c retire_instr=0x174483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0x6f
+edge=284 reset=0 cpu_cycle=273 cpu_pc=0x120
+edge=285 reset=0 cpu_cycle=274 cpu_pc=0x120
+edge=286 reset=0 cpu_cycle=275 cpu_pc=0x120 retire=1 retire_pc=0x110 retire_instr=0x9a00a3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=287 reset=0 cpu_cycle=276 cpu_pc=0x124
+edge=288 reset=0 cpu_cycle=277 cpu_pc=0x124
+edge=289 reset=0 cpu_cycle=278 cpu_pc=0x124 retire=1 retire_pc=0x114 retire_instr=0x574483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0x10
+edge=290 reset=0 cpu_cycle=279 cpu_pc=0x128
+edge=291 reset=0 cpu_cycle=280 cpu_pc=0x128
+edge=292 reset=0 cpu_cycle=281 cpu_pc=0x128 retire=1 retire_pc=0x118 retire_instr=0x9a0123 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=293 reset=0 cpu_cycle=282 cpu_pc=0x12c
+edge=294 reset=0 cpu_cycle=283 cpu_pc=0x12c
+edge=295 reset=0 cpu_cycle=284 cpu_pc=0x12c retire=1 retire_pc=0x11c retire_instr=0x674483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0x35
+edge=296 reset=0 cpu_cycle=285 cpu_pc=0x130
+edge=297 reset=0 cpu_cycle=286 cpu_pc=0x130
+edge=298 reset=0 cpu_cycle=287 cpu_pc=0x130 retire=1 retire_pc=0x120 retire_instr=0x9a01a3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=299 reset=0 cpu_cycle=288 cpu_pc=0x134
+edge=300 reset=0 cpu_cycle=289 cpu_pc=0x134
+edge=301 reset=0 cpu_cycle=290 cpu_pc=0x134 retire=1 retire_pc=0x124 retire_instr=0x7c483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0x8f
+edge=302 reset=0 cpu_cycle=291 cpu_pc=0x138
+edge=303 reset=0 cpu_cycle=292 cpu_pc=0x138
+edge=304 reset=0 cpu_cycle=293 cpu_pc=0x138 retire=1 retire_pc=0x128 retire_instr=0x9a8023 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=305 reset=0 cpu_cycle=294 cpu_pc=0x13c
+edge=306 reset=0 cpu_cycle=295 cpu_pc=0x13c
+edge=307 reset=0 cpu_cycle=296 cpu_pc=0x13c retire=1 retire_pc=0x12c retire_instr=0x17c483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0xb4
+edge=308 reset=0 cpu_cycle=297 cpu_pc=0x140
+edge=309 reset=0 cpu_cycle=298 cpu_pc=0x140
+edge=310 reset=0 cpu_cycle=299 cpu_pc=0x140 retire=1 retire_pc=0x130 retire_instr=0x9a80a3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=311 reset=0 cpu_cycle=300 cpu_pc=0x144
+edge=312 reset=0 cpu_cycle=301 cpu_pc=0x144
+edge=313 reset=0 cpu_cycle=302 cpu_pc=0x144 retire=1 retire_pc=0x134 retire_instr=0x57c483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0x55
+edge=314 reset=0 cpu_cycle=303 cpu_pc=0x148
+edge=315 reset=0 cpu_cycle=304 cpu_pc=0x148
+edge=316 reset=0 cpu_cycle=305 cpu_pc=0x148 retire=1 retire_pc=0x138 retire_instr=0x9a8123 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=317 reset=0 cpu_cycle=306 cpu_pc=0x14c
+edge=318 reset=0 cpu_cycle=307 cpu_pc=0x14c
+edge=319 reset=0 cpu_cycle=308 cpu_pc=0x14c retire=1 retire_pc=0x13c retire_instr=0x67c483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0x7a
+edge=320 reset=0 cpu_cycle=309 cpu_pc=0x150
+edge=321 reset=0 cpu_cycle=310 cpu_pc=0x154
+edge=322 reset=0 cpu_cycle=311 cpu_pc=0x154 retire=1 retire_pc=0x140 retire_instr=0x9a81a3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=323 reset=0 cpu_cycle=312 cpu_pc=0x154 hc_req=1 hc_addr=0x108 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x0 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0x144 retire_instr=0x293 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0x0
+edge=324 reset=0 cpu_cycle=313 cpu_pc=0x158 hc_req=1 hc_addr=0x108 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x0 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x108 hc_target=1 hc_rdata=0x1
+edge=325 reset=0 cpu_cycle=314 cpu_pc=0x15c
+edge=326 reset=0 cpu_cycle=315 cpu_pc=0x15c retire=1 retire_pc=0x148 retire_instr=0x1082a00b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=327 reset=0 cpu_cycle=316 cpu_pc=0x15c hc_req=1 hc_addr=0x105 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x80 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0x14c retire_instr=0x8000293 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0x80
+edge=328 reset=0 cpu_cycle=317 cpu_pc=0x160 hc_req=1 hc_addr=0x105 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x80 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x105 hc_target=1 hc_rdata=0x0
+edge=329 reset=0 cpu_cycle=318 cpu_pc=0x160
+edge=330 reset=0 cpu_cycle=319 cpu_pc=0x160 hc_req=1 hc_addr=0x101 hc_re=1 hc_we=1 hc_write_type=3 hc_wdata=0x20014000 hc_ve_start=0x10000 hc_target=1 retire=1 retire_pc=0x150 retire_instr=0x1052a00b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=331 reset=0 cpu_cycle=320 cpu_pc=0x164 hc_req=1 hc_addr=0x101 hc_re=1 hc_we=1 hc_write_type=3 hc_wdata=0x20014000 hc_ve_start=0x10000 hc_target=1 hc_valid=1 hc_addr=0x101 hc_target=1 hc_rdata=0x20001
+edge=332 reset=0 cpu_cycle=321 cpu_pc=0x168
+edge=333 reset=0 cpu_cycle=322 cpu_pc=0x168 retire=1 retire_pc=0x154 retire_instr=0x200a006b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=334 reset=0 cpu_cycle=323 cpu_pc=0x168 hc_req=1 hc_addr=0x108 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x1 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0x158 retire_instr=0x100293 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0x1
+edge=335 reset=0 cpu_cycle=324 cpu_pc=0x16c hc_req=1 hc_addr=0x108 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x1 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x108 hc_target=1 hc_rdata=0x0
+edge=336 reset=0 cpu_cycle=325 cpu_pc=0x170
+edge=337 reset=0 cpu_cycle=326 cpu_pc=0x170 retire=1 retire_pc=0x15c retire_instr=0x1082a00b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=338 reset=0 cpu_cycle=327 cpu_pc=0x170 hc_req=1 hc_addr=0x105 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x80 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0x160 retire_instr=0x8000293 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0x80
+edge=339 reset=0 cpu_cycle=328 cpu_pc=0x174 hc_req=1 hc_addr=0x105 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x80 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x105 hc_target=1 hc_rdata=0x0
+edge=340 reset=0 cpu_cycle=329 cpu_pc=0x174
+edge=341 reset=0 cpu_cycle=330 cpu_pc=0x174 hc_req=1 hc_addr=0x101 hc_re=1 hc_we=1 hc_write_type=3 hc_wdata=0x2001c020 hc_ve_start=0x10000 hc_target=1 retire=1 retire_pc=0x164 retire_instr=0x1052a00b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=342 reset=0 cpu_cycle=331 cpu_pc=0x178 hc_req=1 hc_addr=0x101 hc_re=1 hc_we=1 hc_write_type=3 hc_wdata=0x2001c020 hc_ve_start=0x10000 hc_target=1 hc_valid=1 hc_addr=0x101 hc_target=1 hc_rdata=0x20001
+edge=343 reset=0 cpu_cycle=332 cpu_pc=0x17c
+edge=344 reset=0 cpu_cycle=333 cpu_pc=0x17c retire=1 retire_pc=0x168 retire_instr=0x200a806b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=345 reset=0 cpu_cycle=334 cpu_pc=0x17c hc_req=1 hc_addr=0x108 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x0 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0x16c retire_instr=0x293 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0x0
+edge=346 reset=0 cpu_cycle=335 cpu_pc=0x180 hc_req=1 hc_addr=0x108 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x0 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x108 hc_target=1 hc_rdata=0x1
+edge=347 reset=0 cpu_cycle=336 cpu_pc=0x180
+edge=348 reset=0 cpu_cycle=337 cpu_pc=0x180 hc_req=1 hc_addr=0x100 hc_re=1 hc_we=0 hc_write_type=0 hc_wdata=0x0 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0x170 retire_instr=0x1082a00b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=349 reset=0 cpu_cycle=338 cpu_pc=0x184 hc_req=1 hc_addr=0x100 hc_re=1 hc_we=0 hc_write_type=0 hc_wdata=0x0 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x100 hc_target=1 hc_rdata=0x20000
+edge=350 reset=0 cpu_cycle=339 cpu_pc=0x188
+edge=351 reset=0 cpu_cycle=340 cpu_pc=0x18c retire=1 retire_pc=0x174 retire_instr=0x1000340b wb_we=1 wb_fp=0 wb_rd=8 wb_data=0x20000
+edge=352 reset=0 cpu_cycle=341 cpu_pc=0x190 retire=1 retire_pc=0x178 retire_instr=0x147413 wb_we=1 wb_fp=0 wb_rd=8 wb_data=0x0
+edge=353 reset=0 cpu_cycle=342 cpu_pc=0x190 retire=1 retire_pc=0x17c retire_instr=0xfe041ce3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=354 reset=0 cpu_cycle=343 cpu_pc=0x190 hc_req=1 hc_addr=0x108 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x1 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0x180 retire_instr=0x100293 wb_we=1 wb_fp=0 wb_rd=5 wb_data=0x1
+edge=355 reset=0 cpu_cycle=344 cpu_pc=0x194 hc_req=1 hc_addr=0x108 hc_re=1 hc_we=1 hc_write_type=0 hc_wdata=0x1 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x108 hc_target=1 hc_rdata=0x0
+edge=356 reset=0 cpu_cycle=345 cpu_pc=0x194
+edge=357 reset=0 cpu_cycle=346 cpu_pc=0x194 hc_req=1 hc_addr=0x100 hc_re=1 hc_we=0 hc_write_type=0 hc_wdata=0x0 hc_ve_start=0x0 hc_target=1 retire=1 retire_pc=0x184 retire_instr=0x1082a00b wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=358 reset=0 cpu_cycle=347 cpu_pc=0x198 hc_req=1 hc_addr=0x100 hc_re=1 hc_we=0 hc_write_type=0 hc_wdata=0x0 hc_ve_start=0x0 hc_target=1 hc_valid=1 hc_addr=0x100 hc_target=1 hc_rdata=0x20000
+edge=359 reset=0 cpu_cycle=348 cpu_pc=0x19c
+edge=360 reset=0 cpu_cycle=349 cpu_pc=0x1a0 retire=1 retire_pc=0x188 retire_instr=0x1000340b wb_we=1 wb_fp=0 wb_rd=8 wb_data=0x20000
+edge=361 reset=0 cpu_cycle=350 cpu_pc=0x1a0 retire=1 retire_pc=0x18c retire_instr=0x147413 wb_we=1 wb_fp=0 wb_rd=8 wb_data=0x0
+edge=362 reset=0 cpu_cycle=351 cpu_pc=0x1a0 retire=1 retire_pc=0x190 retire_instr=0xfe041ce3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=363 reset=0 cpu_cycle=352 cpu_pc=0x1a4
+edge=364 reset=0 cpu_cycle=353 cpu_pc=0x1a4
+edge=365 reset=0 cpu_cycle=354 cpu_pc=0x1a4 retire=1 retire_pc=0x194 retire_instr=0xc2483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0xfe
+edge=366 reset=0 cpu_cycle=355 cpu_pc=0x1a4
+edge=367 reset=0 cpu_cycle=356 cpu_pc=0x1a4
+edge=368 reset=0 cpu_cycle=357 cpu_pc=0x1a4
+edge=369 reset=0 cpu_cycle=358 cpu_pc=0x1a8
+edge=370 reset=0 cpu_cycle=359 cpu_pc=0x1a8
+edge=371 reset=0 cpu_cycle=360 cpu_pc=0x1a8 retire=1 retire_pc=0x198 retire_instr=0x3b4c4b3 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0x3f
+edge=372 reset=0 cpu_cycle=361 cpu_pc=0x1ac
+edge=373 reset=0 cpu_cycle=362 cpu_pc=0x1b0
+edge=374 reset=0 cpu_cycle=363 cpu_pc=0x1b4 retire=1 retire_pc=0x19c retire_instr=0x980023 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=375 reset=0 cpu_cycle=364 cpu_pc=0x1b4 retire=1 retire_pc=0x1a0 retire_instr=0x180813 wb_we=1 wb_fp=0 wb_rd=16 wb_data=0x20015002
+edge=376 reset=0 cpu_cycle=365 cpu_pc=0x1b4 retire=1 retire_pc=0x1a4 retire_instr=0x270713 wb_we=1 wb_fp=0 wb_rd=14 wb_data=0x20010004
+edge=377 reset=0 cpu_cycle=366 cpu_pc=0x1b8
+edge=378 reset=0 cpu_cycle=367 cpu_pc=0x1b8
+edge=379 reset=0 cpu_cycle=368 cpu_pc=0x1b8 retire=1 retire_pc=0x1a8 retire_instr=0xca483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0x12
+edge=380 reset=0 cpu_cycle=369 cpu_pc=0x1b8
+edge=381 reset=0 cpu_cycle=370 cpu_pc=0x1b8
+edge=382 reset=0 cpu_cycle=371 cpu_pc=0x1bc
+edge=383 reset=0 cpu_cycle=372 cpu_pc=0x1bc
+edge=384 reset=0 cpu_cycle=373 cpu_pc=0x1bc retire=1 retire_pc=0x1ac retire_instr=0x3b4c4b3 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0x4
+edge=385 reset=0 cpu_cycle=374 cpu_pc=0x1c0
+edge=386 reset=0 cpu_cycle=375 cpu_pc=0x1c4
+edge=387 reset=0 cpu_cycle=376 cpu_pc=0x1c8 retire=1 retire_pc=0x1b0 retire_instr=0x988023 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=388 reset=0 cpu_cycle=377 cpu_pc=0x1cc retire=1 retire_pc=0x1b4 retire_instr=0x188893 wb_we=1 wb_fp=0 wb_rd=17 wb_data=0x2001e002
+edge=389 reset=0 cpu_cycle=378 cpu_pc=0x1d0 retire=1 retire_pc=0x1b8 retire_instr=0x278793 wb_we=1 wb_fp=0 wb_rd=15 wb_data=0x20018004
+edge=390 reset=0 cpu_cycle=379 cpu_pc=0x1d4 retire=1 retire_pc=0x1bc retire_instr=0xfff58593 wb_we=1 wb_fp=0 wb_rd=11 wb_data=0x0
+edge=391 reset=0 cpu_cycle=380 cpu_pc=0x1d8 retire=1 retire_pc=0x1c0 retire_instr=0xf40592e3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=392 reset=0 cpu_cycle=381 cpu_pc=0x1dc retire=1 retire_pc=0x1c4 retire_instr=0x670713 wb_we=1 wb_fp=0 wb_rd=14 wb_data=0x2001000a
+edge=393 reset=0 cpu_cycle=382 cpu_pc=0x1e0 retire=1 retire_pc=0x1c8 retire_instr=0x678793 wb_we=1 wb_fp=0 wb_rd=15 wb_data=0x2001800a
+edge=394 reset=0 cpu_cycle=383 cpu_pc=0x1e4 retire=1 retire_pc=0x1cc retire_instr=0xfff60613 wb_we=1 wb_fp=0 wb_rd=12 wb_data=0x0
+edge=395 reset=0 cpu_cycle=384 cpu_pc=0x1e8 retire=1 retire_pc=0x1d0 retire_instr=0xf20618e3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=396 reset=0 cpu_cycle=385 cpu_pc=0x1ec retire=1 retire_pc=0x1d4 retire_instr=0x570713 wb_we=1 wb_fp=0 wb_rd=14 wb_data=0x2001000f
+edge=397 reset=0 cpu_cycle=386 cpu_pc=0x1f0 retire=1 retire_pc=0x1d8 retire_instr=0x578793 wb_we=1 wb_fp=0 wb_rd=15 wb_data=0x2001800f
+edge=398 reset=0 cpu_cycle=387 cpu_pc=0x1f4 retire=1 retire_pc=0x1dc retire_instr=0xfff68693 wb_we=1 wb_fp=0 wb_rd=13 wb_data=0x0
+edge=399 reset=0 cpu_cycle=388 cpu_pc=0x1f8 retire=1 retire_pc=0x1e0 retire_instr=0xf0069ee3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=400 reset=0 cpu_cycle=389 cpu_pc=0x1fc retire=1 retire_pc=0x1e4 retire_instr=0x100e13 wb_we=1 wb_fp=0 wb_rd=28 wb_data=0x1
+edge=401 reset=0 cpu_cycle=390 cpu_pc=0x200 retire=1 retire_pc=0x1e8 retire_instr=0x513 wb_we=1 wb_fp=0 wb_rd=10 wb_data=0x0
+edge=402 reset=0 cpu_cycle=391 cpu_pc=0x204 retire=1 retire_pc=0x1ec retire_instr=0x20015937 wb_we=1 wb_fp=0 wb_rd=18 wb_data=0x20015000
+edge=403 reset=0 cpu_cycle=392 cpu_pc=0x208 retire=1 retire_pc=0x1f0 retire_instr=0x90913 wb_we=1 wb_fp=0 wb_rd=18 wb_data=0x20015000
+edge=404 reset=0 cpu_cycle=393 cpu_pc=0x20c retire=1 retire_pc=0x1f4 retire_instr=0x200209b7 wb_we=1 wb_fp=0 wb_rd=19 wb_data=0x20020000
+edge=405 reset=0 cpu_cycle=394 cpu_pc=0x20c retire=1 retire_pc=0x1f8 retire_instr=0x98993 wb_we=1 wb_fp=0 wb_rd=19 wb_data=0x20020000
+edge=406 reset=0 cpu_cycle=395 cpu_pc=0x20c retire=1 retire_pc=0x1fc retire_instr=0x200593 wb_we=1 wb_fp=0 wb_rd=11 wb_data=0x2
+edge=407 reset=0 cpu_cycle=396 cpu_pc=0x210
+edge=408 reset=0 cpu_cycle=397 cpu_pc=0x210
+edge=409 reset=0 cpu_cycle=398 cpu_pc=0x210 retire=1 retire_pc=0x200 retire_instr=0x94403 wb_we=1 wb_fp=0 wb_rd=8 wb_data=0xef
+edge=410 reset=0 cpu_cycle=399 cpu_pc=0x214
+edge=411 reset=0 cpu_cycle=400 cpu_pc=0x218
+edge=412 reset=0 cpu_cycle=401 cpu_pc=0x21c retire=1 retire_pc=0x204 retire_instr=0x9c483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0xef
+edge=413 reset=0 cpu_cycle=402 cpu_pc=0x220 retire=1 retire_pc=0x208 retire_instr=0x944433 wb_we=1 wb_fp=0 wb_rd=8 wb_data=0x0
+edge=414 reset=0 cpu_cycle=403 cpu_pc=0x224 retire=1 retire_pc=0x20c retire_instr=0x856533 wb_we=1 wb_fp=0 wb_rd=10 wb_data=0x0
+edge=415 reset=0 cpu_cycle=404 cpu_pc=0x200 retire=1 retire_pc=0x210 retire_instr=0x190913 wb_we=1 wb_fp=0 wb_rd=18 wb_data=0x20015001
+edge=416 reset=0 cpu_cycle=405 cpu_pc=0x200 retire=1 retire_pc=0x214 retire_instr=0x198993 wb_we=1 wb_fp=0 wb_rd=19 wb_data=0x20020001
+edge=417 reset=0 cpu_cycle=406 cpu_pc=0x200 retire=1 retire_pc=0x218 retire_instr=0xfff58593 wb_we=1 wb_fp=0 wb_rd=11 wb_data=0x1
+edge=418 reset=0 cpu_cycle=407 cpu_pc=0x200 retire=1 retire_pc=0x21c retire_instr=0xfe0592e3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=419 reset=0 cpu_cycle=408 cpu_pc=0x204
+edge=420 reset=0 cpu_cycle=409 cpu_pc=0x208
+edge=421 reset=0 cpu_cycle=410 cpu_pc=0x20c
+edge=422 reset=0 cpu_cycle=411 cpu_pc=0x20c
+edge=423 reset=0 cpu_cycle=412 cpu_pc=0x20c
+edge=424 reset=0 cpu_cycle=413 cpu_pc=0x210
+edge=425 reset=0 cpu_cycle=414 cpu_pc=0x210
+edge=426 reset=0 cpu_cycle=415 cpu_pc=0x210 retire=1 retire_pc=0x200 retire_instr=0x94403 wb_we=1 wb_fp=0 wb_rd=8 wb_data=0x3f
+edge=427 reset=0 cpu_cycle=416 cpu_pc=0x214
+edge=428 reset=0 cpu_cycle=417 cpu_pc=0x218
+edge=429 reset=0 cpu_cycle=418 cpu_pc=0x21c retire=1 retire_pc=0x204 retire_instr=0x9c483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0x3f
+edge=430 reset=0 cpu_cycle=419 cpu_pc=0x220 retire=1 retire_pc=0x208 retire_instr=0x944433 wb_we=1 wb_fp=0 wb_rd=8 wb_data=0x0
+edge=431 reset=0 cpu_cycle=420 cpu_pc=0x224 retire=1 retire_pc=0x20c retire_instr=0x856533 wb_we=1 wb_fp=0 wb_rd=10 wb_data=0x0
+edge=432 reset=0 cpu_cycle=421 cpu_pc=0x228 retire=1 retire_pc=0x210 retire_instr=0x190913 wb_we=1 wb_fp=0 wb_rd=18 wb_data=0x20015002
+edge=433 reset=0 cpu_cycle=422 cpu_pc=0x22c retire=1 retire_pc=0x214 retire_instr=0x198993 wb_we=1 wb_fp=0 wb_rd=19 wb_data=0x20020002
+edge=434 reset=0 cpu_cycle=423 cpu_pc=0x230 retire=1 retire_pc=0x218 retire_instr=0xfff58593 wb_we=1 wb_fp=0 wb_rd=11 wb_data=0x0
+edge=435 reset=0 cpu_cycle=424 cpu_pc=0x234 retire=1 retire_pc=0x21c retire_instr=0xfe0592e3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=436 reset=0 cpu_cycle=425 cpu_pc=0x238 retire=1 retire_pc=0x220 retire_instr=0x2001e937 wb_we=1 wb_fp=0 wb_rd=18 wb_data=0x2001e000
+edge=437 reset=0 cpu_cycle=426 cpu_pc=0x23c retire=1 retire_pc=0x224 retire_instr=0x90913 wb_we=1 wb_fp=0 wb_rd=18 wb_data=0x2001e000
+edge=438 reset=0 cpu_cycle=427 cpu_pc=0x240 retire=1 retire_pc=0x228 retire_instr=0x200209b7 wb_we=1 wb_fp=0 wb_rd=19 wb_data=0x20020000
+edge=439 reset=0 cpu_cycle=428 cpu_pc=0x240 retire=1 retire_pc=0x22c retire_instr=0x298993 wb_we=1 wb_fp=0 wb_rd=19 wb_data=0x20020002
+edge=440 reset=0 cpu_cycle=429 cpu_pc=0x240 retire=1 retire_pc=0x230 retire_instr=0x200593 wb_we=1 wb_fp=0 wb_rd=11 wb_data=0x2
+edge=441 reset=0 cpu_cycle=430 cpu_pc=0x244
+edge=442 reset=0 cpu_cycle=431 cpu_pc=0x244
+edge=443 reset=0 cpu_cycle=432 cpu_pc=0x244 retire=1 retire_pc=0x234 retire_instr=0x94403 wb_we=1 wb_fp=0 wb_rd=8 wb_data=0x37
+edge=444 reset=0 cpu_cycle=433 cpu_pc=0x248
+edge=445 reset=0 cpu_cycle=434 cpu_pc=0x24c
+edge=446 reset=0 cpu_cycle=435 cpu_pc=0x250 retire=1 retire_pc=0x238 retire_instr=0x9c483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0x37
+edge=447 reset=0 cpu_cycle=436 cpu_pc=0x254 retire=1 retire_pc=0x23c retire_instr=0x944433 wb_we=1 wb_fp=0 wb_rd=8 wb_data=0x0
+edge=448 reset=0 cpu_cycle=437 cpu_pc=0x258 retire=1 retire_pc=0x240 retire_instr=0x856533 wb_we=1 wb_fp=0 wb_rd=10 wb_data=0x0
+edge=449 reset=0 cpu_cycle=438 cpu_pc=0x234 retire=1 retire_pc=0x244 retire_instr=0x190913 wb_we=1 wb_fp=0 wb_rd=18 wb_data=0x2001e001
+edge=450 reset=0 cpu_cycle=439 cpu_pc=0x234 retire=1 retire_pc=0x248 retire_instr=0x198993 wb_we=1 wb_fp=0 wb_rd=19 wb_data=0x20020003
+edge=451 reset=0 cpu_cycle=440 cpu_pc=0x234 retire=1 retire_pc=0x24c retire_instr=0xfff58593 wb_we=1 wb_fp=0 wb_rd=11 wb_data=0x1
+edge=452 reset=0 cpu_cycle=441 cpu_pc=0x238 retire=1 retire_pc=0x250 retire_instr=0xfe0592e3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=453 reset=0 cpu_cycle=442 cpu_pc=0x23c
+edge=454 reset=0 cpu_cycle=443 cpu_pc=0x240
+edge=455 reset=0 cpu_cycle=444 cpu_pc=0x240
+edge=456 reset=0 cpu_cycle=445 cpu_pc=0x240
+edge=457 reset=0 cpu_cycle=446 cpu_pc=0x244
+edge=458 reset=0 cpu_cycle=447 cpu_pc=0x244
+edge=459 reset=0 cpu_cycle=448 cpu_pc=0x244 retire=1 retire_pc=0x234 retire_instr=0x94403 wb_we=1 wb_fp=0 wb_rd=8 wb_data=0x4
+edge=460 reset=0 cpu_cycle=449 cpu_pc=0x248
+edge=461 reset=0 cpu_cycle=450 cpu_pc=0x24c
+edge=462 reset=0 cpu_cycle=451 cpu_pc=0x250 retire=1 retire_pc=0x238 retire_instr=0x9c483 wb_we=1 wb_fp=0 wb_rd=9 wb_data=0x4
+edge=463 reset=0 cpu_cycle=452 cpu_pc=0x254 retire=1 retire_pc=0x23c retire_instr=0x944433 wb_we=1 wb_fp=0 wb_rd=8 wb_data=0x0
+edge=464 reset=0 cpu_cycle=453 cpu_pc=0x258 retire=1 retire_pc=0x240 retire_instr=0x856533 wb_we=1 wb_fp=0 wb_rd=10 wb_data=0x0
+edge=465 reset=0 cpu_cycle=454 cpu_pc=0x25c retire=1 retire_pc=0x244 retire_instr=0x190913 wb_we=1 wb_fp=0 wb_rd=18 wb_data=0x2001e002
+edge=466 reset=0 cpu_cycle=455 cpu_pc=0x25c retire=1 retire_pc=0x248 retire_instr=0x198993 wb_we=1 wb_fp=0 wb_rd=19 wb_data=0x20020004
+edge=467 reset=0 cpu_cycle=456 cpu_pc=0x25c retire=1 retire_pc=0x24c retire_instr=0xfff58593 wb_we=1 wb_fp=0 wb_rd=11 wb_data=0x0
+edge=468 reset=0 cpu_cycle=457 cpu_pc=0x25c retire=1 retire_pc=0x250 retire_instr=0xfe0592e3 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0
+edge=469 reset=0 cpu_cycle=458 cpu_pc=0x25c retire=1 retire_pc=0x254 retire_instr=0x50513 wb_we=1 wb_fp=0 wb_rd=10 wb_data=0x0
+edge=470 reset=0 cpu_cycle=459 cpu_pc=0x25c retire=1 retire_pc=0x258 retire_instr=0x100073 wb_we=0 wb_fp=0 wb_rd=0 wb_data=0x0

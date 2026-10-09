@@ -1,0 +1,70 @@
+{
+  "C": 2,
+  "H": 3,
+  "W": 5,
+  "cores": 1,
+  "layout": "same",
+  "pattern": "mixed",
+  "reload_vlen": true,
+  "cached_dual_config": false,
+  "split": "channels",
+  "shards": [
+    {
+      "src": 536936448,
+      "window": 536952832,
+      "sumaddr": 536953088,
+      "out": 536956928,
+      "shape": [
+        1,
+        3,
+        5
+      ],
+      "count": 2,
+      "sums": [
+        -68,
+        254
+      ]
+    },
+    {
+      "src": 536940544,
+      "window": 536952864,
+      "sumaddr": 536953120,
+      "out": 536961024,
+      "shape": [
+        1,
+        3,
+        5
+      ],
+      "count": 2,
+      "sums": [
+        221,
+        18
+      ]
+    }
+  ],
+  "refs": [
+    [
+      536956928,
+      537001984,
+      2
+    ],
+    [
+      536961024,
+      537001986,
+      2
+    ]
+  ],
+  "markers": {
+    "begin": 0,
+    "complete": 408,
+    "check": 520
+  },
+  "sum_pcs": [
+    328,
+    348
+  ],
+  "input_sha256": "6cfc00d851c9e2e3709092e739c79b00bd39cc23ff97f050a22ca4e02220d0da",
+  "output_sha256": "ecf8d0663d81b842cb56893301934afa07d0baeccc314d0e380b6cfb08a18758",
+  "outputs": 4,
+  "code_bytes": 528
+}

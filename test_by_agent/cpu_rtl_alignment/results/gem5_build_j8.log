@@ -1,0 +1,73 @@
+scons: Reading SConscript files ...
+Mkdir("/home/zly/work/gem5_cpu_veu/build/RISCV/gem5.build")
+Checking for linker -Wl,--as-needed support... (cached) yes
+Warning: Detected GCC version 8.5.0 is not officially supported.
+         gem5 supports GCC v11 up to v14.2.
+Checking for compiler -gz support... (cached) yes
+Checking for linker -gz support... (cached) yes
+Info: Using Python config: python3-config
+Checking for C header file Python.h... (cached) yes
+Checking Python version... (cached) 3.9.6
+Checking for accept(0,0,0) in C++ library None... (cached) yes
+Checking for zlibVersion() in C++ library z... (cached) yes
+Checking for C library tcmalloc_minimal... (cached) no
+Checking for C library tcmalloc... (cached) no
+Warning: You can get a 12% performance improvement by installing tcmalloc
+         (libgoogle-perftools-dev package on Ubuntu or RedHat).
+Building in /home/zly/work/gem5_cpu_veu/build/RISCV
+"build_tools/kconfig_base.py" "/home/zly/work/gem5_cpu_veu/build/RISCV/gem5.build/Kconfig" "/home/zly/work/gem5_cpu_veu/src/Kconfig"
+Checking size of struct kvm_xsave ... (cached) yes
+Checking for C header file fenv.h... (cached) yes
+Checking for C header file png.h... (cached) yes
+Checking for clock_nanosleep(0,0,NULL,NULL) in C library None... (cached) yes
+Checking for C header file valgrind/valgrind.h... (cached) no
+Warning: Deprecated namespaces are not supported by this compiler.
+         Please make sure to check the mailing list for deprecation
+         announcements.
+Checking for pkg-config package hdf5-serial... (cached) no
+Checking for pkg-config package hdf5... (cached) no
+Checking for H5Fcreate("", 0, 0, 0) in C library hdf5... (cached) no
+Warning: Couldn't find HDF5 C++ libraries. Disabling HDF5 support.
+Checking for C header file capstone/capstone.h... (cached) no
+Warning: Header file <capstone/capstone.h> not found.
+         This host has no capstone library installed.
+Checking for C header file linux/kvm.h... (cached) yes
+Checking for timer_create(CLOCK_MONOTONIC, NULL, NULL) in C library None... (cached) no
+Checking for timer_create(CLOCK_MONOTONIC, NULL, NULL) in C library rt... (cached) yes
+Checking for member exclude_host in struct perf_event_attr...(cached) yes
+Checking for C header file linux/if_tun.h... (cached) yes
+Checking for shm_open("/test", 0, 0) in C library None... (cached) yes
+Warning: While checking protoc version: [Errno 2] No such file or directory:
+         'protoc'
+Warning: Protocol buffer compiler (protoc) not found.
+         Please install protobuf-compiler for tracing support.
+Checking for backtrace_symbols_fd((void *)1, 0, 0) in C library None... (cached) yes
+Checking whether __i386__ is declared... (cached) no
+Checking whether __x86_64__ is declared... (cached) yes
+BUILD_TLM not set, not building CHI-TLM integration
+
+Checking for compiler -Wno-self-assign-overloaded support... (cached) yes
+Checking for linker -Wno-free-nonheap-object support... (cached) yes
+scons: done reading SConscript files.
+scons: Building targets ...
+ [VER TAGS]  -> RISCV/sim/tags.cc
+scons: `build/RISCV/brs/brs_pipeline_rv32m.test.opt' is up to date.
+scons: `build/RISCV/brs/brs_npu_lpnpu_mikui_memory_model.test.opt' is up to date.
+scons: `build/RISCV/brs/brs_frontend_fetch_unit.test.opt' is up to date.
+ [    LINK]  -> RISCV/gem5.opt
+scons: done building targets.
+*** Summary of Warnings ***
+Warning: Detected GCC version 8.5.0 is not officially supported.
+         gem5 supports GCC v11 up to v14.2.
+Warning: You can get a 12% performance improvement by installing tcmalloc
+         (libgoogle-perftools-dev package on Ubuntu or RedHat).
+Warning: Deprecated namespaces are not supported by this compiler.
+         Please make sure to check the mailing list for deprecation
+         announcements.
+Warning: Couldn't find HDF5 C++ libraries. Disabling HDF5 support.
+Warning: Header file <capstone/capstone.h> not found.
+         This host has no capstone library installed.
+Warning: While checking protoc version: [Errno 2] No such file or directory:
+         'protoc'
+Warning: Protocol buffer compiler (protoc) not found.
+         Please install protobuf-compiler for tracing support.

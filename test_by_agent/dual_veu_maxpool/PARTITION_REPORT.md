@@ -1,0 +1,1 @@
+../../result/maxpool/PARTITION_REPORT.md

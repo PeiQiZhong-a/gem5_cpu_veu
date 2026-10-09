@@ -1,0 +1,58 @@
+Running main() from ext/googletest/googletest/src/gtest_main.cc
+[==========] Running 20 tests from 4 test suites.
+[----------] Global test environment set-up.
+[----------] 3 tests from FrontendAlignerTest
+[ RUN      ] FrontendAlignerTest.EmitsAlignedRv32Instruction
+[       OK ] FrontendAlignerTest.EmitsAlignedRv32Instruction (0 ms)
+[ RUN      ] FrontendAlignerTest.EmitsTwoCompressedInstructionsFromOneWord
+[       OK ] FrontendAlignerTest.EmitsTwoCompressedInstructionsFromOneWord (0 ms)
+[ RUN      ] FrontendAlignerTest.ConcatenatesRv32InstructionAcrossWords
+[       OK ] FrontendAlignerTest.ConcatenatesRv32InstructionAcrossWords (0 ms)
+[----------] 3 tests from FrontendAlignerTest (0 ms total)
+
+[----------] 3 tests from FetchFifoTest
+[ RUN      ] FetchFifoTest.PushesOnlyValidWordsForMisalignedFetch
+[       OK ] FetchFifoTest.PushesOnlyValidWordsForMisalignedFetch (0 ms)
+[ RUN      ] FetchFifoTest.UpdatesCountForSameCyclePushAndPop
+[       OK ] FetchFifoTest.UpdatesCountForSameCyclePushAndPop (0 ms)
+[ RUN      ] FetchFifoTest.FlushAllClearsPointersAndCount
+[       OK ] FetchFifoTest.FlushAllClearsPointersAndCount (0 ms)
+[----------] 3 tests from FetchFifoTest (0 ms total)
+
+[----------] 2 tests from FetchBusUnitTest
+[ RUN      ] FetchBusUnitTest.DiscardsFlushedInFlightResponse
+[       OK ] FetchBusUnitTest.DiscardsFlushedInFlightResponse (0 ms)
+[ RUN      ] FetchBusUnitTest.TracksExactRequestAcrossAlignedResponseBase
+[       OK ] FetchBusUnitTest.TracksExactRequestAcrossAlignedResponseBase (0 ms)
+[----------] 2 tests from FetchBusUnitTest (0 ms total)
+
+[----------] 12 tests from FrontendFetchUnitTest
+[ RUN      ] FrontendFetchUnitTest.WaitsTwoActiveCyclesAfterReset
+[       OK ] FrontendFetchUnitTest.WaitsTwoActiveCyclesAfterReset (0 ms)
+[ RUN      ] FrontendFetchUnitTest.DoesNotEmitPastTextEnd
+[       OK ] FrontendFetchUnitTest.DoesNotEmitPastTextEnd (0 ms)
+[ RUN      ] FrontendFetchUnitTest.BypassesReturnedBlockWhenFifoIsEmpty
+[       OK ] FrontendFetchUnitTest.BypassesReturnedBlockWhenFifoIsEmpty (0 ms)
+[ RUN      ] FrontendFetchUnitTest.BypassesFirstValidWordForMisalignedFetch
+[       OK ] FrontendFetchUnitTest.BypassesFirstValidWordForMisalignedFetch (0 ms)
+[ RUN      ] FrontendFetchUnitTest.DoesNotReplayCrossWordInstructionBeforeNextFetch
+[       OK ] FrontendFetchUnitTest.DoesNotReplayCrossWordInstructionBeforeNextFetch (0 ms)
+[ RUN      ] FrontendFetchUnitTest.AcceptsResponseWhileStalled
+[       OK ] FrontendFetchUnitTest.AcceptsResponseWhileStalled (0 ms)
+[ RUN      ] FrontendFetchUnitTest.HoldsIfOutputRegisterWhileStalled
+[       OK ] FrontendFetchUnitTest.HoldsIfOutputRegisterWhileStalled (0 ms)
+[ RUN      ] FrontendFetchUnitTest.RequestsTrueFetchAddrForMisalignedResetPc
+[       OK ] FrontendFetchUnitTest.RequestsTrueFetchAddrForMisalignedResetPc (0 ms)
+[ RUN      ] FrontendFetchUnitTest.RequestsTrueFetchAddrAfterMisalignedRedirect
+[       OK ] FrontendFetchUnitTest.RequestsTrueFetchAddrAfterMisalignedRedirect (0 ms)
+[ RUN      ] FrontendFetchUnitTest.RedirectAndOldResponseDoNotReissueSameEdge
+[       OK ] FrontendFetchUnitTest.RedirectAndOldResponseDoNotReissueSameEdge (0 ms)
+[ RUN      ] FrontendFetchUnitTest.RedirectClearsRegisteredIfOutput
+[       OK ] FrontendFetchUnitTest.RedirectClearsRegisteredIfOutput (0 ms)
+[ RUN      ] FrontendFetchUnitTest.IdleRedirectRequestsOnFollowingEdge
+[       OK ] FrontendFetchUnitTest.IdleRedirectRequestsOnFollowingEdge (0 ms)
+[----------] 12 tests from FrontendFetchUnitTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 20 tests from 4 test suites ran. (0 ms total)
+[  PASSED  ] 20 tests.

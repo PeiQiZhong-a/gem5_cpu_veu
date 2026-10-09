@@ -1,0 +1,26 @@
+{
+  "op": "vadd",
+  "mode": 1,
+  "chunks": 256,
+  "cores": 2,
+  "layout": "same",
+  "jobs": [
+    [
+      536936448,
+      536944640,
+      536952832,
+      128
+    ],
+    [
+      536938496,
+      536946688,
+      536954880,
+      128
+    ]
+  ],
+  "begin_pc": 0,
+  "completion_pc": 196,
+  "result_pc": 308,
+  "input_sha256": "acbecbd7178d27b81bdc9a6fab71150a31dd524bebac6b5c28395571ad26abd8",
+  "baseline": "two_parallel_halves"
+}

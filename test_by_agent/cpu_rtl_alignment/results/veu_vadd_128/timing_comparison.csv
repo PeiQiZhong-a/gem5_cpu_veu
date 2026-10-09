@@ -1,0 +1,6 @@
+metric,rtl_cycles,gem5_cycles,match
+cpu_issue_to_sram_commit,13,13,PASS
+creq_to_sram_commit,12,12,PASS
+creq_to_write_request,11,11,PASS
+creq_to_lock_start,1,1,PASS
+creq_to_lock_finish,16,16,PASS

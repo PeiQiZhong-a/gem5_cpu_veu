@@ -1,0 +1,6 @@
+/top_mikui_dma_tb/dut_mikui_inst/trace_bus_retire_instr_valid,/top_mikui_dma_tb/dut_mikui_inst/trace_bus_retire_pc_bits,/top_mikui_dma_tb/dut_mikui_inst/trace_bus_retire_instr_bits
+265,00000000,00700093
+315,00000008,022081b3
+355,00000010,00322023
+385,00000014,00022283
+485,00000020,0211d333

@@ -1,0 +1,31 @@
+{
+  "firmware": "Python-encoded RV32 machine code, complete VMAX/identity-GEMM-transpose/VMAX/transpose algorithm",
+  "library_reference": "/home/zly/work/kuiloong-toolchain-retry/kuiloong-NN/acenn/matrix/maxpool.hpp",
+  "sau_tile": 16,
+  "prebuilt_source_sha256": {
+    "src/brs/pipeline_mini_cpu.cc": "23be8e280be86d6928bccc977efb831f617f11bc439c0d9f372d54799db46c86",
+    "src/brs/pipeline_mini_cpu.hh": "a40117a5727d9fab98ec95c518e71c04c0c3eda9f3b1fc98806550f99ec3a97d"
+  },
+  "post_build_change": "CRLF normalized to LF only on newly added lines",
+  "clock": "100MHz",
+  "ticks_per_cycle": 10000,
+  "excluded": [
+    "input/identity preload",
+    "dynamic allocation",
+    "result validation"
+  ],
+  "included": [
+    "two VMAX phases",
+    "two SAU transpose phases",
+    "RV configuration, selection and polling"
+  ],
+  "files": {
+    "build/RISCV/gem5.opt": "fee4ac02d3667ffed37d2c1e35bf23ac2e255f44fba4df0d123c1ce8e61d6a33",
+    "src/brs/pipeline_mini_cpu.cc": "318c2b930853358b9b560c394577159d2b5a802cca126d3996ef99ef09f9b62e",
+    "src/brs/pipeline_mini_cpu.hh": "068d5f557b2aa421917ad4fb53f8aba9408edb7b55bf037b5039e88c32777ede",
+    "src/brs/veu/dual_timing_veu.cc": "7ceb87beac7562ef0880ba2e468decac7658c962bdfda3bd4a6d920d198ad050",
+    "test_by_agent/dual_veu_maxpool/run.py": "21f37c9cfad007392bd2e8c318efcc0cd5077e8657a240f81f91be2c5cd6ae4f",
+    "test_by_agent/dual_veu_maxpool/check_regressions.py": "24937b29eacc0af1c5fe94fafdd8d15b26ef99879f33f146fbc853775ce245af"
+  },
+  "library_sha256": "08954b3a61610d059a607abacc1178c837b287cd85832f3600d0606621bbda68"
+}

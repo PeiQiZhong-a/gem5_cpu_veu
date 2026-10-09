@@ -1,0 +1,26 @@
+{
+  "op": "vadd",
+  "mode": 0,
+  "chunks": 32,
+  "cores": 1,
+  "layout": "partition",
+  "jobs": [
+    [
+      536969216,
+      536977408,
+      536985600,
+      16
+    ],
+    [
+      537001984,
+      537010176,
+      537018368,
+      16
+    ]
+  ],
+  "begin_pc": 0,
+  "completion_pc": 156,
+  "result_pc": 268,
+  "input_sha256": "93a538d5f08253ab3f7bf6b53f392b0133c45482e26281e3e9c7f71478347b36",
+  "baseline": "two_serial_preplaced_halves"
+}

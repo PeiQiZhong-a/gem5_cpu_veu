@@ -1,0 +1,24 @@
+{
+  "case": "vadd_vector",
+  "op": "vadd",
+  "vlen": 128,
+  "chunks": 1,
+  "expected_reads": 2,
+  "expected_writes": 1,
+  "read_addresses": [
+    536936480,
+    536936736
+  ],
+  "write_addresses": [
+    536937504
+  ],
+  "expected_base": 536938016,
+  "data_base": 536936448,
+  "config": 1792,
+  "scalar_en": 0,
+  "source_set": "src1+src2",
+  "mask": 65535,
+  "mask_class": "full",
+  "illegal": false,
+  "max_cycles": 10000
+}

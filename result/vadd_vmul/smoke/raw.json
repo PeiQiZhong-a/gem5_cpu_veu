@@ -1,0 +1,454 @@
+[
+  {
+    "op": "vadd",
+    "mode": 0,
+    "chunks": 8,
+    "cores": 1,
+    "layout": "same",
+    "jobs": [
+      [
+        536936448,
+        536944640,
+        536952832,
+        8
+      ]
+    ],
+    "begin_pc": 0,
+    "completion_pc": 76,
+    "result_pc": 136,
+    "input_sha256": "6c842d5aa402fddd38c137ce9ad3d6a31757155c2f68e79166e668c49cd6b626",
+    "baseline": "one_long",
+    "status": "PASS",
+    "cpu_config_start_poll_cycles": 67,
+    "veu_first_start_to_last_done": 36,
+    "veu_operation_cycles": [
+      36
+    ],
+    "first_start": 32,
+    "last_done": 68,
+    "program_cycles": 624,
+    "reads": 16,
+    "writes": 8,
+    "denied_requests": 0,
+    "parallel_cycles": 0
+  },
+  {
+    "op": "vadd",
+    "mode": 0,
+    "chunks": 8,
+    "cores": 2,
+    "layout": "same",
+    "jobs": [
+      [
+        536936448,
+        536944640,
+        536952832,
+        4
+      ],
+      [
+        536936512,
+        536944704,
+        536952896,
+        4
+      ]
+    ],
+    "begin_pc": 0,
+    "completion_pc": 188,
+    "result_pc": 300,
+    "input_sha256": "6c842d5aa402fddd38c137ce9ad3d6a31757155c2f68e79166e668c49cd6b626",
+    "baseline": "two_parallel_halves",
+    "status": "PASS",
+    "cpu_config_start_poll_cycles": 92,
+    "veu_first_start_to_last_done": 36,
+    "veu_operation_cycles": [
+      24,
+      25
+    ],
+    "first_start": 58,
+    "last_done": 94,
+    "program_cycles": 664,
+    "reads": 16,
+    "writes": 8,
+    "denied_requests": 1,
+    "parallel_cycles": 0
+  },
+  {
+    "op": "vadd",
+    "mode": 0,
+    "chunks": 8,
+    "cores": 1,
+    "layout": "ab_y",
+    "jobs": [
+      [
+        536936448,
+        536944640,
+        536969216,
+        8
+      ]
+    ],
+    "begin_pc": 0,
+    "completion_pc": 76,
+    "result_pc": 136,
+    "input_sha256": "6c842d5aa402fddd38c137ce9ad3d6a31757155c2f68e79166e668c49cd6b626",
+    "baseline": "one_long",
+    "status": "PASS",
+    "cpu_config_start_poll_cycles": 67,
+    "veu_first_start_to_last_done": 36,
+    "veu_operation_cycles": [
+      36
+    ],
+    "first_start": 32,
+    "last_done": 68,
+    "program_cycles": 624,
+    "reads": 16,
+    "writes": 8,
+    "denied_requests": 0,
+    "parallel_cycles": 0
+  },
+  {
+    "op": "vadd",
+    "mode": 0,
+    "chunks": 8,
+    "cores": 2,
+    "layout": "ab_y",
+    "jobs": [
+      [
+        536936448,
+        536944640,
+        536969216,
+        4
+      ],
+      [
+        536936512,
+        536944704,
+        536969280,
+        4
+      ]
+    ],
+    "begin_pc": 0,
+    "completion_pc": 188,
+    "result_pc": 300,
+    "input_sha256": "6c842d5aa402fddd38c137ce9ad3d6a31757155c2f68e79166e668c49cd6b626",
+    "baseline": "two_parallel_halves",
+    "status": "PASS",
+    "cpu_config_start_poll_cycles": 92,
+    "veu_first_start_to_last_done": 35,
+    "veu_operation_cycles": [
+      24,
+      24
+    ],
+    "first_start": 58,
+    "last_done": 93,
+    "program_cycles": 664,
+    "reads": 16,
+    "writes": 8,
+    "denied_requests": 0,
+    "parallel_cycles": 1
+  },
+  {
+    "op": "vadd",
+    "mode": 0,
+    "chunks": 8,
+    "cores": 1,
+    "layout": "partition",
+    "jobs": [
+      [
+        536969216,
+        536977408,
+        536985600,
+        4
+      ],
+      [
+        537001984,
+        537010176,
+        537018368,
+        4
+      ]
+    ],
+    "begin_pc": 0,
+    "completion_pc": 148,
+    "result_pc": 260,
+    "input_sha256": "6c842d5aa402fddd38c137ce9ad3d6a31757155c2f68e79166e668c49cd6b626",
+    "baseline": "two_serial_preplaced_halves",
+    "status": "PASS",
+    "cpu_config_start_poll_cycles": 100,
+    "veu_first_start_to_last_done": 72,
+    "veu_operation_cycles": [
+      24,
+      24
+    ],
+    "first_start": 32,
+    "last_done": 104,
+    "program_cycles": 642,
+    "reads": 16,
+    "writes": 8,
+    "denied_requests": 0,
+    "parallel_cycles": 0
+  },
+  {
+    "op": "vadd",
+    "mode": 0,
+    "chunks": 8,
+    "cores": 2,
+    "layout": "partition",
+    "jobs": [
+      [
+        536969216,
+        536977408,
+        536985600,
+        4
+      ],
+      [
+        537001984,
+        537010176,
+        537018368,
+        4
+      ]
+    ],
+    "begin_pc": 0,
+    "completion_pc": 188,
+    "result_pc": 300,
+    "input_sha256": "6c842d5aa402fddd38c137ce9ad3d6a31757155c2f68e79166e668c49cd6b626",
+    "baseline": "two_parallel_halves",
+    "status": "PASS",
+    "cpu_config_start_poll_cycles": 92,
+    "veu_first_start_to_last_done": 35,
+    "veu_operation_cycles": [
+      24,
+      24
+    ],
+    "first_start": 58,
+    "last_done": 93,
+    "program_cycles": 664,
+    "reads": 16,
+    "writes": 8,
+    "denied_requests": 0,
+    "parallel_cycles": 1
+  },
+  {
+    "op": "vmul",
+    "mode": 0,
+    "chunks": 8,
+    "cores": 1,
+    "layout": "same",
+    "jobs": [
+      [
+        536936448,
+        536944640,
+        536952832,
+        8
+      ]
+    ],
+    "begin_pc": 0,
+    "completion_pc": 76,
+    "result_pc": 136,
+    "input_sha256": "6c842d5aa402fddd38c137ce9ad3d6a31757155c2f68e79166e668c49cd6b626",
+    "baseline": "one_long",
+    "status": "PASS",
+    "cpu_config_start_poll_cycles": 67,
+    "veu_first_start_to_last_done": 37,
+    "veu_operation_cycles": [
+      37
+    ],
+    "first_start": 32,
+    "last_done": 69,
+    "program_cycles": 624,
+    "reads": 16,
+    "writes": 8,
+    "denied_requests": 0,
+    "parallel_cycles": 0
+  },
+  {
+    "op": "vmul",
+    "mode": 0,
+    "chunks": 8,
+    "cores": 2,
+    "layout": "same",
+    "jobs": [
+      [
+        536936448,
+        536944640,
+        536952832,
+        4
+      ],
+      [
+        536936512,
+        536944704,
+        536952896,
+        4
+      ]
+    ],
+    "begin_pc": 0,
+    "completion_pc": 188,
+    "result_pc": 300,
+    "input_sha256": "6c842d5aa402fddd38c137ce9ad3d6a31757155c2f68e79166e668c49cd6b626",
+    "baseline": "two_parallel_halves",
+    "status": "PASS",
+    "cpu_config_start_poll_cycles": 92,
+    "veu_first_start_to_last_done": 38,
+    "veu_operation_cycles": [
+      24,
+      27
+    ],
+    "first_start": 58,
+    "last_done": 96,
+    "program_cycles": 664,
+    "reads": 16,
+    "writes": 8,
+    "denied_requests": 2,
+    "parallel_cycles": 0
+  },
+  {
+    "op": "vmul",
+    "mode": 0,
+    "chunks": 8,
+    "cores": 1,
+    "layout": "ab_y",
+    "jobs": [
+      [
+        536936448,
+        536944640,
+        536969216,
+        8
+      ]
+    ],
+    "begin_pc": 0,
+    "completion_pc": 76,
+    "result_pc": 136,
+    "input_sha256": "6c842d5aa402fddd38c137ce9ad3d6a31757155c2f68e79166e668c49cd6b626",
+    "baseline": "one_long",
+    "status": "PASS",
+    "cpu_config_start_poll_cycles": 67,
+    "veu_first_start_to_last_done": 37,
+    "veu_operation_cycles": [
+      37
+    ],
+    "first_start": 32,
+    "last_done": 69,
+    "program_cycles": 624,
+    "reads": 16,
+    "writes": 8,
+    "denied_requests": 0,
+    "parallel_cycles": 0
+  },
+  {
+    "op": "vmul",
+    "mode": 0,
+    "chunks": 8,
+    "cores": 2,
+    "layout": "ab_y",
+    "jobs": [
+      [
+        536936448,
+        536944640,
+        536969216,
+        4
+      ],
+      [
+        536936512,
+        536944704,
+        536969280,
+        4
+      ]
+    ],
+    "begin_pc": 0,
+    "completion_pc": 188,
+    "result_pc": 300,
+    "input_sha256": "6c842d5aa402fddd38c137ce9ad3d6a31757155c2f68e79166e668c49cd6b626",
+    "baseline": "two_parallel_halves",
+    "status": "PASS",
+    "cpu_config_start_poll_cycles": 92,
+    "veu_first_start_to_last_done": 35,
+    "veu_operation_cycles": [
+      24,
+      24
+    ],
+    "first_start": 58,
+    "last_done": 93,
+    "program_cycles": 664,
+    "reads": 16,
+    "writes": 8,
+    "denied_requests": 0,
+    "parallel_cycles": 2
+  },
+  {
+    "op": "vmul",
+    "mode": 0,
+    "chunks": 8,
+    "cores": 1,
+    "layout": "partition",
+    "jobs": [
+      [
+        536969216,
+        536977408,
+        536985600,
+        4
+      ],
+      [
+        537001984,
+        537010176,
+        537018368,
+        4
+      ]
+    ],
+    "begin_pc": 0,
+    "completion_pc": 148,
+    "result_pc": 260,
+    "input_sha256": "6c842d5aa402fddd38c137ce9ad3d6a31757155c2f68e79166e668c49cd6b626",
+    "baseline": "two_serial_preplaced_halves",
+    "status": "PASS",
+    "cpu_config_start_poll_cycles": 100,
+    "veu_first_start_to_last_done": 72,
+    "veu_operation_cycles": [
+      24,
+      24
+    ],
+    "first_start": 32,
+    "last_done": 104,
+    "program_cycles": 642,
+    "reads": 16,
+    "writes": 8,
+    "denied_requests": 0,
+    "parallel_cycles": 0
+  },
+  {
+    "op": "vmul",
+    "mode": 0,
+    "chunks": 8,
+    "cores": 2,
+    "layout": "partition",
+    "jobs": [
+      [
+        536969216,
+        536977408,
+        536985600,
+        4
+      ],
+      [
+        537001984,
+        537010176,
+        537018368,
+        4
+      ]
+    ],
+    "begin_pc": 0,
+    "completion_pc": 188,
+    "result_pc": 300,
+    "input_sha256": "6c842d5aa402fddd38c137ce9ad3d6a31757155c2f68e79166e668c49cd6b626",
+    "baseline": "two_parallel_halves",
+    "status": "PASS",
+    "cpu_config_start_poll_cycles": 92,
+    "veu_first_start_to_last_done": 35,
+    "veu_operation_cycles": [
+      24,
+      24
+    ],
+    "first_start": 58,
+    "last_done": 93,
+    "program_cycles": 664,
+    "reads": 16,
+    "writes": 8,
+    "denied_requests": 0,
+    "parallel_cycles": 2
+  }
+]

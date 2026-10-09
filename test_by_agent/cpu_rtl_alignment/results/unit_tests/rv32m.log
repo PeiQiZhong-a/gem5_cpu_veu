@@ -1,0 +1,47 @@
+Running main() from ext/googletest/googletest/src/gtest_main.cc
+[==========] Running 11 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 11 tests from PipelineRv32mTest
+[ RUN      ] PipelineRv32mTest.DecodesAllMExtensionFunct3Values
+[       OK ] PipelineRv32mTest.DecodesAllMExtensionFunct3Values (0 ms)
+[ RUN      ] PipelineRv32mTest.MultiplierStallsForThreeExecuteCycles
+[FWD] rs1=1 rs2=2 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=7 op_b=6 op_c=0
+[       OK ] PipelineRv32mTest.MultiplierStallsForThreeExecuteCycles (0 ms)
+[ RUN      ] PipelineRv32mTest.DividerSkipPathStallsForOneExecuteCycle
+[FWD] rs1=1 rs2=2 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=42 op_b=1 op_c=0
+[       OK ] PipelineRv32mTest.DividerSkipPathStallsForOneExecuteCycle (0 ms)
+[ RUN      ] PipelineRv32mTest.MulReturnsLowWord
+[FWD] rs1=1 rs2=2 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=4294967280 op_b=3 op_c=0
+[       OK ] PipelineRv32mTest.MulReturnsLowWord (0 ms)
+[ RUN      ] PipelineRv32mTest.MulHighVariantsReturnUpperWord
+[FWD] rs1=1 rs2=2 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=4294967295 op_b=2 op_c=0
+[FWD] rs1=1 rs2=2 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=4294967295 op_b=2 op_c=0
+[FWD] rs1=1 rs2=2 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=4294967295 op_b=2 op_c=0
+[       OK ] PipelineRv32mTest.MulHighVariantsReturnUpperWord (0 ms)
+[ RUN      ] PipelineRv32mTest.DivHandlesSignedAndUnsignedCases
+[FWD] rs1=1 rs2=2 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=4294967289 op_b=3 op_c=0
+[FWD] rs1=1 rs2=2 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=7 op_b=3 op_c=0
+[       OK ] PipelineRv32mTest.DivHandlesSignedAndUnsignedCases (0 ms)
+[ RUN      ] PipelineRv32mTest.DivByZeroReturnsAllOnes
+[FWD] rs1=1 rs2=2 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=7 op_b=0 op_c=0
+[FWD] rs1=1 rs2=2 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=7 op_b=0 op_c=0
+[       OK ] PipelineRv32mTest.DivByZeroReturnsAllOnes (0 ms)
+[ RUN      ] PipelineRv32mTest.DivOverflowReturnsDividend
+[FWD] rs1=1 rs2=2 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=2147483648 op_b=4294967295 op_c=0
+[       OK ] PipelineRv32mTest.DivOverflowReturnsDividend (0 ms)
+[ RUN      ] PipelineRv32mTest.RemHandlesSignedAndUnsignedCases
+[FWD] rs1=1 rs2=2 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=4294967289 op_b=3 op_c=0
+[FWD] rs1=1 rs2=2 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=7 op_b=3 op_c=0
+[       OK ] PipelineRv32mTest.RemHandlesSignedAndUnsignedCases (0 ms)
+[ RUN      ] PipelineRv32mTest.RemByZeroReturnsDividend
+[FWD] rs1=1 rs2=2 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=7 op_b=0 op_c=0
+[FWD] rs1=1 rs2=2 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=7 op_b=0 op_c=0
+[       OK ] PipelineRv32mTest.RemByZeroReturnsDividend (0 ms)
+[ RUN      ] PipelineRv32mTest.RemOverflowReturnsZero
+[FWD] rs1=1 rs2=2 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=2147483648 op_b=4294967295 op_c=0
+[       OK ] PipelineRv32mTest.RemOverflowReturnsZero (0 ms)
+[----------] 11 tests from PipelineRv32mTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 11 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 11 tests.

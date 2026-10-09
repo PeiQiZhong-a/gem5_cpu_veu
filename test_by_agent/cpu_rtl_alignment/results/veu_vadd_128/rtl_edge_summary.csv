@@ -1,0 +1,10 @@
+event,time_ns,cycles_from_creq,detail
+cpu_start_request,475,-1,csr_vestart first becomes nonzero
+creq,485,0,csr_vestart nonzero and csr_ready_veu asserted
+lock_start,495,1,veu_crossbar_start
+source1_read_request,535,5,address 0x20010020
+source2_read_request,545,6,address 0x20010120
+destination_write_request,595,11,address 0x20010420 wstrb 0xffff
+destination_sram_commit,605,12,four lanes change from 0xa5a5a5a5 to 0xfefefefe
+lock_finish,645,16,veu_crossbar_done
+software_check_final,1525,104,x10=0 before EBREAK retirement

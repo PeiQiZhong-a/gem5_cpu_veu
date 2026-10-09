@@ -1,0 +1,1 @@
+../../result/avgpool/REPORT.md

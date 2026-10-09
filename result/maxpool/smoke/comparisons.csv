@@ -1,0 +1,3 @@
+C,M,K,layout,single,dual,speedup,single_vmax,dual_vmax,single_sau,dual_sau,dual_overlap_cycles,dual_parallel_bank_cycles,dual_denied_requests
+1,32,32,same,1867,1678,1.1126340882002383,1296,1106,571,572,96,0,0
+1,32,32,separated,1867,1678,1.1126340882002383,1296,1106,571,572,96,0,0

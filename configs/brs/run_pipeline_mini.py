@@ -101,6 +101,8 @@ parser.add_argument(
     default="fake",
     help="VEU backend model. fake preserves current tests; timing runs the VEU state-machine model.",
 )
+parser.add_argument("--veu-bank-fabric", action="store_true")
+parser.add_argument("--veu-count", type=int, choices=[1,2], default=1)
 parser.add_argument("--veu-input-fifo-depth", type=int, default=4)
 parser.add_argument("--veu-execute-latency", type=int, default=3)
 parser.add_argument("--veu-execute-ii", type=int, default=1)
@@ -422,6 +424,8 @@ system.pipeline = PipelineMiniCPU(
     console_cycle_trace=not args.quiet_cycle_console,
     ebreak_terminates=args.terminate_on_ebreak,
     veu_model=args.veu_model,
+    veu_bank_fabric=args.veu_bank_fabric,
+    veu_count=args.veu_count,
     veu_input_fifo_depth=args.veu_input_fifo_depth,
     veu_execute_latency=args.veu_execute_latency,
     veu_execute_ii=args.veu_execute_ii,

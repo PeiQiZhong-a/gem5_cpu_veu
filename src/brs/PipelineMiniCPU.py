@@ -3,6 +3,8 @@ from m5.proxy import *
 from m5.objects.ClockedObject import ClockedObject
 
 class PipelineMiniCPU(ClockedObject):
+    veu_bank_fabric = Param.Bool(False, 'Use the study three-bank VEU fabric')
+    veu_count = Param.UInt32(1, 'Number of VEU instances on study fabric: 1 or 2')
     type = 'PipelineMiniCPU'
     cxx_header = "brs/pipeline_mini_cpu.hh"
     cxx_class = "gem5::PipelineMiniCPU"

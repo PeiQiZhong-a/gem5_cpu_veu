@@ -1,0 +1,140 @@
+Global frequency set at 1000000000000 ticks per second
+src/brs/pipeline_mini_cpu.cc:1195: info: preloadDataFunctional: wrote 1808 bytes to DMEM at 0 from /home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_e2e/legacy_regression/vmul_0128/data_mem.hex
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 25.1.0.1
+gem5 compiled Oct  9 2026 12:21:04
+gem5 started Oct  9 2026 12:33:17
+gem5 executing on localhost.localdomain, pid 52
+command line: /home/zly/work/gem5_cpu_veu_veudouble/build/RISCV/gem5.opt -d /home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_e2e/legacy_regression/vmul_0128 /home/zly/work/gem5_cpu_veu_veudouble/configs/brs/run_pipeline_mini.py --mem-system spirit-like --veu-model timing --veu-timing-profile /home/zly/work/gem5_cpu_veu_veudouble/configs/brs/veu_timing_profile.csv --veu-terminal-behavior /home/zly/work/gem5_cpu_veu_veudouble/configs/brs/veu_terminal_behavior.csv --veu-cycle-trace /home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_e2e/legacy_regression/vmul_0128/veu_cycle_trace.csv --program-file /home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_e2e/legacy_regression/vmul_0128/instr_mem.hex --dmem-hex /home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_e2e/legacy_regression/vmul_0128/data_mem.hex --imem-base 0x0 --dmem-base 0x0 --no-icache --quiet-cycle-console --max-cycles 10000
+
+info: Standard input is not a terminal, disabling listeners.
+Beginning PipelineMiniCPU simulation!
+Clock frequency: 100MHz
+Reset cycles: 10
+Timeout cycles: 10000 (active CPU cycles)
+VEU model: timing
+SAU model: stub
+FakeVEU latency: 1 cycles
+FakeVEU response data: 0x0
+TimingVEU FIFO depth: 4
+TimingVEU execute latency: 3 cycles
+TimingVEU execute II: 1 cycles
+TimingVEU VSU latency: 1 cycles
+TimingVEU profile: /home/zly/work/gem5_cpu_veu_veudouble/configs/brs/veu_timing_profile.csv
+TimingVEU terminal behavior: /home/zly/work/gem5_cpu_veu_veudouble/configs/brs/veu_terminal_behavior.csv
+TimingVEU cycle trace: /home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_e2e/legacy_regression/vmul_0128/veu_cycle_trace.csv
+TimingVEU startup cycles: 4
+TimingVEU lock start delay: 1
+TimingVEU finish cycles: 0
+Memory system: spirit-like
+IMEM range: 0:8192
+DMEM range: 0:8192
+IMEM latency: 10ns
+DMEM latency: 10ns
+IMEM hex: /home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_e2e/legacy_regression/vmul_0128/instr_mem.hex
+DMEM hex: /home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_e2e/legacy_regression/vmul_0128/data_mem.hex (loaded by CPU via dataPort)
+Internal I-cache: disabled
+warn: No dot file generated. Please install pydot to generate the dot file and pdf.
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+RETIRE pc=0x00000000 instr=0x10000093 rd=x1 data=0x00000100
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+RETIRE pc=0x00000004 instr=0x30000113 rd=x2 data=0x00000300
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+RETIRE pc=0x00000008 instr=0x50000193 rd=x3 data=0x00000500
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+RETIRE pc=0x0000000c instr=0x00000213 rd=x4 data=0x00000000
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+RETIRE pc=0x00000010 instr=0x08000293 rd=x5 data=0x00000080
+[FWD] rs1=6 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=65536 op_b=0 op_c=0
+RETIRE pc=0x00000014 instr=0x00010337 rd=x6 data=0x00010000
+RETIRE pc=0x00000018 instr=0xfff30313 rd=x6 data=0x0000ffff
+RETIRE pc=0x0000001c instr=0x1042200b
+RETIRE pc=0x00000020 instr=0x1031a00b
+RETIRE pc=0x00000024 instr=0x1052a00b
+RETIRE pc=0x00000028 instr=0x1063200b
+RETIRE pc=0x0000002c instr=0x282083eb rd=x7 data=0x00200001
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=2097153 op_b=0 op_c=0
+RETIRE pc=0x00000030 instr=0x1000358b rd=x11 data=0x00200001
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=1 op_b=0 op_c=0
+RETIRE pc=0x00000034 instr=0x0015f593 rd=x11 data=0x00000001
+RETIRE pc=0x00000038 instr=0xfe059ce3
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=2097153 op_b=0 op_c=0
+RETIRE pc=0x00000030 instr=0x1000358b rd=x11 data=0x00200001
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=1 op_b=0 op_c=0
+RETIRE pc=0x00000034 instr=0x0015f593 rd=x11 data=0x00000001
+RETIRE pc=0x00000038 instr=0xfe059ce3
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=2097152 op_b=0 op_c=0
+RETIRE pc=0x00000030 instr=0x1000358b rd=x11 data=0x00200000
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+RETIRE pc=0x00000034 instr=0x0015f593 rd=x11 data=0x00000000
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+RETIRE pc=0x00000038 instr=0xfe059ce3
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+RETIRE pc=0x0000003c instr=0x50000413 rd=x8 data=0x00000500
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+RETIRE pc=0x00000040 instr=0x70000493 rd=x9 data=0x00000700
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+RETIRE pc=0x00000044 instr=0x00000513 rd=x10 data=0x00000000
+RETIRE pc=0x00000048 instr=0x00400593 rd=x11 data=0x00000004
+RETIRE pc=0x0000004c instr=0x00042603 rd=x12 data=0xffffffff
+[FWD] rs1=12 rs2=13 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=4294967295 op_b=4294967295 op_c=0
+RETIRE pc=0x00000050 instr=0x0004a683 rd=x13 data=0xffffffff
+[FWD] rs1=10 rs2=12 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+RETIRE pc=0x00000054 instr=0x00d64633 rd=x12 data=0x00000000
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=1280 op_b=0 op_c=0
+RETIRE pc=0x00000058 instr=0x00c56533 rd=x10 data=0x00000000
+[FWD] rs1=9 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=1792 op_b=0 op_c=0
+RETIRE pc=0x0000005c instr=0x00440413 rd=x8 data=0x00000504
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=4 op_b=0 op_c=0
+RETIRE pc=0x00000060 instr=0x00448493 rd=x9 data=0x00000704
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=3 op_b=0 op_c=0
+RETIRE pc=0x00000064 instr=0xfff58593 rd=x11 data=0x00000003
+RETIRE pc=0x00000068 instr=0xfe0592e3
+RETIRE pc=0x0000004c instr=0x00042603 rd=x12 data=0xffffffff
+[FWD] rs1=12 rs2=13 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=4294967295 op_b=4294967295 op_c=0
+RETIRE pc=0x00000050 instr=0x0004a683 rd=x13 data=0xffffffff
+[FWD] rs1=10 rs2=12 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+RETIRE pc=0x00000054 instr=0x00d64633 rd=x12 data=0x00000000
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=1284 op_b=0 op_c=0
+RETIRE pc=0x00000058 instr=0x00c56533 rd=x10 data=0x00000000
+[FWD] rs1=9 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=1796 op_b=0 op_c=0
+RETIRE pc=0x0000005c instr=0x00440413 rd=x8 data=0x00000508
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=3 op_b=0 op_c=0
+RETIRE pc=0x00000060 instr=0x00448493 rd=x9 data=0x00000708
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=2 op_b=0 op_c=0
+RETIRE pc=0x00000064 instr=0xfff58593 rd=x11 data=0x00000002
+RETIRE pc=0x00000068 instr=0xfe0592e3
+RETIRE pc=0x0000004c instr=0x00042603 rd=x12 data=0xffffffff
+[FWD] rs1=12 rs2=13 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=4294967295 op_b=4294967295 op_c=0
+RETIRE pc=0x00000050 instr=0x0004a683 rd=x13 data=0xffffffff
+[FWD] rs1=10 rs2=12 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+RETIRE pc=0x00000054 instr=0x00d64633 rd=x12 data=0x00000000
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=1288 op_b=0 op_c=0
+RETIRE pc=0x00000058 instr=0x00c56533 rd=x10 data=0x00000000
+[FWD] rs1=9 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=1800 op_b=0 op_c=0
+RETIRE pc=0x0000005c instr=0x00440413 rd=x8 data=0x0000050c
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=2 op_b=0 op_c=0
+RETIRE pc=0x00000060 instr=0x00448493 rd=x9 data=0x0000070c
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=1 op_b=0 op_c=0
+RETIRE pc=0x00000064 instr=0xfff58593 rd=x11 data=0x00000001
+RETIRE pc=0x00000068 instr=0xfe0592e3
+RETIRE pc=0x0000004c instr=0x00042603 rd=x12 data=0xffffffff
+[FWD] rs1=12 rs2=13 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=4294967295 op_b=4294967295 op_c=0
+RETIRE pc=0x00000050 instr=0x0004a683 rd=x13 data=0xffffffff
+[FWD] rs1=10 rs2=12 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+RETIRE pc=0x00000054 instr=0x00d64633 rd=x12 data=0x00000000
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=1292 op_b=0 op_c=0
+RETIRE pc=0x00000058 instr=0x00c56533 rd=x10 data=0x00000000
+[FWD] rs1=9 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=1804 op_b=0 op_c=0
+RETIRE pc=0x0000005c instr=0x00440413 rd=x8 data=0x00000510
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=1 op_b=0 op_c=0
+RETIRE pc=0x00000060 instr=0x00448493 rd=x9 data=0x00000710
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+RETIRE pc=0x00000064 instr=0xfff58593 rd=x11 data=0x00000000
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+RETIRE pc=0x00000068 instr=0xfe0592e3
+RETIRE pc=0x0000006c instr=0x00100073
+Exiting @ tick 1350000 because PipelineMiniCPU completed test

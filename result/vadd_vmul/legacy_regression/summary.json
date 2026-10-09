@@ -1,0 +1,98 @@
+[
+  {
+    "op": "vadd_vector",
+    "vlen_bits": 128,
+    "status": "PASS",
+    "checks": "RV output, all trace addresses/response IDs, counters matching configured RTL profile",
+    "stats": {
+      "veu_operation_start_count": 1,
+      "veu_operation_complete_count": 1,
+      "veu_memory_reads": 2,
+      "veu_memory_writes": 1,
+      "veu_unexpected_responses": 0,
+      "veu_current_outstanding_reads": 0,
+      "veu_illegal_operations": 0,
+      "veu_profile_hits": 1,
+      "veu_profile_misses": 0,
+      "veu_profile_fallbacks": 0,
+      "veu_timing_rtl_sim_uses": 1,
+      "veu_timing_legacy_uses": 0,
+      "veu_control_timing_rtl_sim_uses": 1,
+      "veu_control_timing_default_uses": 0
+    },
+    "stock_verifier_returncode": 1,
+    "stock_verifier_detail": "VEU E2E verification failed: veu_timing_rtl_sim_uses is 1, expected 0"
+  },
+  {
+    "op": "vadd_vector",
+    "vlen_bits": 1024,
+    "status": "PASS",
+    "checks": "RV output, all trace addresses/response IDs, counters matching configured RTL profile",
+    "stats": {
+      "veu_operation_start_count": 1,
+      "veu_operation_complete_count": 1,
+      "veu_memory_reads": 16,
+      "veu_memory_writes": 8,
+      "veu_unexpected_responses": 0,
+      "veu_current_outstanding_reads": 0,
+      "veu_illegal_operations": 0,
+      "veu_profile_hits": 1,
+      "veu_profile_misses": 0,
+      "veu_profile_fallbacks": 0,
+      "veu_timing_rtl_sim_uses": 1,
+      "veu_timing_legacy_uses": 0,
+      "veu_control_timing_rtl_sim_uses": 1,
+      "veu_control_timing_default_uses": 0
+    },
+    "stock_verifier_returncode": 1,
+    "stock_verifier_detail": "VEU E2E verification failed: veu_timing_rtl_sim_uses is 1, expected 0"
+  },
+  {
+    "op": "vmul",
+    "vlen_bits": 128,
+    "status": "PASS",
+    "checks": "RV output, all trace addresses/response IDs, counters matching configured RTL profile",
+    "stats": {
+      "veu_operation_start_count": 1,
+      "veu_operation_complete_count": 1,
+      "veu_memory_reads": 2,
+      "veu_memory_writes": 1,
+      "veu_unexpected_responses": 0,
+      "veu_current_outstanding_reads": 0,
+      "veu_illegal_operations": 0,
+      "veu_profile_hits": 1,
+      "veu_profile_misses": 0,
+      "veu_profile_fallbacks": 0,
+      "veu_timing_rtl_sim_uses": 1,
+      "veu_timing_legacy_uses": 0,
+      "veu_control_timing_rtl_sim_uses": 1,
+      "veu_control_timing_default_uses": 0
+    },
+    "stock_verifier_returncode": 1,
+    "stock_verifier_detail": "VEU E2E verification failed: veu_timing_rtl_sim_uses is 1, expected 0"
+  },
+  {
+    "op": "vmul",
+    "vlen_bits": 1024,
+    "status": "PASS",
+    "checks": "RV output, all trace addresses/response IDs, counters matching configured RTL profile",
+    "stats": {
+      "veu_operation_start_count": 1,
+      "veu_operation_complete_count": 1,
+      "veu_memory_reads": 16,
+      "veu_memory_writes": 8,
+      "veu_unexpected_responses": 0,
+      "veu_current_outstanding_reads": 0,
+      "veu_illegal_operations": 0,
+      "veu_profile_hits": 1,
+      "veu_profile_misses": 0,
+      "veu_profile_fallbacks": 0,
+      "veu_timing_rtl_sim_uses": 1,
+      "veu_timing_legacy_uses": 0,
+      "veu_control_timing_rtl_sim_uses": 1,
+      "veu_control_timing_default_uses": 0
+    },
+    "stock_verifier_returncode": 1,
+    "stock_verifier_detail": "VEU E2E verification failed: veu_timing_rtl_sim_uses is 1, expected 0"
+  }
+]

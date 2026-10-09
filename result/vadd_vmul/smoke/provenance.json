@@ -1,0 +1,16 @@
+{
+  "cases": 12,
+  "all_pass": true,
+  "binary_sha256": "bcfee16473398fa9bc9db12a409849d666663df33a6a3d04630a6c6d8622ee25",
+  "source_sha256": {
+    "src/brs/veu/dual_timing_veu.cc": "7ceb87beac7562ef0880ba2e468decac7658c962bdfda3bd4a6d920d198ad050",
+    "src/brs/veu/dual_timing_veu.hh": "c8ab46ff67f88625adf32d0c1d4a69e84b78dae7a9093269ce803432742fa71c",
+    "src/brs/veu/timing_veu.cc": "8bdffe678cd5d714cd23b7319515a85bdbe9119efb9bd35aa489f6bd33257394",
+    "src/brs/veu/timing_veu.hh": "3e1f3b885cf4935be61011e313aa09ddbec9ca75bdc3a55c835eead307827206",
+    "src/brs/pipeline_mini_cpu.cc": "01041624f152fc89fbc17efdaf1f3ace335d6b4854bb8245897b46b203560379",
+    "configs/brs/run_pipeline_mini.py": "31fa0eda977d4c156b2a49081f87aa7c5abeb3e1a319c45f1e581bb011841219",
+    "test_by_agent/dual_veu_e2e/run.py": "6aa9f8543ab8cf23b9bbbd67c44b52d0c8f4e4f4b9360e0d0105da48ff64879f"
+  },
+  "execution": "Actual gem5 PipelineMiniCPU RV instructions + selected TimingVeu instances + shared three-bank study fabric",
+  "excluded": "SRAM data preload, SAU/DMA traffic; program validation measured separately from config/start/poll"
+}

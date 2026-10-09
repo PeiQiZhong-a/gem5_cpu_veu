@@ -1,0 +1,3 @@
+Command Line: /home/ic/synopsys/verdi/verdi/T-2022.06/platform/LINUXAMD64/bin/fsdbreport veu_vadd.fsdb -bt 1400ns -et 1540ns -csv -o ../veu_vadd_128/rtl_x10_final.csv -s /top_mikui_dma_tb/dut_mikui_inst/RV_CORE_inst/Core_inst/gpru_i/int_cpuregs_10
+uname(Linux localhost.localdomain 4.18.0-545.el8.x86_64 #1 SMP Wed Mar 13 18:11:19 UTC 2024 x86_64)
+au time 0.600883 0.452577 0.048230 delta 110604288 110604288 total 246849536 246849536

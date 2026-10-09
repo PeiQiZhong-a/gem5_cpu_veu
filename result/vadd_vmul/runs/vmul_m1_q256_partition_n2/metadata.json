@@ -1,0 +1,26 @@
+{
+  "op": "vmul",
+  "mode": 1,
+  "chunks": 256,
+  "cores": 2,
+  "layout": "partition",
+  "jobs": [
+    [
+      536969216,
+      536977408,
+      536985600,
+      128
+    ],
+    [
+      537001984,
+      537010176,
+      537018368,
+      128
+    ]
+  ],
+  "begin_pc": 0,
+  "completion_pc": 196,
+  "result_pc": 308,
+  "input_sha256": "acbecbd7178d27b81bdc9a6fab71150a31dd524bebac6b5c28395571ad26abd8",
+  "baseline": "two_parallel_halves"
+}

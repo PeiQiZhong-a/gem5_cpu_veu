@@ -1,0 +1,11 @@
+# brs-cycle-trace-v2 source=gem5 sampling=evaluate-before-clock platform=rtl-npu-lpnpu-mikui-decompress-dma reset_edges=10 trace_mode=compact
+edge=1 reset=1 cpu_cycle=0
+edge=2 reset=1 cpu_cycle=0
+edge=3 reset=1 cpu_cycle=0
+edge=4 reset=1 cpu_cycle=0
+edge=5 reset=1 cpu_cycle=0
+edge=6 reset=1 cpu_cycle=0
+edge=7 reset=1 cpu_cycle=0
+edge=8 reset=1 cpu_cycle=0
+edge=9 reset=1 cpu_cycle=0
+edge=10 reset=1 cpu_cycle=0

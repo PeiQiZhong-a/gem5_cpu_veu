@@ -1,0 +1,172 @@
+Command: /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/vcs_build_current_top/./simv -l sim_veu_vadd.log -ucli -i /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/run_veu_fsdb.tcl +firmware=/home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware
+Chronologic VCS simulator copyright 1991-2022
+Contains Synopsys proprietary information.
+Compiler version T-2022.06_Full64; Runtime version T-2022.06_Full64;  Sep  1 09:01 2026
+ucli% fsdbDumpfile "veu_vadd.fsdb"
+*Verdi* Loading libsscore_vcs202206.so
+FSDB Dumper for VCS, Release Verdi_T-2022.06, Linux x86_64/64bit, 05/29/2022
+(C) 1996 - 2022 by Synopsys, Inc.
+*Verdi* : Create FSDB file 'veu_vadd.fsdb'
+ucli% fsdbDumpvars 0 top_mikui_dma_tb
+*Verdi* : Begin traversing the scope (top_mikui_dma_tb), layer (0).
+*Verdi* : End of traversing.
+ucli% fsdbDumpMDA
+*Verdi* : Begin traversing the MDAs, layer (0).
+*Verdi* : Enable +mda and +packedmda dumping.
+*Verdi* : End of traversing the MDAs.
+ucli% run 100us
+[33m[0][top_mikui_dma_tb.sram_tcdm_bfm_inst.unnamed$$_0] BankGroup BFM: Using runtime firmware path: /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware[0m
+basic_test instantiated and connected objects
+ahb_basic_test instantiated
+[0] Timer IRQ: disabled (TIMER_IRQ_EN=0), keeping low
+[0] IRQ stimulus: disabled (IRQ_NEST_EN=0), skipping
+[35m[1][top_mikui_dma_tb.sram_tcdm_bfm_inst.INST_RAM_inst.i_bank_0.sram_init] TCDM: Using runtime firmware path: /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/instruction_mod4_0.hex[0m
+[35m[1][top_mikui_dma_tb.sram_tcdm_bfm_inst.INST_RAM_inst.i_bank_1.sram_init] TCDM: Using runtime firmware path: /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/instruction_mod4_1.hex[0m
+[35m[1][top_mikui_dma_tb.sram_tcdm_bfm_inst.INST_RAM_inst.i_bank_2.sram_init] TCDM: Using runtime firmware path: /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/instruction_mod4_2.hex[0m
+[35m[1][top_mikui_dma_tb.sram_tcdm_bfm_inst.INST_RAM_inst.i_bank_3.sram_init] TCDM: Using runtime firmware path: /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/instruction_mod4_3.hex[0m
+[35m[1][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM0_inst.i_bank_0.sram_init] TCDM: Using runtime firmware path: /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/globala_mod4_0.hex[0m
+[35m[1][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM0_inst.i_bank_1.sram_init] TCDM: Using runtime firmware path: /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/globala_mod4_1.hex[0m
+[35m[1][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM0_inst.i_bank_2.sram_init] TCDM: Using runtime firmware path: /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/globala_mod4_2.hex[0m
+[35m[1][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM0_inst.i_bank_3.sram_init] TCDM: Using runtime firmware path: /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/globala_mod4_3.hex[0m
+[35m[1][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM1_inst.i_bank_0.sram_init] TCDM: Using runtime firmware path: /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/globalb_mod4_0.hex[0m
+[35m[1][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM1_inst.i_bank_1.sram_init] TCDM: Using runtime firmware path: /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/globalb_mod4_1.hex[0m
+[35m[1][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM1_inst.i_bank_2.sram_init] TCDM: Using runtime firmware path: /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/globalb_mod4_2.hex[0m
+[35m[1][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM1_inst.i_bank_3.sram_init] TCDM: Using runtime firmware path: /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/globalb_mod4_3.hex[0m
+[35m[1][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM2_inst.i_bank_0.sram_init] TCDM: Using runtime firmware path: 0[0m
+[35m[1][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM2_inst.i_bank_1.sram_init] TCDM: Using runtime firmware path: 0[0m
+[35m[1][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM2_inst.i_bank_2.sram_init] TCDM: Using runtime firmware path: 0[0m
+[35m[1][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM2_inst.i_bank_3.sram_init] TCDM: Using runtime firmware path: 0[0m
+[36m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.INST_RAM_inst.i_bank_0.sram_init] TCDM: Loaded /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/instruction_mod4_0.hex[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.INST_RAM_inst.i_bank_0.sram_init] lin1: 200100b7[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.INST_RAM_inst.i_bank_0.sram_init] lin2: 200101b7[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.INST_RAM_inst.i_bank_0.sram_init] linend: xxxxxxxx[0m
+[36m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.INST_RAM_inst.i_bank_1.sram_init] TCDM: Loaded /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/instruction_mod4_1.hex[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.INST_RAM_inst.i_bank_1.sram_init] lin1: 02008093[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.INST_RAM_inst.i_bank_1.sram_init] lin2: 42018193[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.INST_RAM_inst.i_bank_1.sram_init] linend: xxxxxxxx[0m
+[36m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.INST_RAM_inst.i_bank_2.sram_init] TCDM: Loaded /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/instruction_mod4_2.hex[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.INST_RAM_inst.i_bank_2.sram_init] lin1: 20010137[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.INST_RAM_inst.i_bank_2.sram_init] lin2: 70000213[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.INST_RAM_inst.i_bank_2.sram_init] linend: xxxxxxxx[0m
+[36m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.INST_RAM_inst.i_bank_3.sram_init] TCDM: Loaded /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/instruction_mod4_3.hex[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.INST_RAM_inst.i_bank_3.sram_init] lin1: 12010113[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.INST_RAM_inst.i_bank_3.sram_init] lin2: 08000293[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.INST_RAM_inst.i_bank_3.sram_init] linend: xxxxxxxx[0m
+[36m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM0_inst.i_bank_0.sram_init] TCDM: Loaded /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/globala_mod4_0.hex[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM0_inst.i_bank_0.sram_init] lin1: 00000000[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM0_inst.i_bank_0.sram_init] lin2: 00000000[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM0_inst.i_bank_0.sram_init] linend: xxxxxxxx[0m
+[36m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM0_inst.i_bank_1.sram_init] TCDM: Loaded /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/globala_mod4_1.hex[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM0_inst.i_bank_1.sram_init] lin1: 00000000[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM0_inst.i_bank_1.sram_init] lin2: 00000000[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM0_inst.i_bank_1.sram_init] linend: xxxxxxxx[0m
+[36m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM0_inst.i_bank_2.sram_init] TCDM: Loaded /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/globala_mod4_2.hex[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM0_inst.i_bank_2.sram_init] lin1: 00000000[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM0_inst.i_bank_2.sram_init] lin2: 00000000[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM0_inst.i_bank_2.sram_init] linend: xxxxxxxx[0m
+[36m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM0_inst.i_bank_3.sram_init] TCDM: Loaded /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/globala_mod4_3.hex[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM0_inst.i_bank_3.sram_init] lin1: 00000000[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM0_inst.i_bank_3.sram_init] lin2: 00000000[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM0_inst.i_bank_3.sram_init] linend: xxxxxxxx[0m
+[36m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM1_inst.i_bank_0.sram_init] TCDM: Loaded /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/globalb_mod4_0.hex[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM1_inst.i_bank_0.sram_init] lin1: 00000000[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM1_inst.i_bank_0.sram_init] lin2: xxxxxxxx[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM1_inst.i_bank_0.sram_init] linend: xxxxxxxx[0m
+[36m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM1_inst.i_bank_1.sram_init] TCDM: Loaded /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/globalb_mod4_1.hex[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM1_inst.i_bank_1.sram_init] lin1: 00000000[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM1_inst.i_bank_1.sram_init] lin2: xxxxxxxx[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM1_inst.i_bank_1.sram_init] linend: xxxxxxxx[0m
+[36m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM1_inst.i_bank_2.sram_init] TCDM: Loaded /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/globalb_mod4_2.hex[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM1_inst.i_bank_2.sram_init] lin1: 00000000[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM1_inst.i_bank_2.sram_init] lin2: xxxxxxxx[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM1_inst.i_bank_2.sram_init] linend: xxxxxxxx[0m
+[36m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM1_inst.i_bank_3.sram_init] TCDM: Loaded /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/veu_vadd_128/rtl_firmware/globalb_mod4_3.hex[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM1_inst.i_bank_3.sram_init] lin1: 00000000[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM1_inst.i_bank_3.sram_init] lin2: xxxxxxxx[0m
+[32m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM1_inst.i_bank_3.sram_init] linend: xxxxxxxx[0m
+[33m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM2_inst.i_bank_0.sram_init] TCDM: No SRAM Init File, all 0 init[0m
+[33m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM2_inst.i_bank_1.sram_init] TCDM: No SRAM Init File, all 0 init[0m
+[33m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM2_inst.i_bank_2.sram_init] TCDM: No SRAM Init File, all 0 init[0m
+[33m[2][top_mikui_dma_tb.sram_tcdm_bfm_inst.DATA_RAM2_inst.i_bank_3.sram_init] TCDM: No SRAM Init File, all 0 init[0m
+[2] AHB_SRAM0 memory initialized to 0xFFFFFFFF
+[2] AHB_SRAM1 memory initialized to 0x00000000
+
+================================= npu ahb-slv csr test =================================
+
+====[AHB-DRIVER]====Writing to AHB: addr=0x4001e008, data=0x0, burst=0
+[SCOREBOARD] Expected Write: addr=0x4001e008, data=0x00000000
+====[AHB-DRIVER]====Writing to AHB: addr=0x4001e00c, data=0x100, burst=0
+[MONITOR] Write detected: Type=AHB_WRITE, Addr=0x4001e008, Data=0x00000000, Burst=0, Resp=0 @35
+[CHECKER] ✅ Write OK: addr=0x4001e008, data=0x00000000
+[SCOREBOARD] Expected Write: addr=0x4001e00c, data=0x00000100
+====[AHB-DRIVER]====Writing to AHB: addr=0x4001e010, data=0x20010008, burst=0
+[MONITOR] Write detected: Type=AHB_WRITE, Addr=0x4001e00c, Data=0x00000100, Burst=0, Resp=0 @55
+[CHECKER] ✅ Write OK: addr=0x4001e00c, data=0x00000100
+[SCOREBOARD] Expected Write: addr=0x4001e010, data=0x20010008
+====[AHB-DRIVER]====Writing to AHB: addr=0x4001e014, data=0x2001000c, burst=0
+[MONITOR] Write detected: Type=AHB_WRITE, Addr=0x4001e010, Data=0x20010008, Burst=0, Resp=0 @75
+[CHECKER] ✅ Write OK: addr=0x4001e010, data=0x20010008
+[SCOREBOARD] Expected Write: addr=0x4001e014, data=0x2001000c
+====[AHB-DRIVER]====Writing to AHB: addr=0x4001e018, data=0x20010010, burst=0
+[MONITOR] Write detected: Type=AHB_WRITE, Addr=0x4001e014, Data=0x2001000c, Burst=0, Resp=0 @95
+[CHECKER] ✅ Write OK: addr=0x4001e014, data=0x2001000c
+[SCOREBOARD] Expected Write: addr=0x4001e018, data=0x20010010
+====[AHB-DRIVER]====Writing to AHB: addr=0x4001e01c, data=0x20010014, burst=0
+[MONITOR] Write detected: Type=AHB_WRITE, Addr=0x4001e018, Data=0x20010010, Burst=0, Resp=0 @115
+[CHECKER] ✅ Write OK: addr=0x4001e018, data=0x20010010
+[SCOREBOARD] Expected Write: addr=0x4001e01c, data=0x20010014
+====[AHB-DRIVER]====Writing to AHB: addr=0x4001e000, data=0x19, burst=0
+[MONITOR] Write detected: Type=AHB_WRITE, Addr=0x4001e01c, Data=0x20010014, Burst=0, Resp=0 @135
+[CHECKER] ✅ Write OK: addr=0x4001e01c, data=0x20010014
+
+================================= delay =================================
+
+[SCOREBOARD] Expected Write: addr=0x4001e000, data=0x00000019
+[MONITOR] Write detected: Type=AHB_WRITE, Addr=0x4001e000, Data=0x00000019, Burst=0, Resp=0 @155
+[CHECKER] ✅ Write OK: addr=0x4001e000, data=0x00000019
+Reading from AHB: addr=0x4001e008, burst=0
+[SCOREBOARD] Expected Read: addr=0x4001e008, expected_data=0x00000000
+[MONITOR] Read detected: Type=AHB_READ, Addr=0x4001e008, Data=0x00000000, Burst=0, Resp=0 @265
+[CHECKER] ✅ Read Data OK: addr=0x4001e008, data=0x00000000
+Reading from AHB: addr=0x4001e00c, burst=0
+[SCOREBOARD] Expected Read: addr=0x4001e00c, expected_data=0x00000100
+[MONITOR] Read detected: Type=AHB_READ, Addr=0x4001e00c, Data=0x00000100, Burst=0, Resp=0 @375
+[CHECKER] ✅ Read Data OK: addr=0x4001e00c, data=0x00000100
+Reading from AHB: addr=0x4001e010, burst=0
+[SCOREBOARD] Expected Read: addr=0x4001e010, expected_data=0x20010008
+[MONITOR] Read detected: Type=AHB_READ, Addr=0x4001e010, Data=0x20010008, Burst=0, Resp=0 @485
+[CHECKER] ✅ Read Data OK: addr=0x4001e010, data=0x20010008
+Reading from AHB: addr=0x4001e014, burst=0
+[SCOREBOARD] Expected Read: addr=0x4001e014, expected_data=0x2001000c
+[MONITOR] Read detected: Type=AHB_READ, Addr=0x4001e014, Data=0x2001000c, Burst=0, Resp=0 @595
+[CHECKER] ✅ Read Data OK: addr=0x4001e014, data=0x2001000c
+Reading from AHB: addr=0x4001e018, burst=0
+[SCOREBOARD] Expected Read: addr=0x4001e018, expected_data=0x20010010
+[MONITOR] Read detected: Type=AHB_READ, Addr=0x4001e018, Data=0x20010010, Burst=0, Resp=0 @705
+[CHECKER] ✅ Read Data OK: addr=0x4001e018, data=0x20010010
+Reading from AHB: addr=0x4001e01c, burst=0
+[SCOREBOARD] Expected Read: addr=0x4001e01c, expected_data=0x20010014
+[SCOREBOARD] Expected Write: addr=0x4001e004, data=0x00000001
+[MONITOR] Read detected: Type=AHB_READ, Addr=0x4001e01c, Data=0x20010014, Burst=0, Resp=0 @815
+[CHECKER] ✅ Read Data OK: addr=0x4001e01c, data=0x20010014
+Reading from AHB: addr=0x4001e004, burst=0
+[SCOREBOARD] Expected Read: addr=0x4001e004, expected_data=0x00000001
+[MONITOR] Read detected: Type=AHB_READ, Addr=0x4001e004, Data=0x00000001, Burst=0, Resp=0 @925
+[CHECKER] ✅ Read Data OK: addr=0x4001e004, data=0x00000001
+
+================================= npu ahb-slv csr test =================================
+
+=== SCOREBOARD REPORT ===
+Write Count: 7
+Read Count: 7
+Error Count: 0
+*** ALL TESTS PASSED ***
+========================
+[                1535] ✅ CPU hit WFI instruction (0x00100073), test finishing...
+[                1575] Test finished, simulation stopping...
+$finish called from file "/home/zly/work/mikui/sim/testbench/tb/top_mikui_dma_tb.sv", line 345.
+$finish at simulation time                 1575
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 1575 ns
+CPU Time:      1.030 seconds;       Data structure size:  38.7Mb
+Tue Sep  1 09:01:06 2026

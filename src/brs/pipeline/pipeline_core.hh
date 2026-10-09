@@ -175,7 +175,8 @@ class PipelineCore
     }
     bool timingVeuOwnsSharedDmem() const
     {
-        return veuEndpoint == &timingVeu && timingVeu.lockIsActive();
+        return veuEndpoint == &timingVeu ? timingVeu.lockIsActive() :
+            (veuEndpoint && veuEndpoint->operationBusy());
     }
     const brs::HcRequest &getHcRequest() const
     {

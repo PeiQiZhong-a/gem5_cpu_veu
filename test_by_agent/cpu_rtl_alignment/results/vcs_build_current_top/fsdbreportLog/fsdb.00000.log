@@ -1,0 +1,17 @@
+#######################################################################################
+# fsdb.xxxxx.log : log primitive debug message of FSDB Reader
+# This is for R&D to analyze when there are issues happening when FSDB reading
+# The corresponding FSDB file is /home/zly/work/gem5_cpu_veu/test_by_agent/cpu_rtl_alignment/results/vcs_build_current_top/veu_vadd.fsdb
+#######################################################################################
+[BASIC]Reader version : Chronologic Simulation VCS Release T-2022.06_Full64
+[BASIC]simulator version : Chronologic Simulation VCS Release T-2022.06_Full64
+[BASIC]dumper version : FSDB Dumper for VCS, Release Verdi_T-2022.06, Linux x86_64/64bit, 05/29/2022
+[THREAD]The MTR thread count is 9
+[READSCOPE]ReadScopeTree calling time is 2
+[READSCOPE]ReadScope_PartialLoad calling time is 0
+[READSCOPE]Scope read by partial load count is 0
+[READSCOPE]Scope read count is 34
+[READSCOPE]Decompressed blk is 4
+[FSDBGate Info] start
+[FSDBGate Info] Total fhdb_compute_count = 0
+[FSDBGate Info] end

@@ -279,6 +279,17 @@ PipelineMiniCPU::PipelineMiniCPU(const PipelineMiniCPUParams &p)
               p.veu_model.c_str());
     }
 
+    if (p.veu_bank_fabric) {
+        fatal_if(p.veu_model != "timing" || !npuLpnpuMikuiMemoryEnabled() ||
+                 !dmaPioEnabled, "VEU study fabric requires timing and three-bank Mikui mode");
+        dualVeu = std::make_unique<brs::DualTimingVeu>(p.veu_count, veuConfig,
+            [this](uint32_t address) { return npuLpnpuMikuiMemory.readByte(address); },
+            [this](uint32_t address, uint8_t value) {
+                npuLpnpuMikuiMemory.writeByte(address, value);
+            }, p.veu_cycle_trace);
+        core.attachVeuEndpoint(*dualVeu);
+    }
+
     if (p.mikui_sau) {
         fatal_if(!npuLpnpuMikuiMemoryEnabled(),
                  "MikuiSau requires an npu-lpnpu-mikui memory model");
@@ -697,6 +708,7 @@ bool
 PipelineMiniCPU::requestDataTiming(uint32_t addr, unsigned size,
                                    bool isWrite, uint32_t writeData)
 {
+    if (dualVeu && dualVeu->busy()) return false;
     if (tbDataOutstanding || pendingDataReq != nullptr) {
         return false;
     }
@@ -1249,6 +1261,15 @@ void
 PipelineMiniCPU::processDutKuiMemoryCycle(
     const brs::SauMemoryOutput &sau)
 {
+    // Serial SAU phases use the existing Mikui crossbar and the same SRAM
+    // storage as the VEU study fabric. Keep ownership for the entire SAU
+    // command, including cycles without a memory beat; overlapping engines
+    // still require a common arbiter and are deliberately rejected.
+    fatal_if(dualVeu && dualVeu->busy() &&
+             (studySauActive || sau.request.valid || sau.crossbarStart),
+             "Overlapping SAU/VEU operation is unsupported on the study fabric");
+    if (sau.crossbarStart) studySauActive = true;
+    if (sau.crossbarDone) studySauActive = false;
     const bool mikui = npuLpnpuMikuiMemoryEnabled();
     const brs::DutKuiMemoryOutputs outputs = mikui ?
         npuLpnpuMikuiMemory.evaluate() : dutKuiMemory.evaluate();
@@ -1605,6 +1626,19 @@ PipelineMiniCPU::processTick()
     pipeStats.veu_chunks = core.getTimingVeuChunks();
     pipeStats.veu_memory_reads = core.getTimingVeuMemoryReads();
     pipeStats.veu_memory_writes = core.getTimingVeuMemoryWrites();
+    if (dualVeu) {
+        uint64_t starts=0, finishes=0, reads=0, writes=0, chunks=0, busy=0;
+        for (unsigned c=0;c<dualVeu->count();c++) {
+            const auto &unit=dualVeu->units[c];
+            starts+=unit.startedOperationCount(); finishes+=unit.completedOperationCount();
+            reads+=unit.memoryReadCount(); writes+=unit.memoryWriteCount();
+            chunks+=unit.chunkCount(); busy+=unit.busyCycleCount();
+        }
+        pipeStats.veu_operation_start_count=starts;
+        pipeStats.veu_operation_complete_count=finishes;
+        pipeStats.veu_memory_reads=reads; pipeStats.veu_memory_writes=writes;
+        pipeStats.veu_chunks=chunks; pipeStats.veu_busy_cycles=busy;
+    }
     pipeStats.veu_status_active_cycles =
         core.timingVeu.statusActiveCycleCount();
     pipeStats.veu_lock_active_cycles =
@@ -1647,6 +1681,104 @@ PipelineMiniCPU::processTick()
         core.timingVeu.defaultControlTimingUseCount();
     pipeStats.veu_zero_length_noops = core.timingVeu.zeroLengthNoopCount();
     pipeStats.veu_illegal_operations = core.timingVeu.illegalOperationCount();
+    if (dualVeu) {
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].statusActiveCycleCount();
+          pipeStats.veu_status_active_cycles=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].lockActiveCycleCount();
+          pipeStats.veu_lock_active_cycles=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].currentOutstandingReadCount();
+          pipeStats.veu_current_outstanding_reads=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=std::max<uint64_t>(value,dualVeu->units[c].maxOutstandingReadCount());
+          pipeStats.veu_max_outstanding_reads=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=std::max<uint64_t>(value,dualVeu->units[c].fifoMaxOccupancy(0));
+          pipeStats.veu_fifo1_max_occupancy=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=std::max<uint64_t>(value,dualVeu->units[c].fifoMaxOccupancy(1));
+          pipeStats.veu_fifo2_max_occupancy=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=std::max<uint64_t>(value,dualVeu->units[c].fifoMaxOccupancy(2));
+          pipeStats.veu_fifo3_max_occupancy=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].fifoEmptyStallCount();
+          pipeStats.veu_fifo_empty_stalls=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].fifoFullStallCount();
+          pipeStats.veu_fifo_full_stalls=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].vfuAcceptedCount();
+          pipeStats.veu_vfu_accepted=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].vfuCompletedCount();
+          pipeStats.veu_vfu_completed=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=std::max<uint64_t>(value,dualVeu->units[c].maxVfuInFlightCount());
+          pipeStats.veu_vfu_max_in_flight=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].vfuIIStallCount();
+          pipeStats.veu_vfu_ii_stalls=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].vsuQueueStallCount();
+          pipeStats.veu_vsu_queue_stalls=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].storePriorityCount();
+          pipeStats.veu_store_priority_cycles=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].readBlockedByStoreCount();
+          pipeStats.veu_reads_blocked_by_store=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].maskedWriteCount();
+          pipeStats.veu_masked_writes=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].zeroMaskSkippedWriteCount();
+          pipeStats.veu_zero_mask_skipped_writes=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].retryCount();
+          pipeStats.veu_retries=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].unexpectedResponseCount();
+          pipeStats.veu_unexpected_responses=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].profileHitCount();
+          pipeStats.veu_profile_hits=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].profileMissCount();
+          pipeStats.veu_profile_misses=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].profileFallbackCount();
+          pipeStats.veu_profile_fallbacks=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].terminalBehaviorUseCount();
+          pipeStats.veu_terminal_behavior_uses=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].rtlSimTimingUseCount();
+          pipeStats.veu_timing_rtl_sim_uses=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].legacyTimingUseCount();
+          pipeStats.veu_timing_legacy_uses=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].defaultTimingUseCount();
+          pipeStats.veu_timing_default_uses=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].rtlSimControlTimingUseCount();
+          pipeStats.veu_control_timing_rtl_sim_uses=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].defaultControlTimingUseCount();
+          pipeStats.veu_control_timing_default_uses=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].zeroLengthNoopCount();
+          pipeStats.veu_zero_length_noops=value; }
+        { uint64_t value=0;
+          for (unsigned c=0;c<dualVeu->count();c++) value=value+dualVeu->units[c].illegalOperationCount();
+          pipeStats.veu_illegal_operations=value; }
+        { uint64_t value=0; for (unsigned c=0;c<dualVeu->count();c++) value+=dualVeu->units[c].loadWaitCycleCount(); pipeStats.veu_load_wait_cycles=value; }
+        { uint64_t value=0; for (unsigned c=0;c<dualVeu->count();c++) value+=dualVeu->units[c].executeCycleCount(); pipeStats.veu_execute_cycles=value; }
+        { uint64_t value=0; for (unsigned c=0;c<dualVeu->count();c++) value+=dualVeu->units[c].storeWaitCycleCount(); pipeStats.veu_store_wait_cycles=value; }
+    }
     if (consoleCycleTrace) {
       std::cout
         << "[PipelineMiniCPU] cycle=" << core.getCycle()

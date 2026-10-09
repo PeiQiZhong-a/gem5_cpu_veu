@@ -1001,7 +1001,7 @@ PipelineCore::clockOneCycle()
         const bool reachedTextEnd = (requestTimingFetch || fetchInstr) ?
             (pc >= text_end) :
             ((((pc - text_start) >> 2) >= program.program_words));
-        const bool veuQuiescent = !timingVeu.operationBusy();
+        const bool veuQuiescent = !veuEndpoint || !veuEndpoint->operationBusy();
         if (reachedTextEnd && pipelineEmpty() && veuQuiescent) {
             done_flag = true;
         }

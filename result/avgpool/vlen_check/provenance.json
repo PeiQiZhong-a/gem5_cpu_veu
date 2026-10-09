@@ -1,0 +1,7 @@
+{
+  "files": {
+    "/home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_avgpool/check_vlen.py": "9a7e22c0dae86317a3323fbe5ba7385d885318fed71f6f1f87f523fff7dc0fcb",
+    "/home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_avgpool/run.py": "9235a1766372eecd2317ce59782d2361f079a700415d055e5a9b1222ba7bbeb3",
+    "/home/zly/work/kuiloong-toolchain-retry/kuiloong-NN/acenn/matrix/avgpool.hpp": "9af3a320aca1db716d3db927ce1d818d4b052b91573a52338f9728b99ed53f8f"
+  }
+}

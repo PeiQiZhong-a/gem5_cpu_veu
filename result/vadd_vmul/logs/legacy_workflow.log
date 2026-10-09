@@ -1,0 +1,4 @@
+vadd_vector 128 legacy default PASS
+vadd_vector 1024 legacy default PASS
+vmul 128 legacy default PASS
+vmul 1024 legacy default PASS

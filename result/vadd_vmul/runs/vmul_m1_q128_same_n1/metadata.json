@@ -1,0 +1,20 @@
+{
+  "op": "vmul",
+  "mode": 1,
+  "chunks": 128,
+  "cores": 1,
+  "layout": "same",
+  "jobs": [
+    [
+      536936448,
+      536944640,
+      536952832,
+      128
+    ]
+  ],
+  "begin_pc": 0,
+  "completion_pc": 80,
+  "result_pc": 140,
+  "input_sha256": "4a520fd62ab9fb1fc973c770d9a6d5df18b8442382e22ce1280854a5ea924ede",
+  "baseline": "one_long"
+}

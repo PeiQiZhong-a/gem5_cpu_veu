@@ -1,0 +1,17 @@
+AttributeError: Invalid assignment for Class PipelineMiniCPU with parameter console_cycle_trace
+
+At:
+  src/python/m5/SimObject.py(934): __setattr__
+  src/python/m5/SimObject.py(791): __init__
+  /home/zly/work/gem5_cpu_veu/configs/brs/run_pipeline_mini.py(406): <module>
+  src/python/m5/main.py(687): main
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 25.1.0.1
+gem5 compiled Sep  1 2026 11:37:19
+gem5 started Oct  9 2026 12:31:48
+gem5 executing on localhost.localdomain, pid 48
+command line: /home/zly/work/gem5_cpu_veu/build/RISCV/gem5.opt -d /home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_e2e/legacy_regression/vadd_vector_0128/original_binary /home/zly/work/gem5_cpu_veu/configs/brs/run_pipeline_mini.py --mem-system spirit-like --veu-model timing --veu-timing-profile /home/zly/work/gem5_cpu_veu_veudouble/configs/brs/veu_timing_profile.csv --veu-terminal-behavior /home/zly/work/gem5_cpu_veu_veudouble/configs/brs/veu_terminal_behavior.csv --veu-cycle-trace /home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_e2e/legacy_regression/vadd_vector_0128/original_binary/veu_cycle_trace.csv --program-file /home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_e2e/legacy_regression/vadd_vector_0128/instr_mem.hex --dmem-hex /home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_e2e/legacy_regression/vadd_vector_0128/data_mem.hex --imem-base 0x0 --dmem-base 0x0 --no-icache --quiet-cycle-console --max-cycles 10000
+
+info: Standard input is not a terminal, disabling listeners.

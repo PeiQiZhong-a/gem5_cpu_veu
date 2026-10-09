@@ -1,0 +1,5 @@
+Command: vlogan -full64 +v2k -sverilog -l vlogan.log -override_timescale=1ns/1ns \
+-q -suppress -f /home/zly/work/mikui/sim/vcs/script/case_mikui_dma/verilog.f -f /home/zly/work/mikui/sim/vcs/script/case_mikui_dma/define.f \
+/home/zly/work/mikui/sim/testbench/tb/top_mikui_dma_tb.sv -f /home/zly/work/mikui/sim/vcs/script/case_mikui_dma/uvm.f \
++define+SIM_FLAG +define+TESTFIRMWARE_DEFINE="/unused" +define+CASE_NAME=mikui_dma \
++lint=TFIPC-L +lint=PCWM

@@ -57,6 +57,8 @@ TimingVeu::setMemoryRequestCallback(MemoryRequestFn callback)
 void
 TimingVeu::reset()
 {
+    presentedRequest.reset();
+    resolvingMemory = false;
     currentState = State::Idle;
     controlState = ControlState::Idle;
     csr = {};
@@ -379,12 +381,19 @@ TimingVeu::startVectorOperation(const VeuRequest &request)
     }
 
     operationId = nextOperationId++;
+    // The harness delivers a registered SRAM write completion after this
+    // edge's core evaluation. processResponses observes it one edge later;
+    // three subsequent drain edges give four from physical commit to done.
+    if (timing.elasticCompletion && activeTiming.controlTimingSource == "rtl_sim" &&
+        activeTiming.finishDrainCycles > 0)
+        --activeTiming.finishDrainCycles;
     operationStartCycle = modelCycle;
     lockStartCycle = modelCycle + activeTiming.lockStartDelay;
     statusClearTargetCycle = 0;
     operationFinishTargetCycle = 0;
     if (activeTiming.operationCycles >= activeTiming.finishDrainCycles &&
-        activeTiming.controlTimingSource == "rtl_sim") {
+        activeTiming.controlTimingSource == "rtl_sim" &&
+        !timing.elasticCompletion) {
         operationFinishTargetCycle =
             modelCycle + activeTiming.operationCycles;
         statusClearTargetCycle =
@@ -610,6 +619,18 @@ TimingVeu::advanceVisibleOutputCsrs(ResultToken &token)
 void
 TimingVeu::acceptVfuInput()
 {
+    // Reserve a result slot before launching a non-stallable computation.
+    if (timing.resultCapacity) {
+        size_t reserved = vfuPipeline.size() + vsuPipeline.size() +
+                          storeQueue.size();
+        if (retryRequest && retryRequest->isWrite) ++reserved;
+        for (const auto &entry : outstanding)
+            if (entry.second.request.isWrite) ++reserved;
+        if (reserved >= timing.resultCapacity) {
+            ++vsuQueueStalls;
+            return;
+        }
+    }
     if (terminalIllegalComplete() ||
         nextExecuteChunk >= executeChunkLimit()) return;
     if (!allSourcesReady(nextExecuteChunk)) {
@@ -747,6 +768,10 @@ TimingVeu::makeReadRequest()
 bool
 TimingVeu::issueRequest(const TimingVeuMemoryRequest &request)
 {
+    if (timing.twoPhaseMemory && !resolvingMemory) {
+        presentedRequest = request;
+        return false; // Retained in retryRequest; resolve after both cores step.
+    }
     if (!memoryRequest) return false;
     outstanding.emplace(request.transactionId, Outstanding{request, false});
     if (!memoryRequest(request)) {
@@ -778,6 +803,22 @@ TimingVeu::issueRequest(const TimingVeuMemoryRequest &request)
               request.transactionId, request.address);
     }
     return true;
+}
+
+void
+TimingVeu::resolveMemory(bool grant)
+{
+    if (!presentedRequest) return;
+    if (grant) {
+        resolvingMemory = true;
+        if (!issueRequest(*presentedRequest))
+            throw std::runtime_error("granted memory request was rejected");
+        resolvingMemory = false;
+        retryRequest.reset();
+    } else {
+        ++retries;
+    }
+    presentedRequest.reset();
 }
 
 void

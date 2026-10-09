@@ -1,0 +1,7 @@
+cycle,event,core,bank,transaction,address,write,grant
+166,start,0,-1,0,0,0,0
+171,request,0,0,1,536952832,0,1
+172,commit,0,0,1,536952832,0,1
+176,request,0,0,2,536953088,1,1
+177,commit,0,0,2,536953088,1,1
+181,done,0,-1,0,0,0,0

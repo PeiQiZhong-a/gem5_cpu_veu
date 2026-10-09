@@ -19,6 +19,7 @@
 #include "sim/eventq.hh"
 #include "sim/system.hh"
 
+#include "brs/veu/dual_timing_veu.hh"
 #include "brs/pipeline/pipeline_core.hh"
 #include "brs/pipeline/program_image.hh"
 #include "brs/pipeline_stats.hh"
@@ -31,6 +32,8 @@ namespace gem5
 class PipelineMiniCPU : public ClockedObject
 {
   private:
+    std::unique_ptr<brs::DualTimingVeu> dualVeu;
+    bool studySauActive = false;
     class CpuRequestPort : public RequestPort
     {
       public:

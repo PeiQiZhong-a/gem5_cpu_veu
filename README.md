@@ -1,3 +1,6 @@
+> 本工程的双 VEU 架构、VADD/VMUL/MaxPooling/AvgPooling 实测与入门说明：
+> [双 VEU 测试 README](result/README.md)。
+
 # The gem5 Simulator
 
 This is the repository for the gem5 simulator. It contains the full source code

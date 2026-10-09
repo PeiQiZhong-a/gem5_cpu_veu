@@ -16,6 +16,7 @@ class VeuEndpoint
   public:
     virtual ~VeuEndpoint() = default;
 
+    virtual bool operationBusy() const { return false; }
     virtual void reset() = 0;
     virtual VeuResponse evaluate() const = 0;
     virtual void clock(const VeuRequest &request) = 0;

@@ -1,0 +1,346 @@
+Global frequency set at 1000000000000 ticks per second
+src/mem/dram_interface.cc:692: warn: DRAM device capacity (16384 Mbytes) does not match the address range assigned (256 Mbytes)
+src/brs/pipeline_mini_cpu.cc:1229: info: preloadTbRawImage: wrote 98304 bytes at 0x20010000 from /home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_avgpool/cached_runs/c2_h4_w8_edges_partition_n2/data.bin
+src/brs/pipeline_mini_cpu.cc:1255: info: preloadTbReadmemh32Image: wrote 604 bytes at 0 from /home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_avgpool/cached_runs/c2_h4_w8_edges_partition_n2/instr.hex
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 25.1.0.1
+gem5 compiled Oct  9 2026 14:15:51
+gem5 started Oct  9 2026 14:42:59
+gem5 executing on localhost.localdomain, pid 30
+command line: /home/zly/work/gem5_cpu_veu_veudouble/build/RISCV/gem5.opt -d /home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_avgpool/cached_runs/c2_h4_w8_edges_partition_n2 /home/zly/work/gem5_cpu_veu_veudouble/configs/brs/run_pipeline_mini.py --mem-system rtl-npu-lpnpu-mikui-decompress-dma --veu-model timing --veu-bank-fabric --veu-count 2 --veu-execute-latency 1 --veu-execute-ii 2 --veu-finish-cycles 3 --veu-cycle-trace /home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_avgpool/cached_runs/c2_h4_w8_edges_partition_n2/veu --program-file /home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_avgpool/cached_runs/c2_h4_w8_edges_partition_n2/instr.hex --dmem-image /home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_avgpool/cached_runs/c2_h4_w8_edges_partition_n2/data.bin --cycle-trace /home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_avgpool/cached_runs/c2_h4_w8_edges_partition_n2/cpu.trace --cycle-trace-compact --quiet-cycle-console --no-icache --terminate-on-ebreak --max-cycles 2000000
+
+info: Standard input is not a terminal, disabling listeners.
+Beginning PipelineMiniCPU simulation!
+Clock frequency: 100MHz
+Reset cycles: 10
+Timeout cycles: 2000000 (total clock edges including reset)
+VEU model: timing
+SAU model: mikui
+SAU clock frequency: 100MHz
+SAU cycle trace: <disabled>
+FakeVEU latency: 1 cycles
+FakeVEU response data: 0x0
+TimingVEU FIFO depth: 4
+TimingVEU execute latency: 1 cycles
+TimingVEU execute II: 2 cycles
+TimingVEU VSU latency: 1 cycles
+TimingVEU profile: <default>
+TimingVEU terminal behavior: <disabled>
+TimingVEU cycle trace: /home/zly/work/gem5_cpu_veu_veudouble/test_by_agent/dual_veu_avgpool/cached_runs/c2_h4_w8_edges_partition_n2/veu
+TimingVEU startup cycles: 4
+TimingVEU lock start delay: 1
+TimingVEU finish cycles: 3
+Memory system: rtl-npu-lpnpu-mikui-decompress-dma
+RTL IMEM range: 0x00000000..0x00003fff
+RTL stack SRAM: 0x20010000..0x20017fff
+RTL ping SRAM:  0x20018000..0x2001ffff
+RTL pong SRAM:  0x20020000..0x20027fff
+RTL crossbar: crossbar_mi_full, B/C/D split = 4/8/12
+DDR4:          0x60000000..0x6fffffff (DDR4_2400_8x8)
+RTL datapath: 32-to-128 DBus, native 128-bit SAU/VEU masters
+RTL interrupts: external/software/timer tied to zero
+RTL DMA registers: 0x40019c00..0x40019cff
+RTL DMA: independent Rice/zigzag/zero-skip decompressor, 32-bit AHB master, cause-6 IRQ
+Internal I-cache: disabled
+warn: No dot file generated. Please install pydot to generate the dot file and pdf.
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=14 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=536936448 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=16 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=536956928 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=20 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=536952832 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=24 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=536952832 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=15 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=536969216 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=17 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=536993792 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=21 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=536985600 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=25 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=536985600 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=5 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=65536 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=5 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=65536 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=131072 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=131072 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=9 rs2=27 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=128 op_b=4 op_c=0
+[FWD] rs1=16 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536956928 op_b=0 op_c=0
+[FWD] rs1=14 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536936448 op_b=0 op_c=0
+[FWD] rs1=9 rs2=27 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=4294967168 op_b=4 op_c=0
+[FWD] rs1=17 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536993792 op_b=0 op_c=0
+[FWD] rs1=15 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536969216 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=4 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=3 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=131072 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=131072 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=9 rs2=27 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=127 op_b=4 op_c=0
+[FWD] rs1=16 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536956929 op_b=0 op_c=0
+[FWD] rs1=14 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536936450 op_b=0 op_c=0
+[FWD] rs1=9 rs2=27 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=127 op_b=4 op_c=0
+[FWD] rs1=17 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536993793 op_b=0 op_c=0
+[FWD] rs1=15 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536969218 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=3 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=2 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=131072 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=131072 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=9 rs2=27 rs3=0 sel_a=2 sel_b=0 sel_c=0 op_a=4294967295 op_b=4 op_c=0
+[FWD] rs1=16 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536956930 op_b=0 op_c=0
+[FWD] rs1=14 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536936452 op_b=0 op_c=0
+[FWD] rs1=9 rs2=27 rs3=0 sel_a=2 sel_b=0 sel_c=0 op_a=4294967295 op_b=4 op_c=0
+[FWD] rs1=17 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536993794 op_b=0 op_c=0
+[FWD] rs1=15 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536969220 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=2 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=1 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=131072 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=131072 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=9 rs2=27 rs3=0 sel_a=2 sel_b=0 sel_c=0 op_a=4294967293 op_b=4 op_c=0
+[FWD] rs1=16 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536956931 op_b=0 op_c=0
+[FWD] rs1=14 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536936454 op_b=0 op_c=0
+[FWD] rs1=9 rs2=27 rs3=0 sel_a=2 sel_b=0 sel_c=0 op_a=4294967293 op_b=4 op_c=0
+[FWD] rs1=17 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536993795 op_b=0 op_c=0
+[FWD] rs1=15 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536969222 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=1 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=14 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536936456 op_b=0 op_c=0
+[FWD] rs1=15 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536969224 op_b=0 op_c=0
+[FWD] rs1=12 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=2 op_b=0 op_c=0
+[FWD] rs1=12 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=1 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=131072 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=131072 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=9 rs2=27 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=4 op_c=0
+[FWD] rs1=16 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536956932 op_b=0 op_c=0
+[FWD] rs1=14 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536936464 op_b=0 op_c=0
+[FWD] rs1=9 rs2=27 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=4294967295 op_b=4 op_c=0
+[FWD] rs1=17 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536993796 op_b=0 op_c=0
+[FWD] rs1=15 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536969232 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=4 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=3 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=131072 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=131072 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=9 rs2=27 rs3=0 sel_a=2 sel_b=0 sel_c=0 op_a=1 op_b=4 op_c=0
+[FWD] rs1=16 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536956933 op_b=0 op_c=0
+[FWD] rs1=14 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536936466 op_b=0 op_c=0
+[FWD] rs1=9 rs2=27 rs3=0 sel_a=2 sel_b=0 sel_c=0 op_a=1 op_b=4 op_c=0
+[FWD] rs1=17 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536993797 op_b=0 op_c=0
+[FWD] rs1=15 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536969234 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=3 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=2 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=131072 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=131072 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=9 rs2=27 rs3=0 sel_a=2 sel_b=0 sel_c=0 op_a=3 op_b=4 op_c=0
+[FWD] rs1=16 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536956934 op_b=0 op_c=0
+[FWD] rs1=14 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536936468 op_b=0 op_c=0
+[FWD] rs1=9 rs2=27 rs3=0 sel_a=2 sel_b=0 sel_c=0 op_a=3 op_b=4 op_c=0
+[FWD] rs1=17 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536993798 op_b=0 op_c=0
+[FWD] rs1=15 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536969236 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=2 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=1 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=131072 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=131072 op_b=0 op_c=0
+[FWD] rs1=8 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=9 rs2=27 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=4 op_c=0
+[FWD] rs1=16 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536956935 op_b=0 op_c=0
+[FWD] rs1=14 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536936470 op_b=0 op_c=0
+[FWD] rs1=9 rs2=27 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=1 op_b=4 op_c=0
+[FWD] rs1=17 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536993799 op_b=0 op_c=0
+[FWD] rs1=15 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536969238 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=1 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=14 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536936472 op_b=0 op_c=0
+[FWD] rs1=15 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536969240 op_b=0 op_c=0
+[FWD] rs1=12 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=1 op_b=0 op_c=0
+[FWD] rs1=12 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=14 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536936480 op_b=0 op_c=0
+[FWD] rs1=15 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536969248 op_b=0 op_c=0
+[FWD] rs1=13 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=1 op_b=0 op_c=0
+[FWD] rs1=13 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=18 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=536956928 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=19 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=537001984 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=8 rs2=9 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=128 op_b=128 op_c=0
+[FWD] rs1=10 rs2=8 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=18 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536956928 op_b=0 op_c=0
+[FWD] rs1=19 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=537001984 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=8 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=7 op_b=0 op_c=0
+[FWD] rs1=8 rs2=9 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=127 op_b=127 op_c=0
+[FWD] rs1=10 rs2=8 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=18 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536956929 op_b=0 op_c=0
+[FWD] rs1=19 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=537001985 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=7 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=6 op_b=0 op_c=0
+[FWD] rs1=8 rs2=9 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=10 rs2=8 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=18 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536956930 op_b=0 op_c=0
+[FWD] rs1=19 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=537001986 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=6 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=5 op_b=0 op_c=0
+[FWD] rs1=8 rs2=9 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=10 rs2=8 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=18 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536956931 op_b=0 op_c=0
+[FWD] rs1=19 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=537001987 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=5 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=4 op_b=0 op_c=0
+[FWD] rs1=8 rs2=9 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=255 op_b=255 op_c=0
+[FWD] rs1=10 rs2=8 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=18 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536956932 op_b=0 op_c=0
+[FWD] rs1=19 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=537001988 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=4 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=3 op_b=0 op_c=0
+[FWD] rs1=8 rs2=9 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=10 rs2=8 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=18 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536956933 op_b=0 op_c=0
+[FWD] rs1=19 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=537001989 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=3 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=2 op_b=0 op_c=0
+[FWD] rs1=8 rs2=9 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=10 rs2=8 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=18 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536956934 op_b=0 op_c=0
+[FWD] rs1=19 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=537001990 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=2 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=1 op_b=0 op_c=0
+[FWD] rs1=8 rs2=9 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=1 op_b=1 op_c=0
+[FWD] rs1=10 rs2=8 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=18 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536956935 op_b=0 op_c=0
+[FWD] rs1=19 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=537001991 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=1 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=18 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=536993792 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=19 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=537001984 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=8 rs2=9 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=128 op_b=128 op_c=0
+[FWD] rs1=10 rs2=8 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=18 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536993792 op_b=0 op_c=0
+[FWD] rs1=19 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=537001992 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=8 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=7 op_b=0 op_c=0
+[FWD] rs1=8 rs2=9 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=127 op_b=127 op_c=0
+[FWD] rs1=10 rs2=8 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=18 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536993793 op_b=0 op_c=0
+[FWD] rs1=19 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=537001993 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=7 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=6 op_b=0 op_c=0
+[FWD] rs1=8 rs2=9 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=10 rs2=8 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=18 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536993794 op_b=0 op_c=0
+[FWD] rs1=19 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=537001994 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=6 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=5 op_b=0 op_c=0
+[FWD] rs1=8 rs2=9 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=10 rs2=8 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=18 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536993795 op_b=0 op_c=0
+[FWD] rs1=19 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=537001995 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=5 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=4 op_b=0 op_c=0
+[FWD] rs1=8 rs2=9 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=255 op_b=255 op_c=0
+[FWD] rs1=10 rs2=8 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=18 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536993796 op_b=0 op_c=0
+[FWD] rs1=19 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=537001996 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=4 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=3 op_b=0 op_c=0
+[FWD] rs1=8 rs2=9 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=10 rs2=8 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=18 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536993797 op_b=0 op_c=0
+[FWD] rs1=19 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=537001997 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=3 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=2 op_b=0 op_c=0
+[FWD] rs1=8 rs2=9 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=10 rs2=8 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=18 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536993798 op_b=0 op_c=0
+[FWD] rs1=19 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=537001998 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=2 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=1 op_b=0 op_c=0
+[FWD] rs1=8 rs2=9 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=1 op_b=1 op_c=0
+[FWD] rs1=10 rs2=8 rs3=0 sel_a=0 sel_b=1 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=18 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=536993799 op_b=0 op_c=0
+[FWD] rs1=19 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=537001999 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=1 op_b=0 op_c=0
+[FWD] rs1=11 rs2=0 rs3=0 sel_a=1 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=10 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+[FWD] rs1=0 rs2=0 rs3=0 sel_a=0 sel_b=0 sel_c=0 op_a=0 op_b=0 op_c=0
+Exiting @ tick 13700000 because PipelineMiniCPU completed test

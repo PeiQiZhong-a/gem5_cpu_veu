@@ -30,7 +30,7 @@ class HcRouter
   public:
     static constexpr HcTarget decode(uint16_t address)
     {
-        return address >= 0x100 && address <= 0x107 ? HcTarget::Veu :
+        return address >= 0x100 && address <= 0x108 ? HcTarget::Veu :
                address >= SauCsrBase &&
                    address < SauCsrBase + SauSlotCount * 2 ? HcTarget::Sau :
                HcTarget::None;

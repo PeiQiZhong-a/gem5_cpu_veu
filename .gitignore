@@ -38,3 +38,10 @@ configs/dram/lowp_sweep.cfg
 .vscode
 typings
 .DS_Store
+
+# Locally generated VCS compilation products (keep firmware and run evidence).
+/test_by_agent/cpu_rtl_alignment/results/vcs_build*/csrc/
+/test_by_agent/cpu_rtl_alignment/results/vcs_build*/simv.daidir/
+/test_by_agent/cpu_rtl_alignment/results/vcs_build*/AN.DB/
+/test_by_agent/cpu_rtl_alignment/results/vcs_build*/simv
+/test_by_agent/dual_veu_e2e/endpoint_check

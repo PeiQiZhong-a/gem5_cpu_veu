@@ -34,6 +34,10 @@ struct VeuTimingConfig
     uint32_t startupCycles = 4;
     uint32_t lockStartDelayCycles = 1;
     uint32_t finishCycles = 0;
+    // Study-only options. Defaults preserve the original single-core model.
+    bool twoPhaseMemory = false;
+    bool elasticCompletion = false;
+    uint32_t resultCapacity = 0;
     std::string timingProfilePath;
     std::string terminalBehaviorPath;
     std::string cycleTracePath;
@@ -74,6 +78,9 @@ class TimingVeu : public VeuEndpoint
     void setMemoryRequestCallback(MemoryRequestFn callback);
     void completeMemoryRead(uint64_t transactionId, const VeuVector &data);
     void completeMemoryWrite(uint64_t transactionId);
+    std::optional<TimingVeuMemoryRequest> presentedMemory() const
+    { return presentedRequest; }
+    void resolveMemory(bool grant);
     void noteMemoryRetry() { ++retries; }
 
     State state() const { return currentState; }
@@ -176,6 +183,8 @@ class TimingVeu : public VeuEndpoint
     uint32_t csrMask() const { return csr.mask; }
 
   private:
+    std::optional<TimingVeuMemoryRequest> presentedRequest;
+    bool resolvingMemory = false;
     struct CsrState
     {
         uint32_t status = 0;

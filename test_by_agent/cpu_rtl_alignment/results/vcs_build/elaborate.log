@@ -1,0 +1,133 @@
+Command: vcs -full64 -debug_access+all -t ps -licqueue -l elaborate.log top_mikui_rvtest_tb \
+-o simv
+Doing common elaboration 
+                         Chronologic VCS (TM)
+         Version T-2022.06_Full64 -- Tue Sep  1 00:52:24 2026
+
+                    Copyright (c) 1991 - 2022 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+Top Level Modules:
+       top_mikui_rvtest_tb
+TimeScale is 1 ns / 1 ns
+
+Warning-[TFIPC] Too few instance port connections
+/home/zly/work/mikui/hardware/src/spirit/RV_CORE.sv, 211
+RV_CORE, "Core Core_inst( .clock (clock),  .reset_n (reset_n),  .ibus_in_resp (ibus_in_resp),  .ibus_in_rdata_0 (ibus_in_rdata_0),  .ibus_in_rdata_1 (ibus_in_rdata_1),  .ibus_in_rdata_2 (ibus_in_rdata_2),  .ibus_in_rdata_3 (ibus_in_rdata_3),  .ibus_in_error (ibus_in_error),  .ibus_out_req (ibus_out_req),  .ibus_out_addr (ibus_out_addr),  .dbus_in_error (dbus_in_error),  .dbus_in_resp (dbus_in_resp),  .dbus_in_rdata (dbus_in_rdata),  .dbus_out_req (dbus_out_req),  .dbus_out_addr (dbus_out_addr),  .dbus_out_wstrb (dbus_out_wstrb),  .dbus_out_wdata (dbus_out_wdata),  .irq_in_external_irq ((irq_in_external_irq & {32 {debug_bus_out_running}})),  .irq_in_software_irq ((irq_in_software_irq & debug_bus_out_running)),  .irq_in_timer_irq ((irq_in_timer_irq & debug_bus_out_ ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Error-[UPIMI-E] Undefined port in module instantiation
+/home/zly/work/mikui/sim/testbench/tb/top_mikui_rvtest_tb.sv, 118
+  Port "dma_s_hsel_i" is not defined in module 'dut_mikui_dma' defined in 
+  "/home/zly/work/mikui/hardware/src/top/dut_mikui_dma.sv", 3
+  Module instance: dut_mikui_dma #(.AHB_DATA_WIDTH(32), .AHB_ADDR_WIDTH(32), 
+  .SRAM_BANK_NUM(SRAM_BANK_NUM), .SRAM_ADDR_WIDTH(SRAM_ADDR_WIDTH), 
+  .SRAM_DATA_BYTES(16), .SRAM_DATA_W ...
+
+
+Error-[UPIMI-E] Undefined port in module instantiation
+/home/zly/work/mikui/sim/testbench/tb/top_mikui_rvtest_tb.sv, 118
+  Port "dma_s_hwrite_i" is not defined in module 'dut_mikui_dma' defined in 
+  "/home/zly/work/mikui/hardware/src/top/dut_mikui_dma.sv", 3
+  Module instance: dut_mikui_dma #(.AHB_DATA_WIDTH(32), .AHB_ADDR_WIDTH(32), 
+  .SRAM_BANK_NUM(SRAM_BANK_NUM), .SRAM_ADDR_WIDTH(SRAM_ADDR_WIDTH), 
+  .SRAM_DATA_BYTES(16), .SRAM_DATA_W ...
+
+
+Error-[UPIMI-E] Undefined port in module instantiation
+/home/zly/work/mikui/sim/testbench/tb/top_mikui_rvtest_tb.sv, 118
+  Port "dma_s_hready_i" is not defined in module 'dut_mikui_dma' defined in 
+  "/home/zly/work/mikui/hardware/src/top/dut_mikui_dma.sv", 3
+  Module instance: dut_mikui_dma #(.AHB_DATA_WIDTH(32), .AHB_ADDR_WIDTH(32), 
+  .SRAM_BANK_NUM(SRAM_BANK_NUM), .SRAM_ADDR_WIDTH(SRAM_ADDR_WIDTH), 
+  .SRAM_DATA_BYTES(16), .SRAM_DATA_W ...
+
+
+Error-[UPIMI-E] Undefined port in module instantiation
+/home/zly/work/mikui/sim/testbench/tb/top_mikui_rvtest_tb.sv, 118
+  Port "dma_s_htrans_i" is not defined in module 'dut_mikui_dma' defined in 
+  "/home/zly/work/mikui/hardware/src/top/dut_mikui_dma.sv", 3
+  Module instance: dut_mikui_dma #(.AHB_DATA_WIDTH(32), .AHB_ADDR_WIDTH(32), 
+  .SRAM_BANK_NUM(SRAM_BANK_NUM), .SRAM_ADDR_WIDTH(SRAM_ADDR_WIDTH), 
+  .SRAM_DATA_BYTES(16), .SRAM_DATA_W ...
+
+
+Error-[UPIMI-E] Undefined port in module instantiation
+/home/zly/work/mikui/sim/testbench/tb/top_mikui_rvtest_tb.sv, 118
+  Port "dma_s_haddr_i" is not defined in module 'dut_mikui_dma' defined in 
+  "/home/zly/work/mikui/hardware/src/top/dut_mikui_dma.sv", 3
+  Module instance: dut_mikui_dma #(.AHB_DATA_WIDTH(32), .AHB_ADDR_WIDTH(32), 
+  .SRAM_BANK_NUM(SRAM_BANK_NUM), .SRAM_ADDR_WIDTH(SRAM_ADDR_WIDTH), 
+  .SRAM_DATA_BYTES(16), .SRAM_DATA_W ...
+
+
+Error-[UPIMI-E] Undefined port in module instantiation
+/home/zly/work/mikui/sim/testbench/tb/top_mikui_rvtest_tb.sv, 118
+  Port "dma_s_hwdata_i" is not defined in module 'dut_mikui_dma' defined in 
+  "/home/zly/work/mikui/hardware/src/top/dut_mikui_dma.sv", 3
+  Module instance: dut_mikui_dma #(.AHB_DATA_WIDTH(32), .AHB_ADDR_WIDTH(32), 
+  .SRAM_BANK_NUM(SRAM_BANK_NUM), .SRAM_ADDR_WIDTH(SRAM_ADDR_WIDTH), 
+  .SRAM_DATA_BYTES(16), .SRAM_DATA_W ...
+
+
+Error-[UPIMI-E] Undefined port in module instantiation
+/home/zly/work/mikui/sim/testbench/tb/top_mikui_rvtest_tb.sv, 118
+  Port "dma_s_hrdata" is not defined in module 'dut_mikui_dma' defined in 
+  "/home/zly/work/mikui/hardware/src/top/dut_mikui_dma.sv", 3
+  Module instance: dut_mikui_dma #(.AHB_DATA_WIDTH(32), .AHB_ADDR_WIDTH(32), 
+  .SRAM_BANK_NUM(SRAM_BANK_NUM), .SRAM_ADDR_WIDTH(SRAM_ADDR_WIDTH), 
+  .SRAM_DATA_BYTES(16), .SRAM_DATA_W ...
+
+
+Error-[UPIMI-E] Undefined port in module instantiation
+/home/zly/work/mikui/sim/testbench/tb/top_mikui_rvtest_tb.sv, 118
+  Port "dma_m_haddr" is not defined in module 'dut_mikui_dma' defined in 
+  "/home/zly/work/mikui/hardware/src/top/dut_mikui_dma.sv", 3
+  Module instance: dut_mikui_dma #(.AHB_DATA_WIDTH(32), .AHB_ADDR_WIDTH(32), 
+  .SRAM_BANK_NUM(SRAM_BANK_NUM), .SRAM_ADDR_WIDTH(SRAM_ADDR_WIDTH), 
+  .SRAM_DATA_BYTES(16), .SRAM_DATA_W ...
+
+
+Error-[UPIMI-E] Undefined port in module instantiation
+/home/zly/work/mikui/sim/testbench/tb/top_mikui_rvtest_tb.sv, 118
+  Port "dma_m_hwrite" is not defined in module 'dut_mikui_dma' defined in 
+  "/home/zly/work/mikui/hardware/src/top/dut_mikui_dma.sv", 3
+  Module instance: dut_mikui_dma #(.AHB_DATA_WIDTH(32), .AHB_ADDR_WIDTH(32), 
+  .SRAM_BANK_NUM(SRAM_BANK_NUM), .SRAM_ADDR_WIDTH(SRAM_ADDR_WIDTH), 
+  .SRAM_DATA_BYTES(16), .SRAM_DATA_W ...
+
+
+Error-[UPIMI-E] Undefined port in module instantiation
+/home/zly/work/mikui/sim/testbench/tb/top_mikui_rvtest_tb.sv, 118
+  Port "dma_m_hsize" is not defined in module 'dut_mikui_dma' defined in 
+  "/home/zly/work/mikui/hardware/src/top/dut_mikui_dma.sv", 3
+  Module instance: dut_mikui_dma #(.AHB_DATA_WIDTH(32), .AHB_ADDR_WIDTH(32), 
+  .SRAM_BANK_NUM(SRAM_BANK_NUM), .SRAM_ADDR_WIDTH(SRAM_ADDR_WIDTH), 
+  .SRAM_DATA_BYTES(16), .SRAM_DATA_W ...
+
+
+Note-[MAX_ERROR_COUNT] Maximum error count reached
+  Current number of errors has reached the default maximum error count (10).
+  Please use +error+<count> to increase the limit.
+
+1 warning
+10 errors
+CPU time: .160 seconds to compile
+
+ common elaboration failed
