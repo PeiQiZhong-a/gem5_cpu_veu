@@ -779,6 +779,7 @@ PipelineCore::interruptCode() const
 void
 PipelineCore::enterTrap(uint32_t mepc, uint8_t cause, bool interrupt)
 {
+    frontend.clearBranchTargets();
     csr_mepc = mepc & 0xfffffffeu;
     csr_mstatus_mpp = csr_machine_mode;
     csr_mstatus_mpie = csr_mstatus_mie;
@@ -897,15 +898,12 @@ PipelineCore::evaluateOneCycle()
         debug_resume_sampled = false;
     }
 
-    // CSRU counters use the old inhibit values and CSR writes later in this
-    // same edge take priority, matching the nonblocking assignments in RTL.
-    if (!csr_mcountinhibit_cycle || csr_debug_mode) {
-        ++csr_mcycle;
-    }
-    if ((!csr_mcountinhibit_instr || csr_debug_mode) &&
-        instrRetiringThisCycle) {
-        ++csr_minstret;
-    }
+    // IDU latches the pre-edge CSRU value. Use the old inhibit bits
+    // and apply the increments after ID has read its operands.
+    const uint64_t nextCycle = csr_mcycle +
+        (!csr_mcountinhibit_cycle || csr_debug_mode);
+    const uint64_t nextInstret = csr_minstret +
+        ((!csr_mcountinhibit_instr || csr_debug_mode) && instrRetiringThisCycle);
 
     //stall
     const HazardDecision hz = hazardUnit.resolve(ifid_cur, idex_cur);
@@ -931,6 +929,19 @@ PipelineCore::evaluateOneCycle()
         // younger sequential instruction that was sitting in IF/ID.
         idex_next = {};
     }
+
+    // CSRU.sv writes each half independently. The untouched half
+    // still sees a possible carry from this edge's increment.
+    const uint16_t writeAddr = !executeStall && idex_next.valid &&
+        idex_next.csr_write ? idex_next.csr_addr : 0;
+    auto commitCounter = [writeAddr](uint64_t &count, uint64_t next,
+                                    uint16_t lowAddr) {
+        const uint64_t keep = writeAddr == lowAddr ? 0xffffffffULL :
+            writeAddr == lowAddr + 0x80 ? 0xffffffff00000000ULL : 0;
+        count = (count & keep) | (next & ~keep);
+    };
+    commitCounter(csr_mcycle, nextCycle, 0xb00);
+    commitCounter(csr_minstret, nextInstret, 0xb02);
 
     // Spirit holds the IF/ID architectural state while IE/SC reports a
     // full-pipeline stall, but its IBU remains live: it can accept a pending

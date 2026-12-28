@@ -1,0 +1,27 @@
+#include "$header"
+
+extern "C" int main()
+{
+    auto a = reinterpret_cast<int8_t *>($a);
+    auto b = reinterpret_cast<int8_t *>($b);
+    auto bias = reinterpret_cast<int16_t *>($bias);
+    auto golden = reinterpret_cast<volatile int8_t *>($golden);
+    auto out = reinterpret_cast<int8_t *>($out);
+    auto measurements = reinterpret_cast<volatile uint32_t *>($metrics);
+    auto status = reinterpret_cast<volatile uint32_t *>(0x4001e004u);
+
+    uint32_t before, after;
+    asm volatile("csrw mcountinhibit, zero\n csrr %0, mcycle" : "=r"(before) :: "memory");
+    $command
+    asm volatile("csrr %0, mcycle" : "=r"(after) :: "memory");
+    measurements[0] = after - before;
+
+    uint32_t errors = 0;
+    for (unsigned i = 0; i < $size; ++i) {
+        if (reinterpret_cast<volatile int8_t *>(out)[i] != golden[i])
+            ++errors;
+    }
+    measurements[1] = errors;
+    *status = errors ? 4 : 2;
+    for (;;) {}
+}

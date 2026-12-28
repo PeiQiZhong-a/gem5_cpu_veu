@@ -11,14 +11,13 @@ namespace gem5
 namespace brs
 {
 
-// Register-accurate SAU CSR stub for CPU-side bring-up. It intentionally
-// models only the HC request/response path; compute and SRAM traffic are
-// added through SauEndpoint in P3.
+// 用于 CPU 侧联调的 SAU CSR 桩模型，保留寄存器行为。
+// 此处仅建模 HC 请求和响应路径。
+// 计算和 SRAM 访问在 P3 阶段通过 SauEndpoint 接入。
 class StubSau : public SauEndpoint
 {
   public:
-    enum class State : uint8_t
-    {
+    enum class State : uint8_t {
         Idle,
         Waiting,
         Responding,
@@ -30,16 +29,23 @@ class StubSau : public SauEndpoint
     void reset() override;
     SauResponse evaluate() const override;
     void clock(const SauRequest &request) override;
+
     SauMemoryOutput evaluateMemory() const override { return {}; }
+
     void clockMemory(const SauMemoryResponse &) override {}
 
-    void setResponseLatencyCycles(uint32_t cycles);
+    void setResponseLatencyCycles(uint32_t latency_cycles);
 
     State state() const { return currentState; }
+
     uint32_t responseLatencyCycles() const { return configuredLatency; }
+
     uint64_t acceptedRequestCount() const { return acceptedRequests; }
+
     uint64_t responseCount() const { return responses; }
+
     const SauRequest &lastAcceptedRequest() const { return requestReg; }
+
     uint64_t slotValue(uint8_t slot) const;
 
   private:

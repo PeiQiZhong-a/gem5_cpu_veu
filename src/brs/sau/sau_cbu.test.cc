@@ -9,8 +9,7 @@ namespace brs
 namespace
 {
 
-SauCbuIssue
-makeIssue()
+SauCbuIssue makeIssue()
 {
     SauCbuIssue issue;
     issue.valid = true;
@@ -20,6 +19,7 @@ makeIssue()
     issue.writeType = SauWriteType::Set;
     issue.operand1 = 0x11223344;
     issue.operand2 = 0x55667788;
+
     return issue;
 }
 
@@ -45,8 +45,7 @@ TEST(SauCbuTest, HoldsRequestUntilValidResponse)
     EXPECT_FALSE(first.complete);
     EXPECT_EQ(first.request.csrAddr, 0x204);
     EXPECT_TRUE(first.request.csrWrite);
-    EXPECT_EQ(first.request.writeType,
-              static_cast<uint8_t>(SauWriteType::Set));
+    EXPECT_EQ(first.request.writeType, static_cast<uint8_t>(SauWriteType::Set));
     EXPECT_EQ(first.request.writeData, 0x5566778811223344ULL);
 
     cbu.clock({}, {});

@@ -1,0 +1,61 @@
+#include "conv_height_only_compact_window_v2.hpp"
+#include "DW2d.hpp"
+#include "pwconv2d.hpp"
+#include "matmul_n32_v2.hpp"
+
+extern "C" int main()
+{
+    constexpr int H = $height, plane = H * 32;
+    auto input = (int8_t *)$input;
+    auto conv = (int8_t *)$conv;
+    auto relu = (int8_t *)$relu;
+    auto dw = (int8_t *)$dw;
+    auto pw = (int8_t *)$pw;
+    auto pool = (int8_t *)$pool;
+    auto fc = (int8_t *)$fc;
+    auto golden = (volatile int8_t *)$golden;
+    auto metrics = (volatile uint32_t *)$metrics;
+    auto status = (volatile uint32_t *)0x4001e004u;
+    uint32_t errors = 0;
+    asm volatile("csrw mcountinhibit, zero" ::: "memory");
+    for (int round = 0; round < $rounds; ++round) {
+        uint32_t start, stop;
+        asm volatile("csrr %0, mcycle" : "=r"(start) :: "memory");
+        Conv_sa_padding_rfo_compact_window_tile(input + round * plane, 1, H, 32,
+            (int8_t *)$w1, 32, 3, (int16_t *)$b1, conv, 1, 1, 2);
+        for (int i = 0; i < 32 * plane; ++i) {
+            int v = ((volatile int8_t *)conv)[i];
+            ((volatile int8_t *)relu)[i] = v > 0 ? v : 0;
+        }
+        if (!DepthwiseConv2d(relu, (int8_t *)$w2, (int16_t *)$b2, dw, 32,
+                             H, 32, 3, 1, 1, 2) ||
+            !PointwiseConv2d(dw, (int8_t *)$w3, (int16_t *)$b3, pw,
+                             32, 32, H, 32, 4)) {
+            *status = 4;
+            for (;;) {}
+        }
+        for (int c = 0; c < 32; ++c) {
+            int sum = 0;
+            for (int i = 0; i < plane; ++i) {
+                int v = ((volatile int8_t *)pw)[c * plane + i];
+                sum += v > 0 ? v : 0;
+            }
+            ((volatile int8_t *)pool)[c] = sum / plane;
+        }
+        // Only row zero is a logical sample. The other 31 input rows are zero.
+        Matmul_n32_clean(pool, (int8_t *)$w4, fc, 32, 32, 32, 3);
+        int best = -129, label = -1;
+        for (int i = 0; i < 32; ++i) {
+            int v = ((volatile int8_t *)fc)[i];
+            if (v > best) { best = v; label = i; }
+        }
+        asm volatile("csrr %0, mcycle" : "=r"(stop) :: "memory");
+        metrics[0] = stop - start;
+        metrics[1] = label;
+        for (int i = 0; i < 32; ++i)
+            errors += ((volatile int8_t *)fc)[i] != golden[32 * round + i];
+        metrics[2] = errors;
+    }
+    *status = errors ? 4 : 2;
+    for (;;) {}
+}

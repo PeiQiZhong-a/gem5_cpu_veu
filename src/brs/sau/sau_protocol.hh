@@ -10,13 +10,12 @@ namespace gem5
 namespace brs
 {
 
-// Authoritative sources:
+// 指令与 CSR 定义以以下 RTL 源码为准。
 //   npu_lpnpu/hardware/src/spirit_core/common/Instructions.scala
 //   npu_lpnpu/hardware/src/spirit_core/decode/Decoder.scala
 //   npu_lpnpu/hardware/src/sa_element/csr.sv
 
-enum class SauInstruction : uint8_t
-{
+enum class SauInstruction : uint8_t {
     Unknown,
     Set1,
     Get1Lsb,
@@ -52,49 +51,45 @@ constexpr uint8_t SauSlotCount = 7;
 using SauRequest = HcRequest;
 using SauResponse = HcResponse;
 
-constexpr bool
-isSauInstruction(SauInstruction instruction)
+constexpr bool isSauInstruction(SauInstruction instruction)
 {
     return instruction != SauInstruction::Unknown;
 }
 
-constexpr uint8_t
-sauEncodingIndex(SauInstruction instruction)
+constexpr uint8_t sauEncodingIndex(SauInstruction instruction)
 {
-    return isSauInstruction(instruction) ?
-        static_cast<uint8_t>(instruction) - 1 : 0xff;
+    return isSauInstruction(instruction) ? static_cast<uint8_t>(instruction) - 1 : 0xff;
 }
 
-constexpr uint8_t
-sauSlot(SauInstruction instruction)
+constexpr uint8_t sauSlot(SauInstruction instruction)
 {
     const uint8_t index = sauEncodingIndex(instruction);
+
     return index < SauSlotCount * 3 ? index / 3 + 1 : 0;
 }
 
-constexpr bool
-isSauSet(SauInstruction instruction)
+constexpr bool isSauSet(SauInstruction instruction)
 {
     const uint8_t index = sauEncodingIndex(instruction);
+
     return index < SauSlotCount * 3 && index % 3 == 0;
 }
 
-constexpr bool
-isSauGetLsb(SauInstruction instruction)
+constexpr bool isSauGetLsb(SauInstruction instruction)
 {
     const uint8_t index = sauEncodingIndex(instruction);
+
     return index < SauSlotCount * 3 && index % 3 == 1;
 }
 
-constexpr bool
-isSauGetMsb(SauInstruction instruction)
+constexpr bool isSauGetMsb(SauInstruction instruction)
 {
     const uint8_t index = sauEncodingIndex(instruction);
+
     return index < SauSlotCount * 3 && index % 3 == 2;
 }
 
-constexpr uint16_t
-sauCsrAddress(SauInstruction instruction)
+constexpr uint16_t sauCsrAddress(SauInstruction instruction)
 {
     const uint8_t slot = sauSlot(instruction);
     if (slot == 0) {
@@ -104,79 +99,65 @@ sauCsrAddress(SauInstruction instruction)
            (isSauGetMsb(instruction) ? 1 : 0);
 }
 
-constexpr uint32_t
-encodeSauInstruction(
-    SauInstruction instruction,
-    uint8_t rd = 0,
-    uint8_t rs1 = 0,
-    uint8_t rs2 = 0)
+constexpr uint32_t encodeSauInstruction(SauInstruction instruction,
+                                        uint8_t rd = 0,
+                                        uint8_t rs1 = 0,
+                                        uint8_t rs2 = 0)
 {
     const uint8_t index = sauEncodingIndex(instruction);
-    return index >= SauSlotCount * 3 ? 0 :
-        (static_cast<uint32_t>(index) << 25) |
-        (static_cast<uint32_t>(rs2 & 0x1f) << 20) |
-        (static_cast<uint32_t>(rs1 & 0x1f) << 15) |
-        (SauFunct3 << 12) |
-        (static_cast<uint32_t>(rd & 0x1f) << 7) |
-        SauOpcode;
+    return index >= SauSlotCount * 3
+               ? 0
+               : (static_cast<uint32_t>(index) << 25) |
+                     (static_cast<uint32_t>(rs2 & 0x1f) << 20) |
+                     (static_cast<uint32_t>(rs1 & 0x1f) << 15) | (SauFunct3 << 12) |
+                     (static_cast<uint32_t>(rd & 0x1f) << 7) | SauOpcode;
 }
 
-constexpr SauInstruction
-decodeSauInstruction(uint32_t instruction)
+constexpr SauInstruction decodeSauInstruction(uint32_t instruction)
 {
-    const uint32_t fixed =
-        (SauFunct3 << 12) | SauOpcode;
-    if ((instruction & SauInstructionMask) < fixed) {
+    const uint32_t fixed_instruction_bits = (SauFunct3 << 12) | SauOpcode;
+    if ((instruction & SauInstructionMask) < fixed_instruction_bits) {
         return SauInstruction::Unknown;
     }
-    if ((instruction & 0x0000707f) != fixed) {
+    if ((instruction & 0x0000707f) != fixed_instruction_bits) {
         return SauInstruction::Unknown;
     }
 
-    const uint8_t function7 =
-        static_cast<uint8_t>((instruction >> 25) & 0x7f);
+    const uint8_t function7 = static_cast<uint8_t>((instruction >> 25) & 0x7f);
     if (function7 >= SauSlotCount * 3) {
         return SauInstruction::Unknown;
     }
+
     return static_cast<SauInstruction>(function7 + 1);
 }
 
-constexpr bool
-isSauCsr(uint16_t address)
+constexpr bool isSauCsr(uint16_t address)
 {
-    return address >= SauCsrBase &&
-           address < SauCsrBase + SauSlotCount * 2;
+    return address >= SauCsrBase && address < SauCsrBase + SauSlotCount * 2;
 }
 
-constexpr uint64_t
-packSauOperands(uint32_t operand1, uint32_t operand2)
+constexpr uint64_t packSauOperands(uint32_t operand1, uint32_t operand2)
 {
     return packHcOperands(operand1, operand2);
 }
 
-constexpr uint32_t
-unpackSauOperand1(uint64_t writeData)
+constexpr uint32_t unpackSauOperand1(uint64_t writeData)
 {
     return unpackHcOperand1(writeData);
 }
 
-constexpr uint32_t
-unpackSauOperand2(uint64_t writeData)
+constexpr uint32_t unpackSauOperand2(uint64_t writeData)
 {
     return unpackHcOperand2(writeData);
 }
 
-static_assert(
-    encodeSauInstruction(SauInstruction::Set1, 0, 14, 15) ==
-        0x00f7106b,
-    "MSETINS1 encoding must match the Spirit toolchain");
-static_assert(
-    encodeSauInstruction(SauInstruction::Get3Lsb, 8) == 0x0e00146b,
-    "MGETINS3LSB encoding must match the Spirit toolchain");
-static_assert(
-    sauCsrAddress(SauInstruction::Set7) == 0x20c &&
-        sauCsrAddress(SauInstruction::Get7Msb) == 0x20d,
-    "SAU slot seven must map to the final RTL CSR pair");
+static_assert(encodeSauInstruction(SauInstruction::Set1, 0, 14, 15) == 0x00f7106b,
+              "MSETINS1 encoding must match the Spirit toolchain");
+static_assert(encodeSauInstruction(SauInstruction::Get3Lsb, 8) == 0x0e00146b,
+              "MGETINS3LSB encoding must match the Spirit toolchain");
+static_assert(sauCsrAddress(SauInstruction::Set7) == 0x20c &&
+                  sauCsrAddress(SauInstruction::Get7Msb) == 0x20d,
+              "SAU slot seven must map to the final RTL CSR pair");
 
 } // namespace brs
 } // namespace gem5

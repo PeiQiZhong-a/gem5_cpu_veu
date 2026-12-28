@@ -23,9 +23,17 @@ brs::DutKuiMemoryModel::Config
 makeDutKuiMemoryConfig(const PipelineMiniCPUParams &p)
 {
     brs::DutKuiMemoryModel::Config config;
+    config.bootRom = !p.tb_boot_rom_file.empty();
     config.instBase = static_cast<uint32_t>(p.tb_inst_base);
     config.instSize = static_cast<uint32_t>(p.tb_inst_size);
     config.dataBase = static_cast<uint32_t>(p.tb_data_base);
+    fatal_if(!p.tb_data_bank_size || p.tb_data_bank_size > 0xffffffffULL ||
+             p.tb_data_size % p.tb_data_bank_size ||
+             p.tb_data_size / p.tb_data_bank_size < config.realBankCount ||
+             p.tb_data_size / p.tb_data_bank_size > 4,
+             "Invalid dut_kui SRAM bank geometry");
+    config.bankSize = p.tb_data_bank_size;
+    config.bankCount = p.tb_data_size / config.bankSize;
     return config;
 }
 
@@ -78,13 +86,17 @@ PipelineMiniCPU::PipelineMiniCPU(const PipelineMiniCPUParams &p)
       dataRequestorId(p.system->getRequestorId(this, "data")),
       veuRequestorId(p.system->getRequestorId(this, "veu")),
       tbMemoryEnabled(p.tb_memory_enabled),
+      tbBootRomFile(p.tb_boot_rom_file),
       tbImemImageFile(p.tb_imem_image_file),
       tbDmemImageFile(p.tb_dmem_image_file),
       tbInstBase(p.tb_inst_base),
       tbInstSize(p.tb_inst_size),
       tbDataBase(p.tb_data_base),
-      tbDataStorageSize(std::min<Addr>(p.tb_data_size, 0x00030000)),
+      tbDataStorageSize(3 * p.tb_data_bank_size),
       dutKuiMemory(makeDutKuiMemoryConfig(p)),
+      bootMcycle(p.boot_mcycle),
+      bootBtbIndex(p.boot_btb_index),
+      sauTraceFile(p.sau_trace_file),
       cycleTraceFile(p.cycle_trace_file),
       instPort(name() + ".inst_port", this, CpuRequestPort::PortKind::Inst),
       dataPort(name() + ".data_port", this, CpuRequestPort::PortKind::Data),
@@ -97,6 +109,16 @@ PipelineMiniCPU::PipelineMiniCPU(const PipelineMiniCPUParams &p)
 {
     fatal_if(frontendBurstBytes != 16,
              "PipelineMiniCPU frontend currently models 16-byte RV-NEW bursts");
+    const auto sauBackend = brs::parseSauBackend(p.sau_model);
+    if (sauBackend == brs::SauBackend::Timing || sauBackend == brs::SauBackend::Baseline) {
+        fatal_if(!tbMemoryEnabled, "TimingSAU requires DutKuiMemoryModel");
+        timingSau.enableExperimentalModes(sauBackend == brs::SauBackend::Timing);
+        core.attachSauEndpoint(timingSau);
+    } else if (sauBackend != brs::SauBackend::Stub) {
+        fatal("Unsupported sau_model: %s", p.sau_model.c_str());
+    }
+    core.yinglongMultiplier = tbMemoryEnabled;
+    core.enableBranchPrediction(tbMemoryEnabled && p.enable_btb);
     core.configureFrontend(p.instr_fifo_depth, p.frontend_burst_bytes);
     core.configureTextEndTermination(true);
     core.configureFakeVeu(
@@ -143,7 +165,11 @@ PipelineMiniCPU::PipelineMiniCPU(const PipelineMiniCPUParams &p)
              p.tb_data_size > 0xffffffffULL ||
              p.entry_point > 0xffffffffULL,
              "RTL-testbench address map must fit in the 32-bit RTL bus");
-    fatal_if(tbMemoryEnabled &&
+    fatal_if(!tbBootRomFile.empty() &&
+             (!tbMemoryEnabled || entryPoint != 0 || bootMcycle || bootBtbIndex ||
+              tbImemImageFile.empty() || tbDmemImageFile.empty()),
+             "ROM boot requires reset PC 0, two flash images and no initial state overrides");
+    fatal_if(tbMemoryEnabled && tbBootRomFile.empty() &&
              (entryPoint < tbInstBase || entryPoint >= tbInstBase + tbInstSize),
              "RTL-testbench entry point %#llx is outside instruction SRAM "
              "[%#llx, %#llx)",
@@ -518,11 +544,10 @@ PipelineMiniCPU::completeDutKuiData(
 
     uint32_t data = 0;
     if (!pendingDataIsWrite) {
-        const unsigned shift = (pendingDataAddr & 0x3) * 8;
-        data = response.readData >> shift;
-        if (pendingDataSize < 4) {
-            data &= (uint32_t{1} << (pendingDataSize * 8)) - 1;
-        }
+        // stageEX::signOrZeroExtendLoad selects the byte/halfword using
+        // the original address. Pass the complete word, as completeTimingData
+        // does; selecting here as well silently zeroes some nonzero offsets.
+        data = response.readData;
     }
     core.acceptDataResponse(static_cast<uint32_t>(pendingDataAddr),
                             data, pendingDataIsWrite);
@@ -768,8 +793,8 @@ PipelineMiniCPU::usePreloadedProgram()
 {
     fatal_if(preloadedProgramSize == 0,
              "preloaded_program_size must be non-zero when preloaded_program is enabled");
-    fatal_if(entryPoint < textBase ||
-             entryPoint >= textBase + preloadedProgramSize,
+    fatal_if(tbBootRomFile.empty() && (entryPoint < textBase ||
+             entryPoint >= textBase + preloadedProgramSize),
              "Entry point %#llx is outside loaded instruction image "
              "[%#llx, %#llx)",
              static_cast<unsigned long long>(entryPoint),
@@ -900,13 +925,17 @@ PipelineMiniCPU::processDutKuiMemoryCycle(
         core.acceptVeuMemoryWrite(outputs.veuWrite.transactionId);
     }
 
+    // The core updates both in evaluateOneCycle. Capture the values
+    // sampled by the RTL before its rising-edge nonblocking assignments.
+    const auto counterBefore = core.csr_mcycle;
+    const auto pointerBefore = core.frontend.replacementIndex();
     core.evaluateOneCycle();
     const brs::DutKuiDbusRequest &dbus =
         dutKuiMemory.currentDbusRequest();
     const bool controllerStatusSeen =
         dutKuiMemory.dbusAcceptedThisTick() && dbus.isWrite() &&
         dbus.address == 0x4001e004u && (dbus.writeData & 0x6u);
-    writeDutKuiCycleTrace(sau, outputs);
+    writeDutKuiCycleTrace(sau, outputs, counterBefore, pointerBefore);
     dutKuiMemory.clockEdge(core.timingVeuOwnsSharedDmem(), sau);
 
     // DBUS response is visible in this edge's canonical trace, but Spirit's
@@ -925,9 +954,10 @@ PipelineMiniCPU::processDutKuiMemoryCycle(
 void
 PipelineMiniCPU::writeDutKuiCycleTrace(
     const brs::SauMemoryOutput &sau,
-    const brs::DutKuiMemoryOutputs &outputs)
+    const brs::DutKuiMemoryOutputs &outputs,
+    uint64_t counterBefore, unsigned pointerBefore)
 {
-    if (!cycleTrace.is_open()) {
+    if (!cycleTrace.is_open() && !sauTrace.is_open()) {
         return;
     }
 
@@ -951,6 +981,69 @@ PipelineMiniCPU::writeDutKuiCycleTrace(
     const uint64_t traceEdge = core.getCycle() + 1;
     const unsigned stallMask = core.spiritExecuteStalled() ? 0x7u :
         ((core.stall_pc || core.stall_ifid) ? 0x3u : 0u);
+
+    if (sauTrace.is_open()) {
+        const auto feeder = timingSau.evaluateFeeder();
+        const bool busy = timingSau.csrState().busy;
+        const bool result = timingSau.evaluateSaFeeder().valid;
+        if (ibusRequest || dbusRequest || hcRequest.hasTransaction() ||
+            busy || sau.crossbarStart || sau.crossbarDone || sau.request.valid ||
+            outputs.sau.valid || feeder.data_A_valid_o || feeder.data_B_valid_o ||
+            result || (!tbBootRomFile.empty() && (outputs.ibus.valid ||
+                outputs.dbus.valid || outputs.dmaRead || outputs.dmaWrite ||
+                outputs.dmaDone))) {
+            // Keep payloads in RTL bit order (lane zero in the low byte).
+            auto beat = [&](const auto &bytes, bool valid) {
+                if (!valid) {
+                    sauTrace << '0';
+                    return;
+                }
+                sauTrace << std::hex << std::setfill('0');
+                for (auto i = bytes.rbegin(); i != bytes.rend(); ++i)
+                    sauTrace << std::setw(2) << static_cast<unsigned>(*i);
+                sauTrace << std::dec;
+            };
+            const auto master = static_cast<unsigned>(brs::DutKuiDataMaster::Sau);
+            sauTrace << traceEdge << ',' << ibusRequest << ',' << ibus.address
+                << ',' << dbusRequest << ',' << dbus.address << ','
+                << static_cast<unsigned>(dbus.writeStrobe) << ',' << dbus.writeData
+                << ',' << hcRequest.csrWrite << ',' << hcRequest.csrRead
+                << ',' << hcResponse.valid << ',' << hcRequest.csrAddr
+                << ',' << hcRequest.writeData << ',' << hcResponse.readData
+                << ',' << sau.crossbarStart << ',' << sau.crossbarDone
+                << ',' << busy << ',' << feeder.data_A_valid_o
+                << ',' << feeder.data_B_valid_o << ',' << result
+                << ',' << sau.request.valid << ',' << sau.request.address
+                << ',' << sau.request.writeStrobe << ',' << outputs.sau.valid
+                << ',' << outputs.masterAccepted[master]
+                << ',' << outputs.masterDropped[master] << ',';
+            beat(sau.request.writeData, sau.request.valid && sau.request.writeStrobe);
+            sauTrace << ',';
+            beat(outputs.sau.readData, outputs.sau.valid);
+            sauTrace << ',' << counterBefore << ',' << pointerBefore
+                << ',' << outputs.ibus.valid << ',';
+            if (outputs.ibus.valid) {
+                sauTrace << std::hex << std::setfill('0');
+                for (auto it = outputs.ibus.readData.rbegin();
+                     it != outputs.ibus.readData.rend(); ++it)
+                    sauTrace << std::setw(8) << *it;
+                sauTrace << std::dec;
+            } else {
+                sauTrace << '0';
+            }
+            sauTrace << ',' << outputs.dbus.valid << ',' << outputs.dbus.readData
+                << ',' << outputs.dmaWrite << ',' << outputs.dmaLast
+                << ',' << outputs.dmaDone << ',';
+            beat(outputs.dmaData, outputs.dmaWrite);
+            sauTrace << ',' << outputs.dmaRead << ',';
+            beat(outputs.dmaReadData, outputs.dmaRead);
+            sauTrace << '\n';
+            if (controllerStatusWrite)
+                sauTrace.flush();
+        }
+    }
+    if (!cycleTrace.is_open())
+        return;
 
     cycleTrace << "edge=" << traceEdge
         << " reset=0"
@@ -1033,8 +1126,8 @@ PipelineMiniCPU::writeDutKuiCycleTrace(
         << " redirect=" << std::dec << core.redirect_pc
         << " redirect_target=0x" << std::hex << core.redirect_target
         << " grant=" << std::dec << hcResponse.valid
-        << " set_btb_off=1"
-        << " btb_match=0"
+        << " set_btb_off=" << !core.branchPredictionEnabled()
+        << " btb_match=" << core.ifid_cur.predicted
         << " predict_failed=" << core.predict_failed
         << " done=" << done
         << " done_value=0x" << std::hex
@@ -1059,6 +1152,19 @@ PipelineMiniCPU::startup()
 {
     if (tbMemoryEnabled) {
         dutKuiMemory.reset();
+        if (!sauTraceFile.empty()) {
+            fatal_if(sauTraceFile == cycleTraceFile,
+                     "SAU and cycle trace files must be distinct");
+            sauTrace.open(simout.resolve(sauTraceFile));
+            fatal_if(!sauTrace.is_open(), "Cannot open SAU trace %s", sauTraceFile);
+            sauTrace << "edge,ibus_req,ibus_addr,dbus_req,dbus_addr,dbus_wstrb,"
+                "dbus_wdata,csr_we,csr_re,csr_ready,csr_addr,csr_wdata,csr_rdata,"
+                "start,done,busy,a_valid,b_valid,result,request,addr,strobe,"
+                "response,accepted,dropped,wdata_hex,rdata_hex,r_mcycle,r_write_pointer,"
+                "ibus_in_resp,ibus_data_hex,dbus_in_resp,dbus_in_rdata,"
+                "dma_write,dma_wlast,idma_stream_done_event,dma_data_hex,"
+                "dma_read,dma_read_hex\n";
+        }
         if (!cycleTraceFile.empty()) {
             cycleTrace.open(simout.resolve(cycleTraceFile),
                             std::ios::out | std::ios::trunc);
@@ -1068,16 +1174,21 @@ PipelineMiniCPU::startup()
             cycleTrace << "# brs-cycle-trace-v3 source=gem5 "
                        << "sampling=posedge-pre-nba "
                        << "platform=rtl-dut-kui-tb "
-                       << "predictor_present=0 btb_enabled=0 "
+                       << "predictor_present=1 btb_enabled=" << core.branchPredictionEnabled() << " "
                        << "reset_edges_excluded=" << resetCyclesRemaining
                        << '\n';
             cycleTrace.flush();
         }
-        if (!tbImemImageFile.empty()) {
+        if (!tbBootRomFile.empty()) {
+            preloadTbRawImage(tbBootRomFile, 0, 4096);
+            preloadTbRawImage(tbImemImageFile, 0x60000000, tbInstSize);
+            preloadTbRawImage(tbDmemImageFile, 0x60010000, tbDataStorageSize);
+            preloadedProgramSize = tbInstSize;
+        } else if (!tbImemImageFile.empty()) {
             preloadedProgramSize = preloadTbRawImage(
                 tbImemImageFile, tbInstBase, tbInstSize);
         }
-        if (!tbDmemImageFile.empty()) {
+        if (tbBootRomFile.empty() && !tbDmemImageFile.empty()) {
             preloadTbRawImage(
                 tbDmemImageFile, tbDataBase, tbDataStorageSize);
         }
@@ -1095,6 +1206,18 @@ PipelineMiniCPU::startup()
         preloadDataFunctional();
     }
 
+    // Raw images skip the boot ROM. Its branch addresses cannot hit in
+    // the app, but its ring position matters when a branch has two targets.
+    if (tbMemoryEnabled && tbBootRomFile.empty()) {
+        fatal_if(bootBtbIndex >= 4, "Invalid initial BTB index");
+        core.frontend.setReplacementIndex(bootBtbIndex);
+        if (bootMcycle) {
+            // IFU/PFU take two active edges before the first fetch.
+            fatal_if(bootMcycle < 2, "Boot mcycle precedes PFU startup");
+            core.csr_mcycle = bootMcycle - 2;
+            core.csr_mcountinhibit_cycle = false;
+        }
+    }
     schedule(tickEvent, clockEdge(Cycles(1)));
 }
 

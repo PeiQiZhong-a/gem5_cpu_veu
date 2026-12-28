@@ -385,6 +385,38 @@ TEST(FrontendFetchUnitTest, WaitsOneEdgeAfterPoppingFullFifoToRequest)
     EXPECT_EQ(out.requestFetchAddr, 16);
 }
 
+TEST(FrontendFetchUnitTest, BtbMatchDuringStallFlushesOnceAndHoldsPc)
+{
+    FrontendFetchUnit frontend;
+    frontend.enablePrediction(true);
+    frontend.reset(0);
+    frontend.trainBranch(0, 32);
+    advanceResetEnd(frontend, 64);
+    FrontendFetchUnit::Input input;
+    input.textEnd = 64;
+    ASSERT_TRUE(frontend.step(input).requestValid);
+    frontend.markRequestIssued();
+    FetchBlock block{};
+    block.words[0] = 0x00001063;
+    frontend.step(responseInput(64, block));
+
+    input.stall = true;
+    auto out = frontend.step(input);
+    ASSERT_TRUE(out.instValid);
+    EXPECT_TRUE(out.predicted);
+    EXPECT_TRUE(out.requestValid);
+    EXPECT_EQ(out.requestFetchAddr, 4);
+    EXPECT_EQ(frontend.getPC(), 4);
+    frontend.markRequestIssued();
+    EXPECT_FALSE(frontend.step(input).predicted);
+    input.stall = false;
+    out = frontend.step(input);
+    EXPECT_TRUE(out.instValid);
+    EXPECT_EQ(out.pc, 0);
+    EXPECT_FALSE(out.predicted);
+    EXPECT_EQ(frontend.getFifoFlushCount(), 1);
+}
+
 TEST(FrontendFetchUnitTest, HoldsIfOutputRegisterWhileStalled)
 {
     FrontendFetchUnit frontend;

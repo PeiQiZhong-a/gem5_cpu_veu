@@ -22,6 +22,32 @@ disableFetch(PipelineCore &core)
     core.fetchInstr = [](uint32_t, uint32_t &) { return false; };
 }
 
+TEST(PipelineCsrTrapTest, CycleReadSamplesBeforeIncrement)
+{
+    PipelineCore core;
+    core.reset(0, 0x200);
+    disableFetch(core);
+    core.csr_mcycle = 0xffffffffULL;
+    core.csr_mcountinhibit_cycle = false;
+    core.ifid_cur = {true, 4, encodeCsr(2, 5, 0, 0xb00), 4};
+    core.stepOneCycle();
+    EXPECT_EQ(core.idex_cur.csr_rdata, 0xffffffffu);
+    EXPECT_EQ(core.csr_mcycle, 0x100000000ULL);
+}
+
+TEST(PipelineCsrTrapTest, LowCycleWritePreservesHighCarry)
+{
+    PipelineCore core;
+    core.reset(0, 0x200);
+    disableFetch(core);
+    core.csr_mcycle = 0xffffffffULL;
+    core.csr_mcountinhibit_cycle = false;
+    core.ifid_cur = {true, 4, encodeCsr(5, 5, 7, 0xb00), 4};
+    core.stepOneCycle();
+    EXPECT_EQ(core.idex_cur.csr_rdata, 0xffffffffu);
+    EXPECT_EQ(core.csr_mcycle, 0x100000007ULL);
+}
+
 TEST(PipelineCsrTrapTest, CsrWritesInIdWithIeuForwarding)
 {
     PipelineCore core;

@@ -19,6 +19,7 @@
 #include "sim/system.hh"
 
 #include "brs/pipeline/pipeline_core.hh"
+#include "brs/sau/timing_sau.hh"
 #include "brs/pipeline/program_image.hh"
 #include "brs/pipeline_stats.hh"
 #include "brs/memory/dut_kui_memory_model.hh"
@@ -62,6 +63,7 @@ class PipelineMiniCPU : public ClockedObject
     uint32_t configuredExternalIrq;
     bool configuredSoftwareIrq;
     bool configuredTimerIrq;
+    brs::TimingSau timingSau;
     PipelineCore core;
     EventFunctionWrapper tickEvent;
     std::string programFile;
@@ -76,6 +78,7 @@ class PipelineMiniCPU : public ClockedObject
     RequestorID veuRequestorId;
 
     bool tbMemoryEnabled;
+    std::string tbBootRomFile;
     std::string tbImemImageFile;
     std::string tbDmemImageFile;
     Addr tbInstBase;
@@ -86,6 +89,10 @@ class PipelineMiniCPU : public ClockedObject
     bool tbInstOutstanding = false;
     bool tbDataOutstanding = false;
     bool tbControllerStatusSeen = false;
+    uint64_t bootMcycle;
+    unsigned bootBtbIndex;
+    std::string sauTraceFile;
+    std::ofstream sauTrace;
     std::string cycleTraceFile;
     std::ofstream cycleTrace;
 
@@ -157,7 +164,8 @@ class PipelineMiniCPU : public ClockedObject
         const std::string &path, Addr base, Addr capacity);
     void writeDutKuiCycleTrace(
         const brs::SauMemoryOutput &sau,
-        const brs::DutKuiMemoryOutputs &outputs);
+        const brs::DutKuiMemoryOutputs &outputs,
+        uint64_t counterBefore, unsigned pointerBefore);
     void processDutKuiMemoryCycle(const brs::SauMemoryOutput &sau);
     bool dutKuiMemoryEnabled() const;
     Addr icacheLineBase(Addr addr) const;

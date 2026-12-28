@@ -38,6 +38,7 @@ class SauCbu
     void clock(const SauCbuIssue &issue, const SauResponse &response);
 
     State state() const { return commonCbu.state(); }
+
     bool busy() const { return commonCbu.busy(); }
 
   private:

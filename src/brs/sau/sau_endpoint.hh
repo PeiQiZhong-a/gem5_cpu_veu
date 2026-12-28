@@ -18,11 +18,11 @@ struct SauMemoryOutput
 
 using SauMemoryResponse = Sram256Response;
 
-// Frozen CPU-side boundary for a cycle-level SAU gem5 model.
+// gem5 SAU 逐拍模型的 CPU 侧接口约定，已定版。
 //
-// evaluate*() exposes signals for the current tick without mutating state.
-// clock*() samples those signals and advances exactly one clock edge.
-// reset() must cancel all in-flight work and make the next evaluate*() idle.
+// evaluate*() 提供当前拍的信号，仅以只读方式访问状态。
+// clock*() 采样这些信号并推进一个时钟沿。
+// reset() 必须取消所有进行中的事务，使下一次 evaluate*() 返回空闲状态。
 class SauEndpoint
 {
   public:
@@ -35,12 +35,11 @@ class SauEndpoint
     virtual SauMemoryOutput evaluateMemory() const = 0;
     virtual void clockMemory(const SauMemoryResponse &response) = 0;
 
-    // Atomic one-edge hook used by the unified tick engine. Endpoints whose
-    // HC and SRAM paths share state should override this method. The default
-    // preserves source compatibility with v1.0 endpoint implementations.
-    virtual void clockTick(
-        const SauRequest &request,
-        const SauMemoryResponse &memoryResponse)
+    // 统一的时钟推进逻辑通过此方法原子地推进一个时钟沿。
+    // 若 HC 和 SRAM 路径共享状态，端点应重写此方法。
+    // 默认实现与 v1.0 端点源码兼容。
+    virtual void clockTick(const SauRequest &request,
+                           const SauMemoryResponse &memoryResponse)
     {
         clock(request);
         clockMemory(memoryResponse);

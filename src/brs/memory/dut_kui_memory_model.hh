@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <deque>
 #include <unordered_map>
+#include <vector>
 
 #include "brs/memory/dut_kui_data_crossbar.hh"
 #include "brs/memory/sram_converter_32to256.hh"
@@ -73,6 +74,13 @@ struct DutKuiMemoryOutputs
     std::array<bool, 2> masterDropped{};
     std::array<bool, 4> bankRequest{};
     bool sameBankCollision = false;
+    // Handshakes at the 128-bit DMA ports, before SRAM conversion.
+    bool dmaRead = false;
+    std::array<uint8_t, 16> dmaReadData{};
+    bool dmaWrite = false;
+    bool dmaLast = false;
+    bool dmaDone = false;
+    std::array<uint8_t, 16> dmaData{};
 };
 
 // Cycle model of the memory-facing portion of dut_kui. Instruction fetch is
@@ -102,6 +110,7 @@ class DutKuiMemoryModel
         uint32_t bankCount = 4;
         uint32_t realBankCount = 3;
         uint32_t maxVeuOutstanding = 4;
+        bool bootRom = false;
     };
 
     DutKuiMemoryModel();
@@ -163,6 +172,25 @@ class DutKuiMemoryModel
     };
 
     Config config;
+    // Boot ROM and flash are separate from the writable application SRAM.
+    static constexpr uint32_t FlashBase = 0x60000000;
+    static constexpr uint32_t DmaBase = 0x4001a000;
+    std::vector<uint8_t> flash;
+    struct BootDma
+    {
+        uint32_t src = 0, dst = 0, length = 0;
+        uint32_t elapsed = 0, duration = 0, received = 0, sent = 0, id = 1;
+        std::deque<std::array<uint8_t, 16>> fifo;
+        bool active = false;
+    } dma;
+    DelayedResponse<DutKuiDbusResponse> bootResponse{};
+    bool statusRead = false;
+    bool bootAccess(const DutKuiDbusRequest &request);
+    void advanceBoot(DutKuiMemoryOutputs &outputs);
+    void startDma();
+    uint32_t dmaBeatCycle() const;
+    uint32_t dmaReadCycle() const;
+    uint32_t dmaStatus() const;
     std::unordered_map<uint32_t, uint8_t> instructionMemory;
     SramConverter32To256 dbusConverter;
     DutKuiDataCrossbar dataCrossbar;
@@ -175,6 +203,9 @@ class DutKuiMemoryModel
     bool dbusAcceptedThisCycle = false;
     DutKuiIbusRequest acceptedIbus;
     DutKuiDbusRequest acceptedDbus;
+    // Port 1 of controller_register.sv. The IRQ register window is separate.
+    std::array<uint32_t, 12> controllerRegs{};
+    DutKuiDbusResponse controllerReply{};
     DutKuiVeuRequest acceptedVeu;
     std::deque<DutKuiVeuRequest> pendingVeuRequests;
     std::deque<DutKuiVeuRequest> issuedVeuRequests;

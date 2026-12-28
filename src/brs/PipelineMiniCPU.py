@@ -17,10 +17,12 @@ class PipelineMiniCPU(ClockedObject):
         "DMEM text image: byte tokens for spirit-like or dut-kui memory",
     )
 
+    enable_btb = Param.Bool(True, "Enable Spirit branch target prediction with the RTL memory backend")
     tb_memory_enabled = Param.Bool(
         False,
         "Route CPU IBus, DBus, VEU, and SAU through DutKuiMemoryModel",
     )
+    tb_boot_rom_file = Param.String("", "Run Yinglong ROM and load application SRAM via DMA")
     tb_imem_image_file = Param.String(
         "", "Raw image loaded into the dut_kui instruction SRAM")
     tb_dmem_image_file = Param.String(
@@ -28,6 +30,10 @@ class PipelineMiniCPU(ClockedObject):
     tb_inst_base = Param.Addr(0x29110000, "dut_kui application instruction SRAM base")
     tb_inst_size = Param.Addr(0x00010000, "dut_kui application instruction SRAM size")
     tb_data_base = Param.Addr(0x29120000, "dut_kui data SRAM base")
+    tb_data_bank_size = Param.Addr(65536, "Size of one Yinglong data SRAM bank")
+    boot_mcycle = Param.UInt64(0, "Running mcycle at app fetch, zero for cold reset")
+    boot_btb_index = Param.Unsigned(0, "BTBU write pointer at application entry")
+    sau_trace_file = Param.String("", "Optional CPU and SAU event trace")
     tb_data_size = Param.Addr(0x00040000, "dut_kui decoded data window size")
 
     max_cycles = Param.UInt64(
@@ -57,6 +63,7 @@ class PipelineMiniCPU(ClockedObject):
     debug_instr_valid = Param.Bool(False, "Injected debug instruction valid")
     cycle_trace_file = Param.String(
         "", "Optional per-cycle RTL-comparison trace written in gem5 output")
+    sau_model = Param.String("stub", "SAU backend: stub, timing (candidate), timing-baseline (Yinglong routing); timing-experimental aliases timing")
     veu_model = Param.String(
         "fake",
         "VEU backend model: fake or timing",

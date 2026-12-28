@@ -359,6 +359,8 @@ FrontendFetchUnit::clearIfOutput()
 void
 FrontendFetchUnit::reset(uint32_t startPc)
 {
+    clearBranchTargets();
+    replacement = 0;
     pc = startPc;
     resetEnd = 0;
     fifo.reset();
@@ -374,13 +376,41 @@ FrontendFetchUnit::reset(uint32_t startPc)
 void
 FrontendFetchUnit::flush(uint32_t targetPc)
 {
+    flushStream(targetPc);
+    clearIfOutput();
+    previousBtbMatch = false;
+}
+
+void
+FrontendFetchUnit::flushStream(uint32_t targetPc)
+{
+    historyEnd = {};
+    historyControl = {};
     pc = targetPc;
     fifo.flush();
     ibu.flush(targetPc);
     aligner.reset(targetPc);
     pfuInstrNeedUpdate = false;
-    clearIfOutput();
     ++fifoFlushCount;
+}
+
+void
+FrontendFetchUnit::clearBranchTargets()
+{
+    previousBtbMatch = false;
+    // BTBU.sv invalidates entries on FENCE.I/trap but keeps r_write_pointer.
+    targets = {};
+    historyEnd = {};
+    historyControl = {};
+}
+
+void
+FrontendFetchUnit::trainBranch(uint32_t branch, uint32_t target)
+{
+    if (predictBranches) {
+        targets[replacement] = {branch, target, true};
+        replacement = (replacement + 1) % targets.size();
+    }
 }
 
 FrontendFetchUnit::Output
@@ -408,6 +438,39 @@ FrontendFetchUnit::step(const Input &in)
     out.pc = ifPcQ;
     out.instr = ifInstrQ;
     out.instrLen = ifInstrLenQ;
+
+    // Spirit IFU inhibits BTB lookup immediately after a control instruction.
+    // IFU.sv samples r_btb_match even while sc2if_stall holds IF/ID.
+    // Only a rising match flushes the PFU. A held PC overrides the target.
+    bool btbMatch = false;
+    if (predictBranches && out.instValid && !in.redirect) {
+        const bool followsControl = historyEnd[0] == out.pc &&
+            (historyControl[0] || (historyEnd[1] == previousPc && historyControl[1]));
+        if (!followsControl) {
+            for (const auto &entry : targets) {
+                if (entry.valid && entry.pc == out.pc) {
+                    btbMatch = true;
+                    out.predictedNext = entry.target;
+                }
+            }
+        }
+    }
+    out.predicted = btbMatch && !previousBtbMatch;
+    previousBtbMatch = btbMatch;
+    if (out.predicted) {
+        flushStream(in.stall ? pc : out.predictedNext);
+    } else if (predictBranches && out.instValid && !in.stall) {
+        historyControl[1] = historyControl[0];
+        historyEnd[1] = historyEnd[0];
+        previousPc = out.pc;
+        unsigned op = out.instr & 0x7f;
+        unsigned compressed = out.instr >> 13 & 7;
+        historyControl[0] = out.instrLen == 4 ? (op == 0x63 || op == 0x67 || op == 0x6f) :
+            (((out.instr & 3) == 1 && (compressed == 1 || compressed >= 5)) ||
+             ((out.instr & 3) == 2 && (out.instr >> 13 & 7) == 4 &&
+              !(out.instr & 0x7c) && (out.instr & 0xf80)));
+        historyEnd[0] = out.pc + out.instrLen;
+    }
 
     const bool responseAccepted =
         in.responseValid && ibu.acceptResponse(in.response);
@@ -488,8 +551,8 @@ FrontendFetchUnit::step(const Input &in)
     // PFU only permits the initial IBus request after r_reset_end advances
     // 0 -> 1 -> 2. A redirect is the IBU fetch-address-update path and is
     // allowed to request independently of the normal PFU allow-input gate.
-    if ((resetEndReady || in.redirect) &&
-        (in.redirect || fifoHadRequestSpaceAtEdgeStart) &&
+    if ((resetEndReady || in.redirect || out.predicted) &&
+        (in.redirect || out.predicted || fifoHadRequestSpaceAtEdgeStart) &&
         ibuCouldRequestAtEdgeStart && ibu.canRequest() && pc < in.textEnd) {
         out.requestValid = true;
         // Spirit exposes the true fetch address on ibus_out_addr.  The

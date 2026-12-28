@@ -1,0 +1,25 @@
+#include "matmul_n32_v2.hpp"
+
+extern "C" int main()
+{
+    auto src = (int8_t *)$input;
+    auto dst = (int8_t *)$other;
+    auto metrics = (volatile uint32_t *)$metrics;
+    auto status = (volatile uint32_t *)0x4001e004u;
+    uint32_t start, stop;
+    asm volatile("csrw mcountinhibit, zero\n csrr %0, mcycle" : "=r"(start) :: "memory");
+    for (int i = 0; i < $rounds; ++i) {
+        Matmul_n32_clean(src, (int8_t *)$weight, dst, 32, 32, 32, 0);
+        auto tmp = src;
+        src = dst;
+        dst = tmp;
+    }
+    asm volatile("csrr %0, mcycle" : "=r"(stop) :: "memory");
+    metrics[0] = stop - start;
+    int errors = 0;
+    for (int i = 0; i < 1024; ++i)
+        errors += ((volatile int8_t *)src)[i] != ((volatile int8_t *)$golden)[i];
+    metrics[2] = errors;
+    *status = errors ? 4 : 2;
+    for (;;) {}
+}

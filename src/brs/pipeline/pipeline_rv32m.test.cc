@@ -202,6 +202,21 @@ TEST(PipelineRv32mTest, DecodesAllMExtensionFunct3Values)
     }
 }
 
+TEST(PipelineRv32mTest, YinglongMultiplierReadyInStateThree)
+{
+    PipelineCore core;
+    core.yinglongMultiplier = true;
+    core.reset(0x80000000u, 0x80000000u);
+    core.idex_cur = makeMInstr(InstrKind::MUL, 0x0, 7u, 6u);
+    for (unsigned state = 0; state < 4; ++state) {
+        core.mdu_stall = false;
+        core.stageEX();
+        EXPECT_EQ(core.mduStalled(), state != 3);
+    }
+    EXPECT_TRUE(core.exmem_next.valid);
+    EXPECT_EQ(core.exmem_next.alu_result, 42u);
+}
+
 TEST(PipelineRv32mTest, MultiplierStallsForTwoExecuteCycles)
 {
     PipelineCore core;

@@ -829,9 +829,7 @@ PipelineCore::stageID()
         idex_next.reg_write = true;
         idex_next.wb_sel = WbSel::ALU;
     }
-   // fence / fence.i.  In Spirit, FENCE.I only resets the BTB.  This model's
-   // branch predictor is intentionally deferred, so the architectural pipe
-   // behavior is the same as FENCE while retaining a distinct instruction.
+    // Spirit invalidates the branch target buffer on FENCE.I.
     else if (opcode == 0x0F && funct3 == 0x0) {
         idex_next.valid = true;
         idex_next.pc = ifid_cur.pc;
@@ -848,6 +846,7 @@ PipelineCore::stageID()
         idex_next.valid = true;
         idex_next.pc = ifid_cur.pc;
         idex_next.instr = instr;
+        frontend.clearBranchTargets();
         idex_next.kind = InstrKind::FENCE_I;
         idex_next.wb_sel = WbSel::NONE;
     }
@@ -1006,13 +1005,22 @@ PipelineCore::stageID()
                     target = static_cast<uint32_t>(
                         static_cast<int32_t>(idex_next.pc) + idex_next.imm);
                 }
-                const uint32_t sequentialPc =
-                    idex_next.pc + idex_next.instr_len;
-                if (target != sequentialPc) {
+            }
+            const uint32_t sequentialPc = idex_next.pc + idex_next.instr_len;
+            const uint32_t actual = redirect ? target : sequentialPc;
+            if (actual != (ifid_cur.predicted ? ifid_cur.predictedNext : sequentialPc)) {
+                if (requestTimingFetch) {
+                    // The Spirit IFU consumes the registered JCU decision.
                     jcu_redirect_pending = true;
-                    jcu_redirect_target_pending = target;
-                    ++flush_count;
+                    jcu_redirect_target_pending = actual;
+                    frontend.trainBranch(idex_next.pc, actual);
+                } else {
+                    // Functional fetch has no registered IFU output.
+                    redirect_pc = true;
+                    redirect_target = actual;
+                    predict_failed = true;
                 }
+                ++flush_count;
             }
         }
 

@@ -64,6 +64,8 @@ PipelineCore::stageIF()
         if (!redirect_pc && !pipelineStall &&
             out.instValid && out.pc < fetchLimit) {
             ifid_next.valid = true;
+            ifid_next.predicted = out.predicted;
+            ifid_next.predictedNext = out.predictedNext;
             ifid_next.pc = out.pc;
             ifid_next.instr = out.instr;
             ifid_next.instr_len = out.instrLen;

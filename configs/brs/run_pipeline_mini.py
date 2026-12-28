@@ -1,4 +1,5 @@
 import argparse
+from pathlib import Path
 
 import m5
 from m5.objects import *
@@ -14,8 +15,8 @@ parser.add_argument("--program-file", default="", help="Path to instruction hex 
 parser.add_argument(
     "--entry-point",
     default="",
-    help=("CPU reset PC. rtl-dut-kui-tb defaults to the RTL application "
-          "entry 0x29110008; other modes default to their IMEM base."),
+    help=("CPU reset PC. ROM boot starts at 0 and direct rtl-dut-kui-tb "
+          "runs start at 0x29110008. Other modes use their IMEM base."),
 )
 parser.add_argument(
     "--max-cycles",
@@ -34,7 +35,7 @@ parser.add_argument(
     "--reset-cycles",
     type=int,
     default=None,
-    help="Reset clock edges before CPU cycle 1. Defaults to 10.",
+    help="Reset clock edges before CPU cycle 1. Defaults to 78 with ROM boot and 10 otherwise.",
 )
 parser.add_argument(
     "--fake-veu-latency",
@@ -70,6 +71,29 @@ parser.add_argument(
     "--cycle-trace", default="",
     help="Write a machine-readable per-cycle CPU/bus trace to this output file.",
 )
+parser.add_argument(
+    "--boot-mcycle", type=int, default=None,
+    help="Running mcycle at the first application fetch after ROM boot.",
+)
+parser.add_argument(
+    "--boot-btb-index", type=int, choices=range(4), default=None,
+    help="Spirit BTB replacement index at application entry after ROM boot.",
+)
+parser.add_argument(
+    "--yinglong-boot", action="store_true",
+    help="Execute the Yinglong boot ROM at PC 0 and transfer both flash images via DMA.",
+)
+parser.add_argument(
+    "--sau-sram-kb", type=int, choices=(64, 128, 192, 384, 512), default=64,
+    help="Size in KiB of each of the three Yinglong data SRAM banks.",
+)
+parser.add_argument(
+    "--sau-trace", default="",
+    help="Record CPU/SAU bus events and 256-bit payloads for RTL comparison.",
+)
+parser.add_argument("--disable-btb", action="store_true", help="Disable Spirit branch target prediction in the timing CPU model.")
+parser.add_argument("--sau-model", choices=("stub", "timing", "timing-baseline", "timing-experimental"), default=None,
+                    help="Defaults to timing-baseline for ROM boot, timing for direct RTL application runs, stub elsewhere.")
 parser.add_argument(
     "--veu-model",
     choices=["fake", "timing"],
@@ -159,6 +183,31 @@ args = parser.parse_args()
 
 dut_kui_tb_mode = args.mem_system == "rtl-dut-kui-tb"
 rtl_tb_mode = dut_kui_tb_mode
+if args.yinglong_boot:
+    if args.boot_mcycle is not None or args.boot_btb_index is not None:
+        parser.error("--yinglong-boot conflicts with explicit boot state")
+    if (not rtl_tb_mode or args.sau_sram_kb != 64 or args.disable_btb
+            or args.icache_enabled or not args.imem_image or not args.dmem_image
+            or args.sau_model == "stub"):
+        parser.error("--yinglong-boot requires rtl-dut-kui-tb, 64 KiB banks, "
+                     "BTB, no I-cache, reset PC 0 and both binary images")
+    from yinglong_boot import validate_images
+    try:
+        validate_images(args.imem_image, args.dmem_image)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+if args.boot_btb_index is None:
+    args.boot_btb_index = 0
+if args.boot_mcycle is not None and not 2 <= args.boot_mcycle < (1 << 64):
+    parser.error("--boot-mcycle must include the two initial PFU cycles")
+if not rtl_tb_mode and (args.boot_mcycle is not None or args.sau_trace or
+                        args.boot_btb_index or args.sau_sram_kb != 64):
+    parser.error("Yinglong SRAM, BTB boot state and SAU trace require rtl-dut-kui-tb")
+if args.sau_model is None:
+    args.sau_model = ("timing-baseline" if args.yinglong_boot else
+                      "timing" if rtl_tb_mode else "stub")
+if args.sau_model != "stub" and not rtl_tb_mode:
+    parser.error("TimingSAU requires --mem-system rtl-dut-kui-tb")
 
 max_cycles = args.max_cycles
 if max_cycles is None:
@@ -168,7 +217,7 @@ if max_cycles <= 0:
 
 reset_cycles = args.reset_cycles
 if reset_cycles is None:
-    reset_cycles = 10
+    reset_cycles = 78 if args.yinglong_boot else 10
 
 
 def parse_addr(value):
@@ -182,6 +231,8 @@ if requested_entry_point is not None and not (
     0 <= requested_entry_point <= 0xFFFFFFFF
 ):
     parser.error("--entry-point must fit in the 32-bit Spirit address space")
+if args.yinglong_boot and requested_entry_point not in (None, 0):
+    parser.error("--yinglong-boot starts the CPU at PC 0")
 
 
 if (args.mem_system == "spirit-like" or rtl_tb_mode) and args.binary:
@@ -240,13 +291,14 @@ system.clk_domain.voltage_domain = VoltageDomain()
 system.mem_mode = "timing"
 
 if rtl_tb_mode:
-    # Match the application SRAM window in RTL rom_axi. PC=0 remains the
-    # boot ROM and is intentionally outside this direct-application model.
+    # The 4 KiB boot ROM is handled by the CPU's local dut_kui memory.
     rtl_inst_base = 0x29110000
     rtl_inst_size = 0x00010000
-    rtl_entry_point = 0x29110008
+    rtl_entry_point = 0 if args.yinglong_boot else 0x29110008
     rtl_data_base = 0x29120000
-    rtl_data_size = 0x00040000
+    # dut_kui.sv reserves a fourth, unbacked port for 64/128 KiB.
+    rtl_bank_size = args.sau_sram_kb * 1024
+    rtl_data_size = (4 if args.sau_sram_kb <= 128 else 3) * rtl_bank_size
     system.mem_ranges = [
         AddrRange(start=rtl_inst_base, size=rtl_inst_size),
         AddrRange(start=rtl_data_base, size=rtl_data_size),
@@ -259,7 +311,7 @@ if rtl_tb_mode:
         if requested_entry_point is not None
         else rtl_entry_point
     )
-    if not (
+    if not args.yinglong_boot and not (
         rtl_inst_base
         <= pipeline_entry_point
         < rtl_inst_base + rtl_inst_size
@@ -325,6 +377,8 @@ system.pipeline = PipelineMiniCPU(
     debug_instr=args.debug_instr,
     debug_instr_valid=args.debug_instr_valid,
     cycle_trace_file=args.cycle_trace,
+    sau_model=args.sau_model,
+    enable_btb=(args.sau_model != "stub" and not args.disable_btb),
     veu_model=args.veu_model,
     veu_input_fifo_depth=args.veu_input_fifo_depth,
     veu_execute_latency=args.veu_execute_latency,
@@ -348,12 +402,18 @@ system.pipeline = PipelineMiniCPU(
     frontend_burst_bytes=args.frontend_burst_bytes,
     instr_fifo_depth=args.instr_fifo_depth,
     tb_memory_enabled=rtl_tb_mode,
+    tb_boot_rom_file=(str(Path(__file__).resolve().with_name("yinglong_boot.bin"))
+                      if args.yinglong_boot else ""),
     tb_imem_image_file=args.imem_image if rtl_tb_mode else "",
     tb_dmem_image_file=args.dmem_image if rtl_tb_mode else "",
     tb_inst_base=rtl_inst_base if rtl_tb_mode else 0x00000000,
     tb_inst_size=rtl_inst_size if rtl_tb_mode else 0x00040000,
     tb_data_base=rtl_data_base if rtl_tb_mode else 0x20010000,
-    tb_data_size=0x00040000,
+    tb_data_size=rtl_data_size if rtl_tb_mode else 0x00040000,
+    tb_data_bank_size=rtl_bank_size if rtl_tb_mode else 0x00010000,
+    boot_btb_index=args.boot_btb_index,
+    boot_mcycle=args.boot_mcycle or 0,
+    sau_trace_file=args.sau_trace,
 )
 system.pipeline.clk_domain = system.clk_domain
 
@@ -530,8 +590,13 @@ elif args.mem_system == "spirit-like":
 elif dut_kui_tb_mode:
     print("RTL IMEM range: 0x29110000..0x2911ffff")
     print("CPU entry point: 0x{:08x}".format(pipeline_entry_point))
-    print("RTL DMEM range: 0x29120000..0x2915ffff")
-    print("RTL response timing: IBus/DBus external=N+1 core-visible=N+2")
+    print(f"RTL DMEM range: {rtl_data_base:#x}..{rtl_data_base+rtl_data_size-1:#x}")
+    print(f"RTL SRAM: 3 x {args.sau_sram_kb} KiB")
+    if args.yinglong_boot:
+        print("Executing Yinglong boot ROM and DMA from reset")
+    else:
+        print(f"Direct application entry, BTB index {args.boot_btb_index}")
+    print("Application SRAM response latency: IBus 3 cycles, DBus 7 cycles")
     print("Shared arbitration: VEU lock blocks DBus; IBus remains independent")
 print("Internal I-cache: {}".format("enabled" if args.icache_enabled else "disabled"))
 

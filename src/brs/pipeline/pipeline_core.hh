@@ -40,6 +40,8 @@ class PipelineCore
 
     void reset();
     void reset(uint32_t start_pc, uint32_t end_pc);
+    bool branchPredictionEnabled() const { return frontend.predictionEnabled(); }
+    void enableBranchPrediction(bool enabled) { frontend.enablePrediction(enabled); }
     void configureFrontend(uint32_t fifoDepth, uint32_t burstBytes);
     void configureTextEndTermination(bool enabled);
     void configureTrapVector(uint32_t trapVector);
@@ -323,6 +325,8 @@ class PipelineCore
     bool mdu_stall = false;
     bool lsu_stall = false;
     bool fp_stall = false;
+    // Spirit uses a three-stage DW02 multiplier in the Yinglong DUT.
+    bool yinglongMultiplier = false;
     bool mdu_busy = false;
     uint32_t mdu_cycles_remaining = 0;
     uint32_t mdu_result = 0;

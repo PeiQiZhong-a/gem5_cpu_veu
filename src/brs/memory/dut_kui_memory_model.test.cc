@@ -9,6 +9,53 @@ namespace brs
 namespace
 {
 
+TEST(DutKuiMemoryModelTest, YinglongSramProfilesHaveThreeBackedBanks)
+{
+    for (unsigned kib : {64, 128, 192, 384, 512}) {
+        DutKuiMemoryModel::Config config;
+        config.bankSize = kib * 1024;
+        config.bankCount = kib <= 128 ? 4 : 3;
+        DutKuiMemoryModel model(config);
+        for (unsigned bank = 0; bank < 3; ++bank) {
+            const auto begin = config.dataBase + config.bankSize * bank;
+            model.writeByte(begin, 10 + bank);
+            model.writeByte(begin + config.bankSize - 1, 20 + bank);
+        }
+        const auto end = config.dataBase + config.bankSize * 3;
+        model.writeByte(end, 0xff);
+        EXPECT_EQ(model.readByte(end), 0);
+        for (unsigned bank = 0; bank < 3; ++bank) {
+            const auto begin = config.dataBase + config.bankSize * bank;
+            EXPECT_EQ(model.readByte(begin), 10 + bank);
+            EXPECT_EQ(model.readByte(begin + config.bankSize - 1), 20 + bank);
+        }
+    }
+}
+
+TEST(DutKuiMemoryModelTest, ControllerPortBypassesSramAndReturnsOldWord)
+{
+    DutKuiMemoryModel model;
+    constexpr uint32_t IrqPc = 0x4001e014;
+    ASSERT_TRUE(model.acceptDbus({IrqPc, 0x5, 0x12345678}, false));
+    EXPECT_FALSE(model.clock(false).dbus.valid);
+    const auto write = model.clock(false).dbus;
+    ASSERT_TRUE(write.valid);
+    EXPECT_TRUE(write.isWrite);
+    EXPECT_EQ(write.readData, 0x100u);
+
+    ASSERT_TRUE(model.acceptDbus({IrqPc}, false));
+    EXPECT_FALSE(model.clock(false).dbus.valid);
+    const auto read = model.clock(false).dbus;
+    ASSERT_TRUE(read.valid);
+    EXPECT_FALSE(read.isWrite);
+    EXPECT_EQ(read.readData, 0x00340178u);
+
+    ASSERT_TRUE(model.acceptDbus({IrqPc}, false));
+    model.clockEdge(false);
+    model.reset();
+    EXPECT_FALSE(model.clock(false).dbus.valid);
+}
+
 TEST(DutKuiMemoryModelTest, EvaluateIsStableUntilClockEdge)
 {
     DutKuiMemoryModel model;
@@ -48,6 +95,76 @@ TEST(DutKuiMemoryModelTest, KeepsIbusOnIndependent128BitPath)
     ASSERT_TRUE(outputs.ibus.valid);
     EXPECT_EQ(outputs.ibus.readData[0], 0x100u);
     EXPECT_EQ(outputs.ibus.readData[3], 0x103u);
+}
+
+TEST(DutKuiMemoryModelTest, BootRomAndFlashAreSeparateFromApplicationSram)
+{
+    DutKuiMemoryModel::Config config;
+    config.bootRom = true;
+    config.instBase = 0x29110000;
+    config.instSize = 65536;
+    DutKuiMemoryModel model(config);
+    model.writeWord(0, 0x29150137);
+    model.writeWord(0x60000000, 240);
+    EXPECT_EQ(model.readWord(config.instBase), 0);
+    ASSERT_TRUE(model.acceptIbus({0}));
+    for (int i = 0; i < 6; ++i)
+        EXPECT_FALSE(model.clock(false).ibus.valid);
+    auto resp = model.clock(false);
+    ASSERT_TRUE(resp.ibus.valid);
+    EXPECT_EQ(resp.ibus.readData[0], 0x29150137u);
+    ASSERT_TRUE(model.acceptDbus({0x60000000, 0, 0}, false));
+    EXPECT_FALSE(model.clock(false).dbus.valid);
+    EXPECT_FALSE(model.clock(false).dbus.valid);
+    resp = model.clock(false);
+    ASSERT_TRUE(resp.dbus.valid);
+    EXPECT_EQ(resp.dbus.readData, 240u);
+}
+
+TEST(DutKuiMemoryModelTest, DmaCopiesOnlyAfterSubmissionAndDrainsLastBurst)
+{
+    DutKuiMemoryModel::Config config;
+    config.bootRom = true;
+    config.instBase = 0x29110000;
+    config.instSize = 65536;
+    DutKuiMemoryModel model(config);
+    constexpr unsigned bytes = 8256; // Two full bursts and four beats.
+    for (unsigned i = 0; i < bytes; ++i)
+        model.writeByte(0x60010000 + i, (i * 7 + 1) & 255);
+    auto configure = [&](uint32_t offset, uint32_t value) {
+        ASSERT_TRUE(model.acceptDbus({0x4001a000 + offset, 15, value}, false));
+        for (int i = 0; i < 3; ++i)
+            EXPECT_FALSE(model.clock(false).dbus.valid);
+        ASSERT_TRUE(model.clock(false).dbus.valid);
+    };
+    configure(0xd0, config.dataBase);
+    configure(0xd8, 0x60010000);
+    configure(0xe0, bytes);
+    EXPECT_EQ(model.readWord(config.dataBase), 0);
+    ASSERT_TRUE(model.acceptDbus({0x4001a044, 0, 0}, false));
+    unsigned reads = 0, writes = 0, last = 0;
+    for (unsigned edge = 1; edge <= 575; ++edge) {
+        if (edge == 552)
+            ASSERT_TRUE(model.acceptDbus({0x4001a004, 0, 0}, false));
+        auto out = model.clock(false);
+        if (edge == 555) {
+            ASSERT_TRUE(out.dbus.valid);
+            EXPECT_EQ(out.dbus.readData, 0xa2u);
+        }
+        reads += out.dmaRead;
+        writes += out.dmaWrite;
+        last += out.dmaLast;
+        EXPECT_GE(reads, writes);
+        EXPECT_EQ(out.dmaDone, edge == 575);
+        if (edge < 10)
+            EXPECT_EQ(model.readWord(config.dataBase), 0);
+    }
+    EXPECT_EQ(reads, bytes / 16);
+    EXPECT_EQ(writes, reads);
+    EXPECT_EQ(last, 3u);
+    for (unsigned i = 0; i < bytes; ++i)
+        ASSERT_EQ(model.readByte(config.dataBase + i), (i * 7 + 1) & 255);
+    EXPECT_EQ(model.readByte(config.dataBase + bytes), 0);
 }
 
 TEST(DutKuiMemoryModelTest, MapsRtlApplicationInstructionWindow)

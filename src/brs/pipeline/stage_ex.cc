@@ -14,10 +14,10 @@ namespace
 
 constexpr uint32_t Int32Min = 0x80000000u;
 constexpr uint32_t MinusOne = 0xffffffffu;
-// Multiplier.sv accepts in state 0, stalls through states 0 and 1, and
-// exposes ready in state 2. The instruction therefore occupies three EX
-// evaluations with two stalled evaluations before completion.
-constexpr uint32_t MultiplierLatencyCycles = 2;
+// Yinglong Multiplier.sv only asserts mul_out_result_ready in state 3.
+// The original RV-NEW core completes in state 2.
+constexpr uint32_t YinglongMultiplierStalls = 3;
+constexpr uint32_t RvNewMultiplierStalls = 2;
 
 bool
 isMduInstr(InstrKind kind)
@@ -183,10 +183,10 @@ mduDivideLatency(uint32_t lhs, uint32_t rhs, bool lhsSigned, bool rhsSigned)
 }
 
 uint32_t
-mduLatency(const IDEX &idex, uint32_t lhs, uint32_t rhs)
+mduLatency(const IDEX &idex, uint32_t lhs, uint32_t rhs, bool yinglong)
 {
     if (!idex.mdu_op_is_div) {
-        return MultiplierLatencyCycles;
+        return yinglong ? YinglongMultiplierStalls : RvNewMultiplierStalls;
     }
 
     return mduDivideLatency(lhs, rhs,
@@ -337,7 +337,8 @@ PipelineCore::stageEX()
     if (isMduInstr(idex_cur.kind)) {
         if (!mdu_busy) {
             mdu_busy = true;
-            mdu_cycles_remaining = mduLatency(idex_cur, op_a, op_b);
+            mdu_cycles_remaining =
+                mduLatency(idex_cur, op_a, op_b, yinglongMultiplier);
             mdu_result = mduResult(idex_cur, op_a, op_b);
         }
 

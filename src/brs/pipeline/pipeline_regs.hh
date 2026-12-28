@@ -16,6 +16,8 @@ struct IFID
     uint32_t instr = 0;
     uint8_t instr_len = 4;
     bool debug_instr = false;
+    bool predicted = false;
+    uint32_t predictedNext = 0;
 };
 
 struct IDEX

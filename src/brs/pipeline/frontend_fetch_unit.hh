@@ -143,6 +143,8 @@ class FrontendFetchUnit
         uint32_t pc = 0;
         uint32_t instr = 0;
         uint8_t instrLen = 4;
+        uint32_t predictedNext = 0;
+        bool predicted = false;
         bool requestValid = false;
         // Exact Spirit ibus_out_addr value, without 16-byte alignment.
         uint32_t requestAddr = 0;
@@ -157,6 +159,12 @@ class FrontendFetchUnit
     Output step(const Input &in);
     void markRequestIssued();
     void flush(uint32_t targetPc);
+    void trainBranch(uint32_t branch, uint32_t target);
+    void clearBranchTargets();
+    void setReplacementIndex(unsigned index) { replacement = index % targets.size(); }
+    unsigned replacementIndex() const { return replacement; }
+    void enablePrediction(bool enable) { predictBranches = enable; }
+    bool predictionEnabled() const { return predictBranches; }
 
     uint32_t getPC() const { return pc; }
     uint64_t getIbusReqCount() const { return ibusReqCount; }
@@ -164,8 +172,17 @@ class FrontendFetchUnit
     uint64_t getAlignedInstrCount() const { return alignedInstrCount; }
 
   private:
+    void flushStream(uint32_t targetPc);
     void clearIfOutput();
 
+    struct BranchTarget { uint32_t pc=0, target=0; bool valid=false; };
+    std::array<BranchTarget,4> targets{};
+    uint32_t previousPc = 0;
+    unsigned replacement = 0;
+    bool predictBranches = false;
+    bool previousBtbMatch = false;
+    std::array<uint32_t,2> historyEnd{};
+    std::array<bool,2> historyControl{};
     Config config;
     FetchFifo fifo;
     FetchBusUnit ibu;

@@ -9,11 +9,7 @@ namespace brs
 namespace
 {
 
-SauResponse
-runTransaction(
-    StubSau &sau,
-    const SauRequest &request,
-    unsigned maxCycles = 16)
+SauResponse runTransaction(StubSau &sau, const SauRequest &request, unsigned maxCycles = 16)
 {
     for (unsigned cycle = 0; cycle < maxCycles; ++cycle) {
         const SauResponse response = sau.evaluate();
@@ -23,6 +19,7 @@ runTransaction(
         }
         sau.clock(request);
     }
+
     return {};
 }
 
@@ -36,22 +33,19 @@ TEST(StubSauTest, WritesAndReadsAllSevenRegisterPairs)
         write.csrWrite = true;
         write.writeType = static_cast<uint8_t>(SauWriteType::Set);
         write.writeData =
-            (static_cast<uint64_t>(0x20000000u + slot) << 32) |
-            (0x10000000u + slot);
+            (static_cast<uint64_t>(0x20000000u + slot) << 32) | (0x10000000u + slot);
         ASSERT_TRUE(runTransaction(sau, write).valid);
         sau.clock({});
 
         SauRequest readLow;
         readLow.csrAddr = write.csrAddr;
         readLow.csrRead = true;
-        ASSERT_EQ(runTransaction(sau, readLow).readData,
-                  0x10000000u + slot);
+        ASSERT_EQ(runTransaction(sau, readLow).readData, 0x10000000u + slot);
         sau.clock({});
 
         SauRequest readHigh = readLow;
         ++readHigh.csrAddr;
-        ASSERT_EQ(runTransaction(sau, readHigh).readData,
-                  0x20000000u + slot);
+        ASSERT_EQ(runTransaction(sau, readHigh).readData, 0x20000000u + slot);
         sau.clock({});
     }
 
